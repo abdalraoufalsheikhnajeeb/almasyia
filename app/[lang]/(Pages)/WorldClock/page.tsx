@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Locale } from "../../../../i18n-config";
 import { getDictionary } from "../../../../get-dictionary";
-import AnTitle from "../../components/AnTitle";
 import { timeZones } from "../../data";
 import { buildPageMetadata, SITE_URL } from "../../seo";
 import { PAGES_SEO } from "../../seo-data";
@@ -45,15 +44,14 @@ export default async function WorldClock({
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="sr-only">{PAGES_SEO.worldClock.title[locale]}</h1>
-      <AnTitle title={dic.worldClock} />
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+      <h1 className="mb-8 text-center text-3xl font-bold text-primary lg:text-5xl">{dic.worldClock}</h1>
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {timeZones.map((zone) => (
           <article
             key={zone.nameEN}
-            className="card-elegant flex flex-col items-start gap-2 p-5"
+            className="clock-tile card-elegant flex min-w-0 flex-col items-start gap-2 p-4"
           >
-            <span className="text-2xl" aria-hidden="true">
+            <span className="text-sm font-bold text-accent" aria-hidden="true">
               {zone.flag}
             </span>
             <h2 className="text-base font-semibold text-primary">
@@ -64,10 +62,10 @@ export default async function WorldClock({
                 : zone.nameRU}
             </h2>
             <div
-              className="text-2xl font-bold tracking-tight text-litePrimary tabular-nums"
+              className="mt-auto text-xl font-bold tracking-tight text-litePrimary tabular-nums sm:text-2xl"
               dir="ltr"
             >
-              <ClockTicker tz={zone.tz} />
+              <ClockTicker tz={zone.tz} lang={locale} />
             </div>
           </article>
         ))}

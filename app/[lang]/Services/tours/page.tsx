@@ -16,6 +16,7 @@ export async function generateMetadata({
     lang: lang as Locale,
     path: "/Services/tours",
     title: SERVICES_SEO.tours.title,
+    imageUrl: "/images/travel/thailand.webp",
     description: SERVICES_SEO.tours.description,
   });
 }
@@ -43,7 +44,7 @@ export default async function page({
       />
       <h1 className="sr-only">{SERVICES_SEO.tours.title[lang]}</h1>
       <CountrySlider
-        dic={dic}
+        dic={{ currLang: lang, learnMore: dic.learnMore }}
         title={dic.ourTours}
         subtitle={dic.ourToursText}
         data={countries}

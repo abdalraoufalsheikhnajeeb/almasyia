@@ -48,7 +48,7 @@ export default async function page({
       <h1 className="sr-only">{SERVICES_SEO.airLines.title[lang]}</h1>
       <Slider dic={sliderLabels} title={dic.agents} data={agents} compact />
       <div className="w-full flex justify-center px-4">
-        <FlightBookingForm dic={{ currLang: lang }} />
+        <FlightBookingForm lang={lang} />
       </div>
       <Slider dic={sliderLabels} title={dic.OurPartners} data={partners} compact />
       <ServiceGuide lang={lang} service="travel" />

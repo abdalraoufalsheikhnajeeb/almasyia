@@ -1,17 +1,11 @@
 "use client";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useState } from "react";
-import { type getDictionary } from "../../../get-dictionary";
 import { tr } from "./i18n-util";
 
 type Lang = "ar" | "en" | "ru";
 
-export default function VisaForm({
-  dic,
-}: {
-  dic: Awaited<ReturnType<typeof getDictionary>>;
-}) {
-  const l = dic.currLang as Lang;
+export default function VisaForm({ lang: l }: { lang: Lang }) {
   const [formData, setFormData] = useState({
     name: "",
     requiredVisa: "",
@@ -55,13 +49,13 @@ export default function VisaForm({
 
   return (
     <div className="flex justify-center mt-12">
-      <form
+      <form id="visa-form"
         onSubmit={handleSubmit}
         className="card-elegant w-full max-w-md p-6 space-y-4"
       >
-        <h3 className="heading-accent text-xl font-bold text-primary">
+        <h2 className="heading-accent text-xl font-bold text-primary">
           {tr(l, "طلب تأشيرة", "Apply for a Visa", "Заявка на визу")}
-        </h3>
+        </h2>
 
         <div>
           <label htmlFor="visaName" className="mb-1 block text-sm font-medium text-slate-700">
@@ -157,7 +151,7 @@ export default function VisaForm({
           </svg>
           {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
         </button>
-      <FormPrivacyNotice lang={dic.currLang} />
+      <FormPrivacyNotice lang={l} />
       </form>
     </div>
   );

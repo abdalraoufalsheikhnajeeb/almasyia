@@ -1,9 +1,8 @@
-import Image from "next/image";
+import ServiceIntro from "../../components/ServiceIntro";
 import type { Metadata } from "next";
 import { Locale } from "../../../../i18n-config";
 import DeliveryForm from "../../components/DeliveryForm";
 import ServiceGuide from "../../components/ServiceGuide";
-import AnTitle from "../../components/AnTitle";
 import { getDictionary } from "../../../../get-dictionary";
 import { buildPageMetadata, buildServiceJsonLd, SITE_URL } from "../../seo";
 import { SERVICES_SEO } from "../../seo-data";
@@ -17,6 +16,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     lang: lang as Locale,
     path: "/Services/papers-Delivery",
+    imageUrl: "/images/travel/delivery.webp",
     title: SERVICES_SEO["papers-Delivery"].title,
     description: SERVICES_SEO["papers-Delivery"].description,
   });
@@ -33,31 +33,15 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 lg:py-12">
+    <div className="mx-auto max-w-7xl px-4 py-6 lg:px-14 lg:py-12">
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="sr-only">{SERVICES_SEO["papers-Delivery"].title[lang]}</h1>
-      <AnTitle title={dic.delivery} />
-      <p className="mx-auto max-w-3xl text-center text-base lg:text-lg text-slate-600 mb-8">
-        {dic.deliveryText}
-      </p>
-      <div className="grid gap-6 lg:grid-cols-5 items-start">
-        <div className="card-elegant overflow-hidden lg:col-span-3">
-          <Image
-            loading="lazy"
-            quality={75}
-            className="w-full h-auto object-cover"
-            width={840}
-            height={480}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            src="/images/travel/delivery.webp"
-            alt="Papers Delivery"
-          />
-        </div>
-        <div className="lg:col-span-2 flex justify-center">
+      <div className="service-layout">
+        <ServiceIntro lang={lang} title={dic.delivery} description={dic.deliveryText} photo="/images/travel/delivery.webp" />
+        <div className="flex justify-center">
           <DeliveryForm lang={lang} />
         </div>
       </div>

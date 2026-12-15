@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { todayISO, tr } from "./i18n-util";
 
 interface FlightBookingFormProps {
-  dic: { currLang: string };
+  lang: Lang;
 }
 
 type Lang = "ar" | "en" | "ru";
 
-const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ dic }) => {
-  const lang = dic.currLang as Lang;
+const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
 
   // Use empty string on first render to avoid SSR/client mismatch from new Date()
   const [formData, setFormData] = useState({

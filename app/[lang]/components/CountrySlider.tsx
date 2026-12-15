@@ -5,7 +5,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import "./Slider.css";
 import Link from "next/link";
-import { getDictionary } from "../../../get-dictionary.ts";
+import { useState } from "react";
+import { tr } from "./i18n-util";
 
 type CountryCard = {
   id: number;
@@ -17,30 +18,36 @@ type CountryCard = {
 };
 
 type CountrySliderProps = {
-  dic: Awaited<ReturnType<typeof getDictionary>>;
+  dic: { currLang: string; learnMore: string };
   data: CountryCard[];
   title: string;
   subtitle?: string;
 };
 
 const CountrySlider = ({ dic, data, title, subtitle }: CountrySliderProps) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
+  const [showAll, setShowAll] = useState(false);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", active: !showAll });
 
 
   const isRTL = dic.currLang === "ar";
 
   return (
-    <section dir="ltr" className="mx-auto w-full max-w-7xl px-4 py-6">
+    <section dir="ltr" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-14">
       <AnTitle title={title} />
       {subtitle && (
-        <p className="-mt-4 mb-6 text-center text-base text-slate-600 lg:text-lg">
+        <p dir={isRTL ? "rtl" : "ltr"} className="-mt-4 mb-6 text-center text-base text-slate-600 lg:text-lg">
           {subtitle}
         </p>
       )}
-      <CarouselControls api={emblaApi} lang={dic.currLang} />
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <button type="button" className="btn-primary mb-3 min-h-11" aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
+          {showAll ? tr(dic.currLang, "عرض الشرائح", "Slideshow", "Слайды") : tr(dic.currLang, "عرض الكل", "View all", "Показать все")}
+        </button>
+        {!showAll && <CarouselControls api={emblaApi} lang={dic.currLang} />}
+      </div>
       <div className="embla overflow-hidden" ref={emblaRef}>
-        <div className="embla__container flex">
-          {data.map((card) => {
+        <div className={showAll ? "embla__container flex flex-wrap" : "embla__container flex"}>
+          {data.map((card, index) => {
             const cardTitle =
               dic.currLang === "ar"
                 ? card.titlear
@@ -58,16 +65,16 @@ const CountrySlider = ({ dic, data, title, subtitle }: CountrySliderProps) => {
                   className="group block h-full"
                 >
                   <article className="card-elegant flex h-full flex-col overflow-hidden">
-                    <div className="relative h-44 overflow-hidden lg:h-52">
+                    <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
-                        loading="lazy"
+                        loading={index === 0 ? "eager" : "lazy"}
                         quality={70}
                         width={500}
                         height={300}
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         src={card.src}
-                        alt={cardTitle}
+                        alt=""
                       />
                     </div>
                     <div

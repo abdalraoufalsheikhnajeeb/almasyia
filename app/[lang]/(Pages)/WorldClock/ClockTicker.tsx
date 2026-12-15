@@ -26,7 +26,7 @@ const subscribe = (callback: () => void) => {
   };
 };
 
-export default function ClockTicker({ tz }: { tz: string }) {
+export default function ClockTicker({ tz, lang }: { tz: string; lang: string }) {
   const timestamp = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const formatter = useMemo(
     () => new Intl.DateTimeFormat("en-US-u-nu-latn", {
@@ -39,5 +39,14 @@ export default function ClockTicker({ tz }: { tz: string }) {
     [tz]
   );
 
-  return <span>{timestamp === null ? "--:--:--" : formatter.format(timestamp)}</span>;
+  const calendar = useMemo(() => new Intl.DateTimeFormat(lang, {
+    weekday: "short", day: "numeric", month: "short", timeZone: tz, numberingSystem: "latn",
+  }), [lang, tz]);
+
+  return <>
+    <span>{timestamp === null ? "--:--:--" : formatter.format(timestamp)}</span>
+    <div dir="auto" className="mt-1 text-sm font-normal tracking-normal text-slate-600">
+      {timestamp === null ? "—" : calendar.format(timestamp)}
+    </div>
+  </>;
 }

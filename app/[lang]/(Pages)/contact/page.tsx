@@ -88,12 +88,13 @@ export default async function ContactPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
       <PageHeader
+        bgImage="/images/travel/uae.webp"
         lang={locale}
         badge={copy.badge}
         title={copy.title}
         subtitle={copy.subtitle}
       />
-      <div className="-mt-8 lg:-mt-12">
+      <div className="relative -mt-8 lg:-mt-12">
         <ContactForm lang={locale} />
       </div>
     </>

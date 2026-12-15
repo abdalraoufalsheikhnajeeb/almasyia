@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+
 export default function BookingFab({
   lang,
   label,
@@ -12,31 +13,26 @@ export default function BookingFab({
   label: string;
 }) {
   const pathname = usePathname();
-  const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
-  const isAirlinesPage = pathname === `/${lang}/Services/airLines`;
-
-  const [pastHero, setPastHero] = useState(false);
-
+  const [heroVisible, setHeroVisible] = useState(true);
+  const isHome = pathname === `/${lang}`;
   useEffect(() => {
-    if (!isHomePage) return;
-    const onScroll = () => {
-      setPastHero(window.scrollY > window.innerHeight * 0.6);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHomePage]);
-
-  const visible = !isAirlinesPage && (!isHomePage || pastHero);
+    if (!isHome) return;
+    const hero = document.querySelector(".journey");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [isHome]);
   const isRTL = lang === "ar";
-  if (!visible) return null;
+  if (isHome && heroVisible) return null;
+  if (pathname === `/${lang}/Services/airLines`) return null;
 
   return (
     <Link
       href={`/${lang}/Services/airLines`}
       aria-label={label}
       title={label}
-      data-visible={visible || undefined}
+      data-visible="true"
       className={[
         // Keep the middle of small screens clear for form fields and text.
         "group fixed bottom-5 left-1/2 z-40 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2",

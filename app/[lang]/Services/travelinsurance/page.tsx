@@ -1,7 +1,6 @@
-import Image from "next/image";
+import ServiceIntro from "../../components/ServiceIntro";
 import type { Metadata } from "next";
 import TravelInsuranceForm from "../../components/TravelInsuranceForm";
-import AnTitle from "../../components/AnTitle";
 import { getDictionary } from "../../../../get-dictionary";
 import { Locale } from "../../../../i18n-config";
 import { buildPageMetadata, buildServiceJsonLd, SITE_URL } from "../../seo";
@@ -38,30 +37,15 @@ export default async function page({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 lg:py-12">
+    <div className="mx-auto max-w-7xl px-4 py-6 lg:px-14 lg:py-12">
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="sr-only">{SERVICES_SEO.travelinsurance.title[lang]}</h1>
-      <AnTitle title={dic.travelInsurance} />
-      <p className="mx-auto max-w-3xl text-center text-base lg:text-lg text-slate-600 mb-8">
-        {dic.insuranceText}
-      </p>
-      <div className="grid gap-6 lg:grid-cols-5 items-start">
-        <div className="card-elegant overflow-hidden lg:col-span-3">
-          <Image
-            loading="lazy"
-            quality={75}
-            className="w-full h-auto object-cover"
-            width={840}
-            height={480}
-            src="/images/travel/insurance.webp"
-            alt="Travel Insurance"
-          />
-        </div>
-        <div className="lg:col-span-2 flex justify-center">
+      <div className="service-layout">
+        <ServiceIntro lang={lang} title={dic.travelInsurance} description={dic.insuranceText} photo="/images/travel/insurance.webp" />
+        <div className="flex justify-center">
           <TravelInsuranceForm lang={lang} />
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { tr } from "./i18n-util";
 import { type Locale } from "../../../i18n-config";
 
 type LocalizedText = Record<Locale, string>;
@@ -215,8 +216,9 @@ export default function Testimonials({ lang }: { lang: Locale }) {
         </div>
 
         {/* Reviews grid */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((review) => (
+        {[reviews.slice(0, 3), reviews.slice(3)].map((items, i) => {
+          const grid = <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((review) => (
             <article
               key={review.name + review.date.en}
               className="card-elegant flex flex-col gap-4 p-6"
@@ -234,11 +236,7 @@ export default function Testimonials({ lang }: { lang: Locale }) {
                   <span className="text-sm font-semibold text-primary">
                     {review.name}
                   </span>
-                  {review.meta && (
-                    <span className="text-xs text-slate-500">
-                      {review.meta}
-                    </span>
-                  )}
+
                 </div>
                 <GoogleLogo className="ms-auto h-5 w-5 flex-shrink-0 opacity-80" />
               </header>
@@ -262,7 +260,16 @@ export default function Testimonials({ lang }: { lang: Locale }) {
               </p>
             </article>
           ))}
-        </div>
+          </div>;
+          return i === 0 ? <div key="featured">{grid}</div> : (
+            <details key="more" className="mt-6">
+              <summary className="mx-auto mb-6 w-fit cursor-pointer py-3 font-bold text-primary">
+                {tr(lang, "المزيد من آراء المسافرين", "More traveler reviews", "Другие отзывы")}
+              </summary>
+              {grid}
+            </details>
+          );
+        })}
       </div>
     </section>
   );

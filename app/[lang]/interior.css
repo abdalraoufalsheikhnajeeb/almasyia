@@ -1,0 +1,54 @@
+html.dark img[src*="logo.webp"] { background: white; border-radius: .65rem; padding: 3px; }
+.interior-hero { background: #103955; }
+.interior-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #041e35f5, #062640bd 52%, #041e3533);
+  z-index: -1;
+}
+[dir=rtl] .interior-hero::before { transform: scaleX(-1); }
+.interior-hero h1, .interior-hero p { text-wrap: balance; }
+.service-layout { display: grid; align-items: start; gap: 1.5rem; }
+.service-intro { display: grid; gap: 1rem; }
+.back-link { color: var(--color-accent-text); width: fit-content; font-weight: bold; display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; }
+.dark .back-link { color: var(--color-accent-soft); }
+.back-link:hover { text-decoration: underline; text-underline-offset: .35rem; }
+.service-intro h1, .visa-overview h1 { font-size: clamp(2rem,4vw,3.25rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.service-intro p { line-height: 1.8; color: var(--color-text-muted); }
+.service-intro img { display: block; width: 100%; border-radius: 1.4rem; box-shadow: var(--shadow-md); }
+.service-layout form, #visa-form { border-top: 3px solid var(--color-accent); box-shadow: var(--shadow-glass); }
+.service-layout form { max-width: none; }
+form :is(input,textarea,select,button) { scroll-margin-block: 6rem; }
+.visa-overview, .visa-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.visa-overview { justify-content: space-between; padding-bottom: 2rem; }
+.visa-links { width: 100%; margin-top: 1rem; }
+.visa-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 2rem; }
+.visa-links a:hover, .visa-links a:focus-visible { border-color: var(--color-accent); }
+[id^=visa-] { scroll-margin-top: 1.25rem; }
+[id^=visa-]:target { box-shadow: 0 0 0 2px var(--color-accent); }
+.clock-tile { overflow-wrap: anywhere; border-top: 2px solid var(--color-accent); }
+@media (min-width: 1024px) {
+  .service-layout { grid-template-columns: 1.23fr 1fr; gap: clamp(2rem,5vw,5rem); }
+  .service-intro p { font-size: 1.16rem; }
+}
+@media (max-width: 1023px) {
+  .service-layout { max-width: 38rem; margin-inline: auto; }
+  .service-intro { gap: .65rem; }
+  .service-intro img { max-height: 15rem; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  .input-elegant { font-size: 1rem; }
+  html { scroll-padding-bottom: 6rem; }
+  body:has(main form :is(input,select,textarea):focus) > aside { visibility: hidden; }
+  .service-intro img { max-height: 11rem; }
+  .service-layout form { padding: 1.15rem; }
+  .visa-links { gap: .4rem; }
+  .visa-links a { padding-inline: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-intro, .interior-hero h1, .visa-overview { animation: arrive .55s ease-out; }
+  @supports (animation-timeline: view()) {
+    [id^=visa-], .clock-tile { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
+  }
+}

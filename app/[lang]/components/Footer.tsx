@@ -1,4 +1,5 @@
 // app/[lang]/components/Footer.tsx
+import { tr } from "./i18n-util";
 import Image from "next/image";
 import Link from "next/link";
 import { Locale } from "../../../i18n-config";
@@ -79,19 +80,20 @@ const Footer = async ({ lang }: { lang: Locale }) => {
               className="h-16 w-auto object-contain"
             />
             <p className="mt-3 max-w-xs text-center text-sm text-slate-600 md:text-start">
-              Alnujoom Almasiya — Travel & Tourism Services worldwide.
+              {tr(lang, "النجوم الماسية للسياحة والسفر", "Alnujoom Almasiya Travel & Tourism", "Туристическое агентство Alnujoom Almasiya")}
             </p>
           </div>
 
           {/* Quick links */}
           <nav
             className="flex flex-col items-center text-sm md:items-start"
-            aria-label="Footer navigation"
+            aria-label={tr(lang, "روابط الموقع", "Site links", "Ссылки на страницы")}
           >
             <h3 className="mb-3 text-base font-semibold text-primary">
-              {dic.Home}
+              <Link href={`/${lang}`}>{dic.Home}</Link>
             </h3>
             <ul className="space-y-1.5">
+              <li><Link href={`/${lang}#services`}>{dic.ourServices}</Link></li>
               <li>
                 <Link
                   href={`/${lang}/about-us`}
@@ -135,10 +137,10 @@ const Footer = async ({ lang }: { lang: Locale }) => {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 md:flex-row">
           <p>
-            &copy; {year} Alnujoom Almasiya. All rights reserved.
+            &copy; {year} Alnujoom Almasiya. {tr(lang, "جميع الحقوق محفوظة", "All rights reserved.", "Все права защищены.")}
           </p>
           <p>
-            Travel agency led by <span className="font-medium">Farouk Dakkak</span>
+            {tr(lang, "بإدارة فاروق دكاك", "Managed by Farouk Dakkak", "Руководитель — Фарук Даккак")}
           </p>
         </div>
       </div>

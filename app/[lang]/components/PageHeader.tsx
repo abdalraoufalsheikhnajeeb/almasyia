@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ReactNode } from "react";
 import { type Locale } from "../../../i18n-config";
 
@@ -27,36 +28,10 @@ export default function PageHeader({
   const isRTL = lang === "ar";
 
   return (
-    <section className="relative isolate -mt-20 w-full overflow-hidden">
-      {/* Background */}
-      {bgImage ? (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-cover bg-center"
-          style={{ backgroundImage: `url(${bgImage})` }}
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-gradient-to-br from-primary via-litePrimary to-primary"
-        />
-      )}
-      {/* Dark overlay for contrast */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/85 via-primary/65 to-litePrimary/40"
-      />
-      {/* Decorative blobs */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-32 -start-32 -z-10 h-96 w-96 rounded-full bg-accent/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-32 -end-32 -z-10 h-96 w-96 rounded-full bg-litePrimary/30 blur-3xl"
-      />
-
-      <div className="mx-auto max-w-7xl px-6 pt-32 pb-12 lg:px-10 lg:pt-40 lg:pb-16">
+    <section className="interior-hero relative isolate w-full overflow-hidden">
+      <Image src={bgImage ?? "/images/travel/flight.webp"} alt="" fill sizes="100vw"
+        loading="eager" className="absolute inset-0 -z-20 object-cover" />
+      <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 lg:px-14 lg:pt-20 lg:pb-32">
         <div className="flex flex-col gap-4" dir={isRTL ? "rtl" : "ltr"}>
           {badge && (
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">

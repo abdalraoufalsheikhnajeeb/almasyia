@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { getDictionary } from "../../../../get-dictionary";
 import { Locale } from "../../../../i18n-config";
-import AnTitle from "../../components/AnTitle";
+import { tr } from "../../components/i18n-util";
 import VisaForm from "../../components/VisasForm";
 import { visas } from "../../data";
 import { buildPageMetadata, buildServiceJsonLd, SITE_URL } from "../../seo";
@@ -17,6 +17,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     lang: lang as Locale,
     path: "/Services/visas",
+    imageUrl: "/images/travel/visa.webp",
     title: SERVICES_SEO.visas.title,
     description: SERVICES_SEO.visas.description,
   });
@@ -45,8 +46,15 @@ export default async function page({
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="sr-only">{SERVICES_SEO.visas.title[lang]}</h1>
-      <AnTitle title={dic.viasa} />
+      <div className="visa-overview">
+        <h1>{dic.viasa}</h1>
+        <a className="btn-primary" href="#visa-form">{tr(lang, "طلب تأشيرة", "Apply for a visa", "Заявка на визу")}</a>
+        <div className="visa-links">
+          {visas.map((visa, index) => (
+            <a key={index} href={`#visa-${index}`}>{tr(lang, visa.countryAR, visa.countryEN, visa.countryRU)}</a>
+          ))}
+        </div>
+      </div>
       <div className="flex flex-col gap-8">
         {visas.map((visa, index) => {
           const {
@@ -89,6 +97,7 @@ export default async function page({
 
           return (
             <article
+              id={`visa-${index}`}
               key={index}
               className="card-elegant overflow-hidden"
               dir={isRTL ? "rtl" : "ltr"}
@@ -97,6 +106,7 @@ export default async function page({
                 <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[20rem]">
                   <Image
                     fill
+                    loading={index === 0 ? "eager" : "lazy"}
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     quality={75}
                     src={image}
@@ -160,7 +170,7 @@ export default async function page({
           );
         })}
       </div>
-      <VisaForm dic={dic} />
+      <VisaForm lang={lang} />
     </div>
   );
 }

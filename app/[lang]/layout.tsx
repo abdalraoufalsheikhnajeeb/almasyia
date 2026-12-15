@@ -11,6 +11,7 @@ import PhoneCall from "./components/PhoneCall";
 import Whatsapp from "./components/Whatsapp";
 import "./globals.css";
 import "./journey.css";
+import "./interior.css";
 
 const tajawal = Tajawal({
   subsets: ["latin", "arabic"],
