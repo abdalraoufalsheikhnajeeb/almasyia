@@ -61,6 +61,7 @@ export function TravelCover({ lang, slug, title, program = false }: {
 
 export function Places({ entries, lang }: { entries: Entry[]; lang: Locale }) {
   const items = entries.map(item => ({ ...localize(item, lang), src: item.src, url: item.url }));
+  const illustrated = items.some(item => item.src?.endsWith("-scene.webp"));
   return (
     <div className="place-list">
       {items.map(({ title, text, src, url }, index) => {
@@ -76,11 +77,18 @@ export function Places({ entries, lang }: { entries: Entry[]; lang: Locale }) {
                 </a>
               )}
             </div>
-            {src && <Image src={src} width={500} height={300} quality={70}
-              sizes="(min-width: 1024px) 360px, (min-width: 768px) 34vw, 95vw" alt={title || ""} />}
+            {src && <Image src={src} width={630} height={420} quality={80} loading="lazy" decoding="async"
+              sizes="(min-width: 1024px) 370px, (min-width: 768px) 36vw, 93vw" alt={title || ""} />}
           </article>
         );
       })}
+      {illustrated && (
+        <p className="guide-photo-note">
+          {tr(lang, "يتضمن الدليل صوراً توضيحية مولّدة بالذكاء الاصطناعي. قد تختلف التفاصيل عن الواقع.",
+            "This guide includes AI-generated illustrations. Details may differ from the actual locations.",
+            "В путеводителе есть иллюстрации, созданные с помощью ИИ. Детали могут отличаться от реальных мест.")}
+        </p>
+      )}
     </div>
   );
 }
