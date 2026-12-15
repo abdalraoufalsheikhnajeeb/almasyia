@@ -26,21 +26,21 @@ type CountrySliderProps = {
 
 const CountrySlider = ({ dic, data, title, subtitle }: CountrySliderProps) => {
   const [showAll, setShowAll] = useState(false);
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", active: !showAll });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", direction: dic.currLang === "ar" ? "rtl" : "ltr", active: !showAll });
 
 
   const isRTL = dic.currLang === "ar";
 
   return (
-    <section dir="ltr" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-14">
+    <section dir={isRTL ? "rtl" : "ltr"} className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-14">
       <AnTitle title={title} />
       {subtitle && (
         <p dir={isRTL ? "rtl" : "ltr"} className="-mt-4 mb-6 text-center text-base text-slate-600 lg:text-lg">
           {subtitle}
         </p>
       )}
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <button type="button" className="btn-primary mb-3 min-h-11" aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" className="btn-primary min-h-11" aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
           {showAll ? tr(dic.currLang, "عرض الشرائح", "Slideshow", "Слайды") : tr(dic.currLang, "عرض الكل", "View all", "Показать все")}
         </button>
         {!showAll && <CarouselControls api={emblaApi} lang={dic.currLang} />}

@@ -13,6 +13,7 @@ import "./globals.css";
 import "./journey.css";
 import "./interior.css";
 import "./guides.css";
+import "./controls.css";
 
 const tajawal = Tajawal({
   subsets: ["latin", "arabic"],

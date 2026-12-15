@@ -1,4 +1,5 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useState } from "react";
 import { tr } from "./i18n-util";
@@ -28,24 +29,10 @@ export default function VisaForm({ lang: l }: { lang: Lang }) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = `*Apply for a visa: 🛂*\n\n- *Name*: ${
-      formData.name
-    } 👤\n\n- *Required Visa*: ${
-      formData.requiredVisa
-    } 📝\n\n- *Number of People*: ${
-      formData.numberOfPeople
-    } 👥\n\n- *Has Children*: ${formData.hasChildren ? "Yes 🚸" : "No 🚸"}\n\n${
-      formData.hasChildren
-        ? `- *Number of Children*: ${formData.numberOfChildren} 👶`
-        : ""
-    }`;
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>
+    sendInquiry(event, l, [
+      "name", "requiredVisa", "numberOfPeople", "hasChildren", "numberOfChildren",
+    ]);
 
   return (
     <div className="flex justify-center mt-12">
@@ -149,7 +136,7 @@ export default function VisaForm({ lang: l }: { lang: Lang }) {
           >
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
           </svg>
-          {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+          {tr(l, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
         </button>
       <FormPrivacyNotice lang={l} />
       </form>

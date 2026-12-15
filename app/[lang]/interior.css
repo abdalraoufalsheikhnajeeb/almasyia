@@ -1,4 +1,4 @@
-html.dark img[src*="logo.webp"] { background: white; border-radius: .65rem; padding: 3px; }
+html.dark img:is([src$="/logo.webp"], [src$="/logo-256.webp"]) { background: white; border-radius: .65rem; padding: 3px; }
 .interior-hero { background: #103955; }
 .interior-hero::before {
   content: "";

@@ -13,7 +13,7 @@ const Locations = async ({ params: { lang } }: LocationsProps) => {
   const dictionary = await getDictionary(lang);
 
   const uaeLocation = {
-    flagSrc: "/images/emirate-flag.svg",
+    flagSrc: "/images/flags/ae.svg",
     images: [
       "/images/uae1.webp",
       "/images/uae2.webp",
@@ -31,7 +31,7 @@ const Locations = async ({ params: { lang } }: LocationsProps) => {
   };
 
   const syriaLocation = {
-    flagSrc: "/images/syria-flag.svg",
+    flagSrc: "/images/flags/sy.svg",
     images: [
       "/images/sar1.webp",
       "/images/sar2.webp",

@@ -1,8 +1,27 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useMemo, useState } from "react";
 import { CitiesByCountry, citiesByCountry } from "../data";
 import { todayISO, tr } from "./i18n-util";
+
+const countryNames: Record<string, [string, string, string]> = {
+  Syria: ["سوريا", "Syria", "Сирия"],
+  Russia: ["روسيا", "Russia", "Россия"],
+  UAE: ["الإمارات", "United Arab Emirates", "ОАЭ"],
+  Egypt: ["مصر", "Egypt", "Египет"],
+  Malaysia: ["ماليزيا", "Malaysia", "Малайзия"],
+  Thailand: ["تايلاند", "Thailand", "Таиланд"],
+  Indonesia: ["إندونيسيا", "Indonesia", "Индонезия"],
+  Maldives: ["المالديف", "Maldives", "Мальдивы"],
+  Turkey: ["تركيا", "Türkiye", "Турция"],
+};
+
+function followingDay(date: string) {
+  const day = new Date(date + "T00:00:00Z");
+  day.setUTCDate(day.getUTCDate() + 1);
+  return day.toISOString().slice(0, 10);
+}
 
 interface HotelReservationFormProps {
   lang: string;
@@ -32,7 +51,7 @@ const HotelReservationForm: React.FC<HotelReservationFormProps> = ({ lang }) => 
     setFormData((prev) => ({
       ...prev,
       arrivalDate: prev.arrivalDate || t,
-      departureDate: prev.departureDate || t,
+      departureDate: prev.departureDate || followingDay(t),
     }));
   }, []);
 
@@ -48,9 +67,9 @@ const HotelReservationForm: React.FC<HotelReservationFormProps> = ({ lang }) => 
       if (name === "arrivalDate" || name === "departureDate") {
         setFormData((prev) => {
           const next = { ...prev, [name]: value };
-          // Push departure forward if arrival > departure
-          if (name === "arrivalDate" && next.departureDate && value > next.departureDate) {
-            next.departureDate = value;
+          // Suggest one night when check-in moves past the previous check-out.
+          if (name === "arrivalDate" && next.departureDate && value >= next.departureDate) {
+            next.departureDate = followingDay(value);
           }
           return next;
         });
@@ -72,39 +91,24 @@ const HotelReservationForm: React.FC<HotelReservationFormProps> = ({ lang }) => 
     [formData.arrivalDate, today]
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = `*Hotel Reservation: 🏨*\n\n- *Country*: ${
-      formData.country
-    } 🌍\n\n- *City*: ${
-      formData.city
-    } 🏙️\n\n- *Arrival Date*: ${formData.arrivalDate} 📅\n\n- *Departure Date*: ${
-      formData.departureDate
-    } 📅\n\n- *Number of People*: ${
-      formData.numberOfPeople
-    } 👥\n\n- *Number of Children*: ${
-      hasChildren ? formData.numberOfChildren || "None" : "None"
-    } 👶`;
-
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>
+    sendInquiry(event, l, [
+      "country", "city", "arrivalDate", "departureDate", "numberOfPeople", "hasChildren", "numberOfChildren",
+    ]);
 
   return (
     <form
       onSubmit={handleSubmit}
       className="card-elegant w-full max-w-md p-6 space-y-4"
     >
-      <h3 className="heading-accent text-xl font-bold text-primary">
+      <h2 className="heading-accent text-xl font-bold text-primary">
         {tr(l, "حجز فندق", "Book a Hotel", "Бронирование отеля")}
-      </h3>
+      </h2>
 
       {/* Country */}
       <div>
         <label htmlFor="country" className="mb-1 block text-sm font-medium text-slate-700">
-          {tr(l, "اختر الدولة", "Choose the country", "Выберите страну")}
+          {tr(l, "الدولة", "Country", "Страна")}
         </label>
         <select
           id="country"
@@ -119,7 +123,7 @@ const HotelReservationForm: React.FC<HotelReservationFormProps> = ({ lang }) => 
           </option>
           {Object.keys(citiesByCountry).map((country) => (
             <option key={country} value={country}>
-              {country}
+              {countryNames[country] ? tr(l, ...countryNames[country]) : country}
             </option>
           ))}
         </select>
@@ -253,7 +257,7 @@ const HotelReservationForm: React.FC<HotelReservationFormProps> = ({ lang }) => 
         >
           <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
         </svg>
-        {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+        {tr(l, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
       </button>
       <FormPrivacyNotice lang={lang} />
     </form>

@@ -83,6 +83,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Run on every path except static files, image optimizer, and known SEO assets
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|opengraph-image.png|robots.txt|sitemap.xml|sitemap-.*\\.xml|images/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|opengraph-image.png|robots.txt|search-index.json|sitemap.xml|sitemap-.*\\.xml|images/).*)",
   ],
 };

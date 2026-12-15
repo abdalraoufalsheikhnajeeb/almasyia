@@ -128,7 +128,7 @@ const t = (key: LocalizedText, lang: Locale): string =>
 const locations = [
   {
     countryName: dictionary.uaeB,
-    flagSrc: "/images/emirate-flag.svg",
+    flagSrc: "/images/flags/ae.svg",
     cityAddress: dictionary.locationUAE,
     phone: "+971545866066",
     phoneDisplay: "+971 54 586 6066",
@@ -137,7 +137,7 @@ const locations = [
   },
   {
     countryName: dictionary.sarB,
-    flagSrc: "/images/syria-flag.svg",
+    flagSrc: "/images/flags/sy.svg",
     cityAddress: dictionary.locationSAR,
     phone: "+963950026610",
     phoneDisplay: "+963 950 026 610",
@@ -377,22 +377,22 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                   {t(dictionary.qaWhatsappDesc, lang)}
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  <span className="flex -space-x-1.5 rtl:space-x-reverse">
+                  <span className="flex gap-1.5">
                     <Image
-                      className="h-4 w-4 rounded-full object-cover ring-1 ring-white"
+                      className="flag-icon"
                       alt=""
                       aria-hidden="true"
-                      src="/images/emirate-flag.svg"
-                      width={16}
-                      height={16}
+                      src="/images/flags/ae.svg"
+                      width={20}
+                      height={15}
                     />
                     <Image
-                      className="h-4 w-4 rounded-full object-cover ring-1 ring-white"
+                      className="flag-icon"
                       alt=""
                       aria-hidden="true"
-                      src="/images/syria-flag.svg"
-                      width={16}
-                      height={16}
+                      src="/images/flags/sy.svg"
+                      width={20}
+                      height={15}
                     />
                   </span>
                   {t(dictionary.qaBothOffices, lang)}
@@ -425,22 +425,22 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                   {t(dictionary.qaCallDesc, lang)}
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-litePrimary">
-                  <span className="flex -space-x-1.5 rtl:space-x-reverse">
+                  <span className="flex gap-1.5">
                     <Image
-                      className="h-4 w-4 rounded-full object-cover ring-1 ring-white"
+                      className="flag-icon"
                       alt=""
                       aria-hidden="true"
-                      src="/images/emirate-flag.svg"
-                      width={16}
-                      height={16}
+                      src="/images/flags/ae.svg"
+                      width={20}
+                      height={15}
                     />
                     <Image
-                      className="h-4 w-4 rounded-full object-cover ring-1 ring-white"
+                      className="flag-icon"
                       alt=""
                       aria-hidden="true"
-                      src="/images/syria-flag.svg"
-                      width={16}
-                      height={16}
+                      src="/images/flags/sy.svg"
+                      width={20}
+                      height={15}
                     />
                   </span>
                   {t(dictionary.qaBothOffices, lang)}
@@ -535,6 +535,7 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                     <input
                       type="email"
                       id="email"
+                      dir="ltr"
                       name="email"
                       autoComplete="email"
                       disabled={status.loading}
@@ -674,11 +675,11 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                   >
                     <div className="flex items-center gap-3">
                       <Image
-                        className="h-7 w-7 rounded-full object-cover ring-2 ring-white shadow-sm"
-                        alt={t(loc.countryName, lang)}
+                        className="flag-icon"
+                        alt=""
                         src={loc.flagSrc}
-                        width={28}
-                        height={28}
+                        width={32}
+                        height={24}
                       />
                       <h3 className="text-base font-bold text-primary">
                         {t(loc.countryName, lang)}
@@ -690,10 +691,10 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                     </p>
                     <a
                       href={`tel:${loc.phone}`}
-                      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary tabular-nums hover:text-litePrimary"
+                      className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary tabular-nums hover:text-litePrimary"
                     >
                       <IconPhone className="h-4 w-4 text-litePrimary" />
-                      {loc.phoneDisplay}
+                      <bdi dir="ltr">{loc.phoneDisplay}</bdi>
                     </a>
 
                     <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-200/60 pt-3">
@@ -701,7 +702,7 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                         href={loc.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200/60 transition-colors hover:bg-emerald-100"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200/60 transition-colors hover:bg-emerald-100"
                       >
                         <IconWhatsapp className="h-3.5 w-3.5" />
                         WhatsApp
@@ -711,11 +712,11 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                           href={loc.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-litePrimary/10 px-2.5 py-1.5 text-xs font-semibold text-litePrimary ring-1 ring-litePrimary/20 transition-colors hover:bg-litePrimary/15"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-litePrimary/10 px-2.5 py-1.5 text-xs font-semibold text-litePrimary ring-1 ring-litePrimary/20 transition-colors hover:bg-litePrimary/15"
                         >
                           <IconMapPin className="h-3.5 w-3.5" />
                           {t(dictionary.viewOnMaps, lang)}
-                          <IconExternal className={`h-3 w-3 ${isRTL ? "rotate-180" : ""}`} />
+                          <IconExternal className={`h-3 w-3 ${isRTL ? "-scale-x-100" : ""}`} />
                         </a>
                       )}
                     </div>

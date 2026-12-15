@@ -23,8 +23,11 @@ export default function JourneyHero({ lang, hotel, flights, services }: {
   return (
     <section className="journey" aria-labelledby="journey-title">
       <div className="journey-view" aria-hidden="true">
-        <Image key={scene.id} src={`/images/travel/${scene.id}.webp`} alt="" fill sizes="(max-width: 767px) 860px, 100vw"
-          quality={80} loading="eager" fetchPriority="high" />
+        <picture key={scene.id}>
+          <source media="(max-width: 767px)" srcSet={`/images/travel/960/${scene.id}.webp`} />
+          <Image src={`/images/travel/${scene.id}.webp`} alt="" fill sizes="100vw"
+            quality={80} loading="eager" fetchPriority="high" />
+        </picture>
       </div>
       <div className="journey-inner">
         <div className="journey-copy">

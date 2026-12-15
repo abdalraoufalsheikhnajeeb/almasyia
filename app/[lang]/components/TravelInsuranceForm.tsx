@@ -1,4 +1,5 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useMemo, useState } from "react";
 import { todayISO, tr } from "./i18n-util";
@@ -54,40 +55,24 @@ const TravelInsuranceForm: React.FC<TravelInsuranceFormProps> = ({ lang }) => {
     [formData.insuranceStartDate, today]
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const finalDestination =
-      formData.destination === "Other countries"
-        ? formData.otherCountry
-        : formData.destination;
-
-    const message = `*Travel Insurance: 🏖️*\n\n- *Destination*: ${finalDestination} 🌍\n\n- *Insurance Starting Date*: ${formData.insuranceStartDate} 📅\n\n- *Insurance Ending Date*: ${formData.insuranceEndDate} 📅\n\n- *Number of People*: ${
-      formData.numberOfPeople
-    } 👥\n\n- *Trip Type*: ${
-      formData.tripType === "oneTrip"
-        ? "One Trip 🚗"
-        : "Multiple Trips Annually 🌐"
-    }`;
-
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>
+    sendInquiry(event, l, [
+      "destination", "otherCountry", "insuranceStartDate", "insuranceEndDate", "numberOfPeople", "tripType",
+    ]);
 
   return (
     <form
       onSubmit={handleSubmit}
       className="card-elegant w-full max-w-md p-6 space-y-4"
     >
-      <h3 className="heading-accent text-xl font-bold text-primary">
+      <h2 className="heading-accent text-xl font-bold text-primary">
         {tr(l, "تأمين السفر", "Travel Insurance", "Туристическое страхование")}
-      </h3>
+      </h2>
 
       {/* Destination */}
       <div>
         <label htmlFor="destination" className="mb-1 block text-sm font-medium text-slate-700">
-          {tr(l, "اختر الوجهة", "Select the Destination", "Выберите пункт назначения")}
+          {tr(l, "الوجهة", "Destination", "Пункт назначения")}
         </label>
         <select
           id="destination"
@@ -239,7 +224,7 @@ const TravelInsuranceForm: React.FC<TravelInsuranceFormProps> = ({ lang }) => {
         >
           <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
         </svg>
-        {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+        {tr(l, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
       </button>
       <FormPrivacyNotice lang={lang} />
     </form>

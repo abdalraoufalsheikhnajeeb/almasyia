@@ -44,11 +44,24 @@ async function auditPage(route) {
     assert.notEqual(url.pathname, "/_next/image", route + ": remote image optimization");
     checkAsset(url.pathname, route);
   }
-  for (const match of html.matchAll(/<img\b[^>]*srcSet="([^"]*)"/gi)) {
+  for (const match of html.matchAll(/<(?:img|source)\b[^>]*srcSet="([^"]*)"/gi)) {
     for (const candidate of match[1].split(",")) checkAsset(candidate.trim().split(/\s+/)[0], route);
   }
   assert.equal(response.headers.get("x-content-type-options"), "nosniff", route);
 }
+
+const search = await fetch(baseUrl + "/search-index.json", { redirect: "error" });
+assert.equal(search.status, 200);
+const indexed = new Set();
+for (const item of await search.json()) {
+  for (const lang of ["ar", "en", "ru"]) {
+    const route = "/" + lang + item.href;
+    assert(item[lang]?.trim(), "Missing search title for " + route);
+    assert(!indexed.has(route), "Duplicate search entry for " + route);
+    indexed.add(route);
+  }
+}
+assert.deepEqual(indexed, knownRoutes);
 
 const queue = [...routes];
 await Promise.all(Array.from({ length: 6 }, async () => {

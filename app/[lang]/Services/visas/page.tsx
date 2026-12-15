@@ -117,15 +117,15 @@ export default async function page({
                 <div className="flex flex-col gap-5 p-6 lg:p-8">
                   <div className="flex items-center gap-3">
                     <Image
-                      width={56}
-                      height={56}
+                      width={44}
+                      height={icon.includes("/flags/") ? 33 : 44}
                       quality={75}
                       src={icon}
                       alt=""
                       aria-hidden="true"
-                      className="h-14 w-14 flex-shrink-0 rounded-lg object-cover"
+                      className={icon.includes("/flags/") ? "flag-icon" : "shrink-0 rounded-lg bg-slate-100 p-1"}
                     />
-                    <h2 className="text-3xl font-bold text-accent lg:text-4xl">
+                    <h2 className="text-2xl font-bold text-accent lg:text-3xl">
                       {country}
                     </h2>
                   </div>

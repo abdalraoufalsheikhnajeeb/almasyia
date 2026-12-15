@@ -22,12 +22,12 @@ type SliderProps = {
 };
 
 const Slider = ({ dic, data, title, compact = false }: SliderProps) => {
-  const { emblaRef } = useAirlineCarousel();
+  const { emblaRef } = useAirlineCarousel(dic.currLang);
   const isRTL = dic.currLang === "ar";
 
   return (
     <section
-      dir="ltr"
+      dir={isRTL ? "rtl" : "ltr"}
       aria-label={title}
       className={`mx-auto w-full max-w-7xl px-4 ${compact ? "py-2" : "py-6"}`}
     >
@@ -45,21 +45,21 @@ const Slider = ({ dic, data, title, compact = false }: SliderProps) => {
             return (
               <div
                 key={card.id}
-                className="embla__slide flex-shrink-0 w-4/5 sm:w-1/2 lg:w-1/3 p-2"
+                className="embla__slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
               >
                 <Link
                   href={`/${dic.currLang}/airLinesBrief/${card.route}`}
                   className="group block h-full"
                 >
                   <article className="airline-tile card-elegant flex h-full flex-col overflow-hidden">
-                    <div className={`relative flex items-center justify-center bg-slate-50/60 p-3 ${compact ? "h-20 sm:h-24" : "h-32 lg:h-40"}`}>
+                    <div className={`airline-logo relative flex items-center justify-center overflow-hidden ${compact ? "h-20 sm:h-24" : "h-32 lg:h-40"}`}>
                       <Image
                         loading="lazy"
                         quality={70}
                         width={300}
                         height={140}
-                        sizes="145px"
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        sizes="170px"
+                        className="object-contain"
                         src={card.src}
                         alt=""
                       />

@@ -1,0 +1,123 @@
+/* Controls use paired surface and foreground colours, including over photography. */
+.flag-icon {
+  display: block;
+  flex: none;
+  border-radius: 15%;
+  box-shadow: 0 0 0 1px #132f4933, 0 2px 4px #06264112;
+}
+.dark .flag-icon { box-shadow: 0 0 0 1px #e2efff66, 0 2px 6px #0003; }
+.social-link, .slide-controls button, .search-trigger, .search-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #7996b059;
+  box-shadow: var(--shadow-sm);
+  transition: background-color .18s, color .18s, transform .18s;
+}
+.social-link { color: #fff; background: #245070; border-color: #ffffff55; box-shadow: var(--shadow-md); }
+.social-link[href*="facebook"] { background: #1164ce; }
+.social-link[href*="instagram"] { background: linear-gradient(40deg,#c34618,#c32368 48%,#6743bc); }
+.social-link[href*="youtube"] { background: #d91321; }
+.social-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+footer nav li a { display: inline-flex; align-items: center; min-height: 32px; }
+footer nav li a:hover { text-decoration: underline; text-underline-offset: .3em; }
+footer nav ul { text-align: center; }
+@media (min-width:768px) { footer nav ul { text-align: start; } }
+.slide-controls { display: flex; align-items: center; gap: .45rem; }
+
+.slide-controls svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.slide-controls[dir=rtl] :is(.slide-prev,.slide-next) svg { transform: scaleX(-1); }
+.slide-controls.over-photo {
+  position: absolute;
+  inset-inline: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.over-photo button {
+  pointer-events: auto;
+  background: #fffffff5;
+  color: #103955;
+  border-color: #fff;
+  box-shadow: 0 3px 14px #06192f59, 0 0 0 1px #08223d30;
+}
+.dark .over-photo button { background: #081b30f5; color: #fff; border-color: #fff9; }
+.slide-controls button:hover, .search-trigger:hover, .search-close:hover { background: #19486a; color: white; }
+.dark .slide-controls button:hover, .dark .search-trigger:hover, .dark .search-close:hover { background: #efcf90; color: #102c41; }
+.over-photo button:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px #123b5a; }
+.slide-controls button:active, .social-link:active { transform: scale(.94); }
+html .airline-tile .airline-logo { background: #fff; }
+.airline-logo img { width: 82%; height: 100%; }
+.airline-logo img:is([src*="/flyCham."], [src*="/britishAirways."], [src*="/syrianair."], [src*="/fanceair."]) {
+  width: min(80%, 176px);
+  height: 210%;
+}
+.airline-logo img:is([src*="/etihadairways."], [src*="/jordanair."]) { height: 150%; }
+.airline-logo img[src*="/singapore-airlines."] { height: 72%; }
+.over-photo button svg { width: 20px; height: 20px; }
+.over-photo button { width: 40px; height: 40px; }
+.flight-options { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.flight-options fieldset { display: grid; grid-template-columns: repeat(2, 1fr); background: var(--color-bg); border: 1px solid #7996b05e; border-radius: 1rem; padding: 3px; }
+.flight-options span { display: grid; place-items: center; cursor: pointer; min-height: 44px; padding: .3rem .85rem; text-align: center; font-size: .9rem; font-weight: 600; color: var(--color-text); border-radius: .8rem; }
+.flight-options input:checked + span { background: #18476a; color: white; box-shadow: var(--shadow-sm); }
+.dark .flight-options input:checked + span { background: #efcf90; color: #102c41; }
+.flight-options input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.add-return { min-height: 44px; align-self: end; border: 1px dashed currentColor; color: var(--color-text); border-radius: .75rem; font-size: .9rem; font-weight: 600; }
+.add-return:hover, .flight-options label:hover { background: var(--color-border); border-radius: .8rem; }
+.dark #arrival-error { color: #ffabb7; }
+#arrival[aria-invalid] { border-color: #e25467; }
+@media (max-width: 639px) {
+  .flight-options fieldset { width: 100%; }
+  .flight-options span { padding-inline: .2rem; font-size: .82rem; }
+
+
+  .slide-controls { gap: .25rem; }
+}
+
+html:has(.site-search[open]) { overflow: hidden; }
+.site-search {
+  position: fixed;
+  inset: clamp(12px, 9dvh, 6rem) 0 auto;
+  margin: 0 auto;
+  width: min(94vw, 37rem);
+  max-width: none;
+  border-radius: 1.4rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 80px #01132152;
+}
+.site-search::backdrop { background: #04162899; backdrop-filter: blur(5px); }
+.search-inner { max-height: 82dvh; display: flex; flex-direction: column; }
+.search-line { display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid var(--color-border); padding: .8rem 1rem; }
+.search-line input { flex: 1; background: transparent; padding: .65rem .25rem; min-width: 0; border-radius: .5rem; color: var(--color-text-strong); }
+.search-line:focus-within { box-shadow: inset 0 -2px var(--color-focus); }
+.search-line input:focus-visible { outline: none; }
+.search-line input::placeholder { color: var(--color-text-muted); }
+.search-inner p { padding: .95rem 1.35rem .5rem; color: var(--color-text-muted); font-weight: 600; font-size: .9rem; }
+.search-results { overflow-y: auto; overscroll-behavior: contain; padding: .25rem .55rem .65rem; }
+.search-results a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 50px; border-radius: .85rem; padding: .65rem .9rem; font-weight: 600; }
+.search-results a:hover, .search-results a:focus-visible { background: var(--color-border); }
+.search-results svg { flex: none; }
+[dir=rtl] .search-results svg { transform: scaleX(-1); }
+@media (min-width:1024px) and (max-width:1365px) {
+  nav.fixed .desktop-links a { padding-inline: .5rem; font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .nav-tools { gap: 0; }
+  .nav-tools button:has(.flag-icon) { gap: .25rem; padding-inline: .5rem; }
+  nav.fixed > div > a img { height: 40px; }
+  .search-line { gap: .25rem; padding: .5rem; }
+}
+@media (min-width:1024px) and (max-width:1140px) {
+  .nav-tools .nav-flight { display: none; }
+}
+
+.dark .card-elegant .text-emerald-600 { color: #62ddb1; }
+html { scroll-padding-bottom: 6rem; }

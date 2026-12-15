@@ -1,5 +1,6 @@
 "use client";
-import { useState, useRef } from "react";
+import SiteSearch from "./SiteSearch";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -70,6 +71,19 @@ const NavItem = ({
 const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [isOpen]);
   const pathName = usePathname() ?? "";
 
   const isActive = (path: string) => {
@@ -80,7 +94,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
   };
 
   return (
-    <nav
+    <nav ref={nav}
       onKeyDown={(event) => {
         if (isOpen && event.key === "Escape" && !event.defaultPrevented) {
           event.preventDefault();
@@ -97,6 +111,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
         <Link
           href={`/${lang}`}
           className="flex-shrink-0"
+          onClick={() => setIsOpen(false)}
           aria-label={labels.home + " · Alnujoom Almasiya"}
         >
           <Image
@@ -112,7 +127,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
         </Link>
 
         {/* Desktop Nav Items */}
-        <div className="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2">
+        <div className="desktop-links hidden lg:flex lg:items-center lg:gap-1 xl:gap-2">
           <NavItem
             href={`/${lang}`}
             label={labels.home}
@@ -137,11 +152,12 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
         </div>
 
         {/* Right side: Theme + Locale (always visible) + Burger (mobile) */}
-        <div className="flex flex-shrink-0 items-center gap-2">
-          <Link className="nav-flight hidden sm:inline-flex" href={`/${lang}/Services/airLines`}>
+        <div className="nav-tools flex flex-shrink-0 items-center gap-1 sm:gap-2">
+          <Link onClick={() => setIsOpen(false)} className="nav-flight hidden sm:inline-flex" href={`/${lang}/Services/airLines`}>
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" aria-hidden="true"><path d="M2.5 19h19v2h-19zm19-9.9a1.5 1.5 0 0 0-1.84-1L15 9.3 8.5 3.2l-2 .5 3.9 6.7-4.7 1.2-1.8-1.4-1.5.4 2.8 4.7 15.3-4.1a1.6 1.6 0 0 0 1-2.1Z"/></svg>
             {labels.flights}
           </Link>
+          <SiteSearch lang={lang} onOpen={() => setIsOpen(false)} />
           <ThemeToggle lang={lang} />
           <LocaleSwitcher onSelect={() => setIsOpen(false)} />
 

@@ -1,4 +1,5 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useMemo, useState } from "react";
 import { todayISO, tr } from "./i18n-util";
@@ -51,34 +52,19 @@ const DeliveryForm: React.FC<DeliveryFormProps> = ({ lang }) => {
     [formData.submissionDate, today]
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = `*Documents Delivery: 📄*\n\n- *Sender Name*: ${
-      formData.senderName
-    }\n- *Submission Date*: ${formData.submissionDate}\n- *Dispatch Date*: ${
-      formData.dispatchDate
-    }\n\n- *Place of Delivery*: ${
-      formData.placeOfDelivery
-    } 📍\n\n- *Recipient Number*: ${
-      formData.recipientNumber
-    } ☎️\n\n- *Urgency*: ${
-      formData.urgency === "urgent" ? "Urgent 🚨" : "Normal"
-    }`;
-
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>
+    sendInquiry(event, l, [
+      "senderName", "submissionDate", "dispatchDate", "placeOfDelivery", "recipientNumber", "urgency",
+    ]);
 
   return (
     <form
       onSubmit={handleSubmit}
       className="card-elegant w-full max-w-md p-6 space-y-4"
     >
-      <h3 className="heading-accent text-xl font-bold text-primary">
+      <h2 className="heading-accent text-xl font-bold text-primary">
         {tr(l, "توصيل المستندات", "Documents Delivery", "Доставка документов")}
-      </h3>
+      </h2>
 
       <div>
         <label htmlFor="senderName" className="mb-1 block text-sm font-medium text-slate-700">
@@ -206,7 +192,7 @@ const DeliveryForm: React.FC<DeliveryFormProps> = ({ lang }) => {
         >
           <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
         </svg>
-        {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+        {tr(l, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
       </button>
       <FormPrivacyNotice lang={lang} />
     </form>

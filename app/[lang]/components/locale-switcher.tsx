@@ -7,9 +7,9 @@ import { i18n, type Locale } from "../../../i18n-config";
 import Image from "next/image";
 
 const LOCALE_META: Record<Locale, { label: string; native: string; flag: string }> = {
-  en: { label: "English", native: "English", flag: "/images/en.svg" },
-  ar: { label: "Arabic", native: "العربية", flag: "/images/ar.svg" },
-  ru: { label: "Russian", native: "Русский", flag: "/images/ru.svg" },
+  en: { label: "English", native: "English", flag: "/images/flags/gb.svg" },
+  ar: { label: "Arabic", native: "العربية", flag: "/images/flags/sa.svg" },
+  ru: { label: "Russian", native: "Русский", flag: "/images/flags/ru.svg" },
 };
 
 /** Persist user's manual locale choice so middleware respects it next visit. */
@@ -79,10 +79,10 @@ export default function LocaleSwitcher({
                 >
                   <Image
                     quality={75}
-                    width={24}
-                    height={24}
-                    className="rounded-full object-cover ring-1 ring-white shadow-sm"
-                    alt={`${meta.label} flag`}
+                    width={28}
+                    height={21}
+                    className="flag-icon"
+                    alt=""
                     src={meta.flag}
                   />
                   <span className="text-xs font-semibold">{meta.native}</span>
@@ -108,10 +108,10 @@ export default function LocaleSwitcher({
       >
         <Image
           quality={75}
-          width={20}
-          height={20}
-          className="rounded-full object-cover"
-          alt={`${LOCALE_META[currentLocale].label} flag`}
+          width={28}
+          height={21}
+          className="flag-icon"
+          alt=""
           src={LOCALE_META[currentLocale].flag}
         />
         <span className="hidden sm:inline">
@@ -152,7 +152,7 @@ export default function LocaleSwitcher({
                     setIsOpen(false);
                     onSelect?.();
                   }}
-                  className={`flex items-center gap-3 px-3 py-2 text-sm transition-colors ${
+                  className={`flex min-h-11 items-center gap-3 px-3 py-2 text-sm transition-colors ${
                     isActive
                       ? "bg-white/50 font-semibold text-primary"
                       : "text-slate-700 hover:bg-white/40"
@@ -160,13 +160,13 @@ export default function LocaleSwitcher({
                 >
                   <Image
                     quality={75}
-                    width={22}
-                    height={22}
-                    className="rounded-full object-cover"
-                    alt={`${meta.label} flag`}
+                    width={28}
+                    height={21}
+                    className="flag-icon"
+                    alt=""
                     src={meta.flag}
                   />
-                  <span>{meta.native}</span>
+                  <span lang={locale}>{meta.native}</span>
                   {isActive && (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

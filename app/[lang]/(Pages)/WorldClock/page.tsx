@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Locale } from "../../../../i18n-config";
 import { getDictionary } from "../../../../get-dictionary";
@@ -51,9 +52,7 @@ export default async function WorldClock({
             key={zone.nameEN}
             className="clock-tile card-elegant flex min-w-0 flex-col items-start gap-2 p-4"
           >
-            <span className="text-sm font-bold text-accent" aria-hidden="true">
-              {zone.flag}
-            </span>
+            <Image className="flag-icon" src={`/images/flags/${zone.flag}.svg`} alt="" width={32} height={24} />
             <h2 className="text-base font-semibold text-primary">
               {locale === "en"
                 ? zone.nameEN

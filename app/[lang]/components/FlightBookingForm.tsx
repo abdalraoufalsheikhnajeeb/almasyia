@@ -1,4 +1,5 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useMemo, useState } from "react";
 import { todayISO, tr } from "./i18n-util";
@@ -11,6 +12,7 @@ type Lang = "ar" | "en" | "ru";
 
 const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
 
+  const [oneWay, setOneWay] = useState(false);
   // Use empty string on first render to avoid SSR/client mismatch from new Date()
   const [formData, setFormData] = useState({
     departure: "",
@@ -58,31 +60,38 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
     [formData.outboundDate, today]
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = `*Book a Flight: ✈️*\n\n- *Place of Departure*: ${
-      formData.departure
-    }\n\n- *Arrival Area*: ${
-      formData.arrival
-    }\n\n- *Outbound Date*: ${formData.outboundDate}\n\n- *Return Date*: ${formData.returnDate}\n\n- *Number of Adults*: ${
-      formData.numberOfAdults
-    }\n\n- *Number of Children*: ${
-      formData.numberOfChildren || "None"
-    }\n\n- *Number of Infants*: ${
-      formData.numberOfInfants || "None"
-    }\n\n- *Travel Class*: ${formData.travelClass}`;
+  const samePlace = Boolean(formData.arrival.trim()) &&
+    formData.arrival.trim().toLowerCase() === formData.departure.trim().toLowerCase();
 
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    if (samePlace) {
+      event.preventDefault();
+      event.currentTarget.querySelector<HTMLInputElement>("#arrival")?.focus();
+      return;
+    }
+    sendInquiry(event, lang, [
+      "journeyType", "departure", "arrival", "outboundDate", "returnDate", "numberOfAdults", "numberOfChildren", "numberOfInfants", "travelClass",
+    ]);
   };
 
   return (
     <form id="flight-form" onSubmit={handleSubmit} className="flight-booking card-elegant w-full max-w-3xl p-4 sm:p-5">
-      <h2 className="heading-accent mb-3 text-xl font-bold text-primary sm:text-2xl">
-        {tr(lang, "حجز رحلة طيران", "Book a Flight", "Бронирование рейса")}
-      </h2>
+      <div className="flight-options">
+        <h2 className="text-xl font-bold text-primary sm:text-2xl">
+          {tr(lang, "حجز رحلة طيران", "Book a Flight", "Бронирование рейса")}
+        </h2>
+        <fieldset>
+          <legend className="sr-only">{tr(lang, "نوع الرحلة", "Trip type", "Тип перелёта")}</legend>
+          {[false, true].map((single) => (
+            <label key={String(single)}>
+              <input className="sr-only" type="radio" name="journeyType" value={single ? "single" : "return"}
+                checked={oneWay === single} onChange={() => setOneWay(single)} />
+              <span>{single ? tr(lang, "ذهاب فقط", "One way", "В одну сторону")
+                : tr(lang, "ذهاب وعودة", "Round trip", "Туда и обратно")}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-5">
         {/* Departure */}
@@ -98,7 +107,7 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
             onChange={handleChange}
             className="input-elegant"
             autoComplete="off"
-            placeholder={tr(lang, "المدينة أو المطار", "City or airport", "Город или аэропорт")}
+            placeholder={tr(lang, "مدينة أو مطار", "City or airport", "Город / код")}
             required
           />
         </div>
@@ -110,17 +119,24 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
           </label>
           <input
             id="arrival"
+            aria-invalid={samePlace || undefined}
+            aria-describedby={samePlace ? "arrival-error" : undefined}
             type="text"
             name="arrival"
             value={formData.arrival}
             onChange={handleChange}
             className="input-elegant"
             autoComplete="off"
-            placeholder={tr(lang, "المدينة أو المطار", "City or airport", "Город или аэропорт")}
+            placeholder={tr(lang, "مدينة أو مطار", "City or airport", "Город / код")}
             required
           />
         </div>
 
+        {samePlace && (
+          <p id="arrival-error" role="alert" className="col-span-2 text-sm font-bold text-rose-700">
+            {tr(lang, "اختر مدينة أو مطار وصول مختلفاً عن المغادرة.", "Choose a different arrival city or airport.", "Выберите другой город или аэропорт прибытия.")}
+          </p>
+        )}
         {/* Outbound Date */}
         <div>
           <label htmlFor="outboundDate" className="mb-1 block text-sm font-medium text-slate-700">
@@ -140,25 +156,29 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
           />
         </div>
 
-        {/* Return Date */}
-        <div>
-          <label htmlFor="returnDate" className="mb-1 block text-sm font-medium text-slate-700">
-            {tr(lang, "تاريخ العودة", "Return date", "Возвращение")}
-          </label>
-          <input
-            type="date"
-            id="returnDate"
-            name="returnDate"
-            min={returnMin}
-            value={formData.returnDate}
-            onChange={handleChange}
-            className="input-elegant"
-            lang="en"
-            inputMode="numeric"
-            required
-          />
-        </div>
-
+        {oneWay ? (
+          <button type="button" className="add-return" onClick={() => setOneWay(false)}>
+            {tr(lang, "+ إضافة عودة", "+ Add return", "+ Обратно")}
+          </button>
+        ) : (
+          <div>
+            <label htmlFor="returnDate" className="mb-1 block text-sm font-medium text-slate-700">
+              {tr(lang, "تاريخ العودة", "Return date", "Возвращение")}
+            </label>
+            <input
+              type="date"
+              id="returnDate"
+              name="returnDate"
+              min={returnMin}
+              value={formData.returnDate}
+              onChange={handleChange}
+              className="input-elegant"
+              lang="en"
+              inputMode="numeric"
+              required
+            />
+          </div>
+        )}
         {/* Number of Adults */}
         <div>
           <label htmlFor="numberOfAdults" className="mb-1 block text-sm font-medium text-slate-700">
@@ -230,7 +250,7 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
             className="input-elegant"
           >
             <option value="economy">
-              {tr(lang, "سياحية", "Economy", "Туристический")}
+              {tr(lang, "سياحية", "Economy", "Эконом")}
             </option>
             <option value="business">
               {tr(lang, "رجال الأعمال", "Business", "Бизнес")}
@@ -240,7 +260,7 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
       </div>
 
       <div className="mt-4 flex justify-center">
-        <button type="submit" className="btn-accent">
+        <button type="submit" className="btn-accent w-full sm:w-auto">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -250,7 +270,7 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
           >
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
           </svg>
-          {tr(lang, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+          {tr(lang, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
         </button>
       </div>
       <FormPrivacyNotice lang={lang} compact />

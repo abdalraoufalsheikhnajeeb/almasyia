@@ -48,15 +48,15 @@ export default function PhoneCall({ lang }: { lang: string }) {
           <Link
             href="tel:+971545866066"
             aria-label={tr(lang, "اتصل بالإمارات", "Call UAE", "Позвонить в ОАЭ") + " +971 54 586 6066"}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
+            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
           >
             <Image
               quality={75}
-              width={28}
-              height={28}
-              className="rounded-full object-cover"
-              alt="UAE flag"
-              src="/images/emirate-flag.svg"
+              width={32}
+              height={24}
+              className="flag-icon"
+              alt=""
+              src="/images/flags/ae.svg"
             />
             <span dir="ltr" className="text-sm font-medium text-primary tabular-nums">
               +971 54 586 6066
@@ -65,15 +65,15 @@ export default function PhoneCall({ lang }: { lang: string }) {
           <Link
             href="tel:+963950026610"
             aria-label={tr(lang, "اتصل بسوريا", "Call Syria", "Позвонить в Сирию") + " +963 950 026 610"}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
+            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
           >
             <Image
               quality={75}
-              width={28}
-              height={28}
-              className="rounded-full object-cover"
-              alt="Syria flag"
-              src="/images/syria-flag.svg"
+              width={32}
+              height={24}
+              className="flag-icon"
+              alt=""
+              src="/images/flags/sy.svg"
             />
             <span dir="ltr" className="text-sm font-medium text-primary tabular-nums">
               +963 950 026 610

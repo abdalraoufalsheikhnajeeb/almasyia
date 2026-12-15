@@ -188,7 +188,7 @@ export default function ThemeToggle({ lang = "en" }: { lang?: string }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => update(opt.value)}
-                  className={`flex min-h-11 w-full items-center gap-3 px-3 py-2 text-sm transition-colors ${
+                  className={`flex min-h-11 w-full min-h-11 items-center gap-3 px-3 py-2 text-sm transition-colors ${
                     active
                       ? "bg-white/50 font-semibold text-primary"
                       : "text-slate-700 hover:bg-white/40"

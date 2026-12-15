@@ -1,4 +1,5 @@
 "use client";
+import { sendInquiry } from "./sendInquiry";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useState } from "react";
 import { todayISO, tr } from "./i18n-util";
@@ -25,14 +26,10 @@ const TaxiDeliveryForm: React.FC<TaxiDeliveryFormProps> = ({ lang }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = `*Taxi Airport Delivery: ✈️🚖*\n\n- *Name*: ${formData.name} 👤\n\n- *Arrival Date*: ${formData.arrivalDate} 📅\n\n- *Arrival Time*: ${formData.arrivalTime} ⏰\n\n- *Number of Passengers*: ${formData.numberOfPassengers} 👥\n\n- *Arrival Airport*: ${formData.arrivalAirport} 🛬\n\n- *Delivery Location*: ${formData.deliveryLocation} 📍`;
-    const whatsappUrl = `https://wa.me/971545866066?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  };
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>
+    sendInquiry(event, l, [
+      "name", "arrivalDate", "arrivalTime", "numberOfPassengers", "arrivalAirport", "deliveryLocation",
+    ]);
 
   // Set today after mount to avoid SSR mismatch
   const [today, setToday] = useState("");
@@ -46,9 +43,9 @@ const TaxiDeliveryForm: React.FC<TaxiDeliveryFormProps> = ({ lang }) => {
       onSubmit={handleSubmit}
       className="card-elegant w-full max-w-md p-6 space-y-4"
     >
-      <h3 className="heading-accent text-xl font-bold text-primary">
+      <h2 className="heading-accent text-xl font-bold text-primary">
         {tr(l, "حجز تاكسي المطار", "Airport Taxi Booking", "Заказ такси в аэропорт")}
-      </h3>
+      </h2>
 
       <div>
         <label htmlFor="name" className="mb-1 block text-sm font-medium text-slate-700">
@@ -157,7 +154,7 @@ const TaxiDeliveryForm: React.FC<TaxiDeliveryFormProps> = ({ lang }) => {
         >
           <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
         </svg>
-        {tr(l, "إرسال المعلومات", "Send Info", "Отправить информацию")}
+        {tr(l, "متابعة عبر واتساب", "Continue on WhatsApp", "Перейти в WhatsApp")}
       </button>
       <FormPrivacyNotice lang={lang} />
     </form>

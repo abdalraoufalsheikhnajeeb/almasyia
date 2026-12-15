@@ -1,5 +1,5 @@
 "use client";
-import { useCallback } from "react";
+import CarouselControls from "./CarouselControls";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,41 +18,6 @@ interface LocationCardProps {
   whatsLink: string;
   findUsLabel?: string;
 }
-
-const ArrowButton = ({
-  direction,
-  onClick,
-  lang,
-}: {
-  lang: string;
-  direction: "next" | "prev";
-  onClick: () => void;
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label={direction === "next" ? tr(lang, "الصورة التالية", "Next slide", "Следующее фото") : tr(lang, "الصورة السابقة", "Previous slide", "Предыдущее фото")}
-    className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-primary shadow-md ring-1 ring-slate-200 backdrop-blur transition-all hover:scale-110 hover:bg-white ${
-      direction === "next" ? "right-3" : "left-3"
-    }`}
-  >
-    <svg
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2.5}
-        d={direction === "next" ? "M9 5l7 7-7 7" : "M15 19l-7-7 7-7"}
-      />
-    </svg>
-  </button>
-);
 
 const IconMapPin = ({ className }: { className?: string }) => (
   <svg
@@ -89,33 +54,24 @@ const LocationCard: React.FC<LocationCardProps> = ({
   whatsLink,
   findUsLabel = "Find Us on Google Maps",
 }) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", direction: lang === "ar" ? "rtl" : "ltr" });
 
   return (
     <article className="card-elegant overflow-hidden">
       {/* Header: flag + country name */}
-      <header className="flex items-center gap-3 border-b border-white/40 bg-gradient-to-r from-litePrimary/10 via-white/40 to-accent/10 px-6 py-4">
+      <header className="flex items-center gap-3 border-b border-white/40 bg-gradient-to-r from-litePrimary/10 via-transparent to-accent/10 px-6 py-4">
         <Image
           width={40}
-          height={40}
+          height={30}
           quality={70}
           src={flagSrc}
-          alt={`${locationName} flag`}
-          className="h-10 w-10 rounded-full object-cover ring-2 ring-white shadow-sm"
+          alt=""
+          className="flag-icon"
         />
         <h3 className="text-2xl font-bold text-primary">{locationName}</h3>
       </header>
 
-      <div className="grid gap-6 p-6 lg:grid-cols-5">
+      <div className="grid gap-5 p-3 sm:p-6 lg:grid-cols-5">
         {/* Info side */}
         <div className="flex flex-col gap-3 lg:col-span-2">
           {/* Address */}
@@ -135,10 +91,8 @@ const LocationCard: React.FC<LocationCardProps> = ({
 
           {/* Phone */}
           <Link
-            target="_blank"
-            href={whatsLink}
-            rel="noopener noreferrer"
-            aria-label={`WhatsApp ${locationName}: ${phoneNumber}`}
+            href={`tel:${phoneNumber.replace(/\s/g, "")}`}
+            aria-label={`${tr(lang, "اتصل", "Call", "Позвонить")} · ${locationName} · ${phoneNumber}`}
             className="group flex items-center gap-3 rounded-xl border border-white/60 bg-white/70 backdrop-blur p-4 transition-all hover:border-litePrimary/30 hover:bg-white hover:shadow-sm"
           >
             <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
@@ -152,12 +106,15 @@ const LocationCard: React.FC<LocationCardProps> = ({
             </p>
           </Link>
 
+          <a className="btn-primary justify-center" href={whatsLink} target="_blank" rel="noopener noreferrer">
+            {tr(lang, "مراسلة عبر واتساب", "Chat on WhatsApp", "Написать в WhatsApp")}
+          </a>
           {/* Google Maps button */}
           <Link
             target="_blank"
             href={googleMapsUrl}
             rel="noopener noreferrer"
-            className="btn-primary mt-2 justify-center"
+            className="flex min-h-11 items-center justify-center gap-2 font-bold text-primary underline underline-offset-4"
           >
             <IconMapPin className="h-5 w-5" />
             {findUsLabel}
@@ -165,7 +122,7 @@ const LocationCard: React.FC<LocationCardProps> = ({
         </div>
 
         {/* Gallery side */}
-        <div className="relative lg:col-span-3" dir="ltr">
+        <div className="relative self-center lg:col-span-3" dir={lang === "ar" ? "rtl" : "ltr"}>
           <div
             className="embla overflow-hidden rounded-xl"
             ref={emblaRef}
@@ -183,7 +140,7 @@ const LocationCard: React.FC<LocationCardProps> = ({
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                       quality={70}
                       src={image}
-                      alt={`${locationName} office ${index + 1}`}
+                      alt={`${tr(lang, "مكتب", "Office", "Офис")} · ${locationName} · ${index + 1}`}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -192,10 +149,7 @@ const LocationCard: React.FC<LocationCardProps> = ({
             </div>
           </div>
           {images.length > 1 && (
-            <>
-              <ArrowButton lang={lang} direction="prev" onClick={scrollPrev} />
-              <ArrowButton lang={lang} direction="next" onClick={scrollNext} />
-            </>
+            <CarouselControls lang={lang} api={emblaApi} overlay />
           )}
         </div>
       </div>
