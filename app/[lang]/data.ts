@@ -1623,9 +1623,9 @@ export const Maldives = [
     nameRU: "Мальдивы",
     src: "/images/Maldives/1.webp",
     descriptionAR:
-      "تقع جزر المالديف في جنوب قارة آسيا في المحيط الهندي، ويمر عليها خط الاستواء جنوبًا، وتقع جنوب غرب سريلانكا والهند./nوتعتبر مالي العاصمة الرسمية لجزر المالديف، ويبلغ عدد سكانها حوالي 103,693 نسمة وتعتبر المدينة الأكبر من حيث عدد السكان  تسمى جزر المالديف بجمهورية جزر المالديف التي اشتق اسمها من الكلمة ماهال التي تعني باللغة العربية (جزر القصر) والإسلام السني يعتبر الديانة الرسمية في الدولة تحتوي جزرالمالديف حوالي 1,200 جزيرة، 200 جزيرة منها تعتبرمأهولة بالسكان، وتقع جميع هذه الجزر شمال خط الاستواء في المحيط الهندي، وتتوزع إلى عدد من الجزز المرجانية الجميلة.والرائعة./nقصد جزر المالديف العديد من محبي السياحة في العالم ويمكن لأصحاب الميزانية المحدودة التخطيط بشكل مدروس لزيارتها كما يمكن ممارسة نشاطات الغطس والغوص الفريدة في آسيا،كما يميزها الشواطئ الرملية البيضاء الناعمة لتي تجذب السياح من جميع أنحاء العالم وأيضا تتميز جزر المالديف بمياهها الفيروزية الصافية التي تسمح للزوار بمشاهدة الأسماك والشعاب المرجانية عن قرب./nتعتبر جزر المالديف من الجهات المحببة للأزواج الرومانسيين التي تمكنهم من التمتع بظاهرة النجوم المتوهجة والمشرقة ومشاهدة عدد كبير من النجوم والمخطط الخافت لدرب الثوبان وايضا الاسترخاء ومشاهدة غروب الشمس والتي تعتبر من أفضل المناظر الرائعة في العالم، كما يمكن الاسترخاء والاستمتاع بالأنشطة المختلفة مثل السباحة والغوص وركوب الأمواج./n/n",
+      "تقع جزر المالديف في جنوب قارة آسيا في المحيط الهندي، ويمر عليها خط الاستواء جنوبًا، وتقع جنوب غرب سريلانكا والهند. وتعتبر مالي العاصمة الرسمية لجزر المالديف، ويبلغ عدد سكانها حوالي 103,693 نسمة وتعتبر المدينة الأكبر من حيث عدد السكان  تسمى جزر المالديف بجمهورية جزر المالديف التي اشتق اسمها من الكلمة ماهال التي تعني باللغة العربية (جزر القصر) والإسلام السني يعتبر الديانة الرسمية في الدولة تحتوي جزرالمالديف حوالي 1,200 جزيرة، 200 جزيرة منها تعتبرمأهولة بالسكان، وتقع جميع هذه الجزر شمال خط الاستواء في المحيط الهندي، وتتوزع إلى عدد من الجزز المرجانية الجميلة.والرائعة. قصد جزر المالديف العديد من محبي السياحة في العالم ويمكن لأصحاب الميزانية المحدودة التخطيط بشكل مدروس لزيارتها كما يمكن ممارسة نشاطات الغطس والغوص الفريدة في آسيا،كما يميزها الشواطئ الرملية البيضاء الناعمة لتي تجذب السياح من جميع أنحاء العالم وأيضا تتميز جزر المالديف بمياهها الفيروزية الصافية التي تسمح للزوار بمشاهدة الأسماك والشعاب المرجانية عن قرب. تعتبر جزر المالديف من الجهات المحببة للأزواج الرومانسيين التي تمكنهم من التمتع بظاهرة النجوم المتوهجة والمشرقة ومشاهدة عدد كبير من النجوم والمخطط الخافت لدرب الثوبان وايضا الاسترخاء ومشاهدة غروب الشمس والتي تعتبر من أفضل المناظر الرائعة في العالم، كما يمكن الاسترخاء والاستمتاع بالأنشطة المختلفة مثل السباحة والغوص وركوب الأمواج.",
     descriptionEN:
-      "The Maldives are located in southern Asia in the Indian Ocean, with the equator passing to the south, and they are located southwest of Sri Lanka and India./nMale is considered the official capital of the Maldives, with a population of about 103,693 people. It is considered the largest city in terms of population. The Maldives is called the Republic of the Maldives, whose name is derived from the word Mahal, which means in Arabic (Palace Islands). Sunni Islam is considered the official religion in the country. The Maldives contains about 1,200 islands, 200 of which are considered inhabited. All of these islands are located north of the equator in the Indian Ocean, and are divided into a number of beautiful and wonderful coral islands./nThe Maldives is visited by many tourism lovers in the world, and those with a limited budget can plan their visit thoughtfully. It is also possible to practice unique snorkeling and diving activities in Asia. It is also distinguished by soft white sandy beaches that attract tourists from all over the world. The Maldives is also distinguished by its clear turquoise waters that allow visitors Watch fish and coral reefs up close./nThe Maldives is considered one of the favorite destinations for romantic couples, as it enables them to enjoy the phenomenon of glowing and bright stars, see a large number of stars and the faint outline of the Thuban Trail, and also relax and watch the sunset, which is considered one of the best wonderful views in the world. They can also relax and enjoy various activities such as swimming, diving and surfing. .",
+      "The Maldives are located in southern Asia in the Indian Ocean, with the equator passing to the south, and they are located southwest of Sri Lanka and India. Male is considered the official capital of the Maldives, with a population of about 103,693 people. It is considered the largest city in terms of population. The Maldives is called the Republic of the Maldives, whose name is derived from the word Mahal, which means in Arabic (Palace Islands). Sunni Islam is considered the official religion in the country. The Maldives contains about 1,200 islands, 200 of which are considered inhabited. All of these islands are located north of the equator in the Indian Ocean, and are divided into a number of beautiful and wonderful coral islands. The Maldives is visited by many tourism lovers in the world, and those with a limited budget can plan their visit thoughtfully. It is also possible to practice unique snorkeling and diving activities in Asia. It is also distinguished by soft white sandy beaches that attract tourists from all over the world. The Maldives is also distinguished by its clear turquoise waters that allow visitors Watch fish and coral reefs up close. The Maldives is considered one of the favorite destinations for romantic couples, as it enables them to enjoy the phenomenon of glowing and bright stars, see a large number of stars and the faint outline of the Thuban Trail, and also relax and watch the sunset, which is considered one of the best wonderful views in the world. They can also relax and enjoy various activities such as swimming, diving and surfing.",
     descriptionRU:
       "Мальдивы расположены в южной части Азии в Индийском океане, экватор проходит на юг, и расположены к юго-западу от Шри-Ланки и Индии.Официальной столицей Мальдив считается Мале с населением около 103 693 человек. Он считается крупнейшим по численности населения городом. Мальдивы называют Мальдивской Республикой, название которой происходит от слова Махал, что означает. на арабском языке (Дворцовые острова). Официальной религией в стране считается суннитский ислам. На Мальдивах находится около 1200 островов, 200 из которых считаются обитаемыми. Все эти острова расположены к северу от экватора в Индийском океане. на ряд прекрасных и чудесных коралловых островов.Мальдивы посещают многие любители туризма со всего мира, и те, у кого ограниченный бюджет, могут тщательно спланировать свое посещение. В Азии также можно заняться уникальными видами подводного плавания и дайвинга. Они также отличаются мягкими белыми песчаными пляжами, которые привлекают туристов. Мальдивы также отличаются своими чистыми бирюзовыми водами, которые позволяют посетителям наблюдать за рыбами и коралловыми рифами вблизи.Мальдивы считаются одним из излюбленных мест романтических пар, поскольку они позволяют им насладиться феноменом сияющих и ярких звезд, увидеть большое количество звезд и слабые очертания тропы Тубан, а также расслабиться и полюбоваться закатом. который считается одним из лучших прекрасных видов в мире. Здесь также можно расслабиться и заняться различными видами деятельности, такими как плавание, дайвинг и серфинг.",
   },
@@ -1637,9 +1637,9 @@ export const Maldives = [
     descriptionAR:
       "تتميز جزيرة مالي بصغر حجمها، وتنفرد عن باقي الجزر الأخرى بكونها الجزيرة الأكثر تطوّرا، يبلغ طولها بحدود 2كم وبعرض أكثر من 1كم بقليل، وتقع جزيرة مالي في المحيط الهندي حيث تحيط بها مياه البحر من كافّة الجوانب، وتقع في الجزء الشمالي لجزر المالديف، وتعتبر عاصمة جزر المالديف، ويميزها عن غيرها الأسواق التجارية المختلفة وأبنيتها الملونة، وتضم الجزيرة مجموعة من المطاعم وكذلك الفنادق الفاخرة وشواطئ ساحرة، والعديد من المعالم التاريخية والسياحية والثقافية",
     descriptionEN:
-      "The Maldives are located in southern Asia in the Indian Ocean, with the equator passing to the south, and they are located southwest of Sri Lanka and India./nMale is considered the official capital of the Maldives, with a population of about 103,693 people. It is considered the largest city in terms of population. The Maldives is called the Republic of the Maldives, whose name is derived from the word Mahal, which means in Arabic (Palace Islands). Sunni Islam is considered the official religion in the country. The Maldives contains about 1,200 islands, 200 of which are considered inhabited. All of these islands are located north of the equator in the Indian Ocean, and are divided into a number of beautiful and wonderful coral islands./nThe Maldives is visited by many tourism lovers in the world, and those with a limited budget can plan their visit thoughtfully. It is also possible to practice unique snorkeling and diving activities in Asia. It is also distinguished by soft white sandy beaches that attract tourists from all over the world. The Maldives is also distinguished by its clear turquoise waters that allow visitors Watch fish and coral reefs up close./nThe Maldives is considered one of the favorite destinations for romantic couples, as it enables them to enjoy the phenomenon of glowing and bright stars, see a large number of stars and the faint outline of the Thuban Trail, and also relax and watch the sunset, which is considered one of the best wonderful views in the world. They can also relax and enjoy various activities such as swimming, diving and surfing. .",
+      "The Maldives are located in southern Asia in the Indian Ocean, with the equator passing to the south, and they are located southwest of Sri Lanka and India. Male is considered the official capital of the Maldives, with a population of about 103,693 people. It is considered the largest city in terms of population. The Maldives is called the Republic of the Maldives, whose name is derived from the word Mahal, which means in Arabic (Palace Islands). Sunni Islam is considered the official religion in the country. The Maldives contains about 1,200 islands, 200 of which are considered inhabited. All of these islands are located north of the equator in the Indian Ocean, and are divided into a number of beautiful and wonderful coral islands. The Maldives is visited by many tourism lovers in the world, and those with a limited budget can plan their visit thoughtfully. It is also possible to practice unique snorkeling and diving activities in Asia. It is also distinguished by soft white sandy beaches that attract tourists from all over the world. The Maldives is also distinguished by its clear turquoise waters that allow visitors Watch fish and coral reefs up close. The Maldives is considered one of the favorite destinations for romantic couples, as it enables them to enjoy the phenomenon of glowing and bright stars, see a large number of stars and the faint outline of the Thuban Trail, and also relax and watch the sunset, which is considered one of the best wonderful views in the world. They can also relax and enjoy various activities such as swimming, diving and surfing.",
     descriptionRU:
-      "Мальдивы расположены в южной части Азии в Индийском океане, экватор проходит на юг, и расположены к юго-западу от Шри-Ланки и Индии./nОфициальной столицей Мальдив считается Мале с населением около 103 693 человек. Он считается крупнейшим по численности населения городом. Мальдивы называют Мальдивской Республикой, название которой происходит от слова Махал, что означает. на арабском языке (Дворцовые острова). Официальной религией в стране считается суннитский ислам. На Мальдивах находится около 1200 островов, 200 из которых считаются обитаемыми. Все эти острова расположены к северу от экватора в Индийском океане. на ряд прекрасных и чудесных коралловых островов./nМальдивы посещают многие любители туризма со всего мира, и те, у кого ограниченный бюджет, могут тщательно спланировать свое посещение. В Азии также можно заняться уникальными видами подводного плавания и дайвинга. Они также отличаются мягкими белыми песчаными пляжами, которые привлекают туристов. Мальдивы также отличаются своими чистыми бирюзовыми водами, которые позволяют посетителям наблюдать за рыбами и коралловыми рифами вблизи./nМальдивы считаются одним из излюбленных мест романтических пар, поскольку они позволяют им насладиться феноменом сияющих и ярких звезд, увидеть большое количество звезд и слабые очертания тропы Тубан, а также расслабиться и полюбоваться закатом. который считается одним из лучших прекрасных видов в мире. Здесь также можно расслабиться и заняться различными видами деятельности, такими как плавание, дайвинг и серфинг.Мальдивы расположены в южной части Азии в Индийском океане, экватор проходит на юг, и расположены к юго-западу от Шри-Ланки и Индии./nОфициальной столицей Мальдив считается Мале с населением около 103 693 человек. Он считается крупнейшим по численности населения городом. Мальдивы называют Мальдивской Республикой, название которой происходит от слова Махал, что означает. на арабском языке (Дворцовые острова). Официальной религией в стране считается суннитский ислам. На Мальдивах находится около 1200 островов, 200 из которых считаются обитаемыми. Все эти острова расположены к северу от экватора в Индийском океане. на ряд прекрасных и чудесных коралловых островов./nМальдивы посещают многие любители туризма со всего мира, и те, у кого ограниченный бюджет, могут тщательно спланировать свое посещение. В Азии также можно заняться уникальными видами подводного плавания и дайвинга. Они также отличаются мягкими белыми песчаными пляжами, которые привлекают туристов. Мальдивы также отличаются своими чистыми бирюзовыми водами, которые позволяют посетителям наблюдать за рыбами и коралловыми рифами вблизи./nМальдивы считаются одним из излюбленных мест романтических пар, поскольку они позволяют им насладиться феноменом сияющих и ярких звезд, увидеть большое количество звезд и слабые очертания тропы Тубан, а также расслабиться и полюбоваться закатом. который считается одним из лучших прекрасных видов в мире. Здесь также можно расслабиться и заняться различными видами деятельности, такими как плавание, дайвинг и серфинг.",
+      "Мальдивы расположены в южной части Азии в Индийском океане, экватор проходит на юг, и расположены к юго-западу от Шри-Ланки и Индии. Официальной столицей Мальдив считается Мале с населением около 103 693 человек. Он считается крупнейшим по численности населения городом. Мальдивы называют Мальдивской Республикой, название которой происходит от слова Махал, что означает. на арабском языке (Дворцовые острова). Официальной религией в стране считается суннитский ислам. На Мальдивах находится около 1200 островов, 200 из которых считаются обитаемыми. Все эти острова расположены к северу от экватора в Индийском океане. на ряд прекрасных и чудесных коралловых островов. Мальдивы посещают многие любители туризма со всего мира, и те, у кого ограниченный бюджет, могут тщательно спланировать свое посещение. В Азии также можно заняться уникальными видами подводного плавания и дайвинга. Они также отличаются мягкими белыми песчаными пляжами, которые привлекают туристов. Мальдивы также отличаются своими чистыми бирюзовыми водами, которые позволяют посетителям наблюдать за рыбами и коралловыми рифами вблизи. Мальдивы считаются одним из излюбленных мест романтических пар, поскольку они позволяют им насладиться феноменом сияющих и ярких звезд, увидеть большое количество звезд и слабые очертания тропы Тубан, а также расслабиться и полюбоваться закатом. который считается одним из лучших прекрасных видов в мире. Здесь также можно расслабиться и заняться различными видами деятельности, такими как плавание, дайвинг и серфинг.Мальдивы расположены в южной части Азии в Индийском океане, экватор проходит на юг, и расположены к юго-западу от Шри-Ланки и Индии. Официальной столицей Мальдив считается Мале с населением около 103 693 человек. Он считается крупнейшим по численности населения городом. Мальдивы называют Мальдивской Республикой, название которой происходит от слова Махал, что означает. на арабском языке (Дворцовые острова). Официальной религией в стране считается суннитский ислам. На Мальдивах находится около 1200 островов, 200 из которых считаются обитаемыми. Все эти острова расположены к северу от экватора в Индийском океане. на ряд прекрасных и чудесных коралловых островов. Мальдивы посещают многие любители туризма со всего мира, и те, у кого ограниченный бюджет, могут тщательно спланировать свое посещение. В Азии также можно заняться уникальными видами подводного плавания и дайвинга. Они также отличаются мягкими белыми песчаными пляжами, которые привлекают туристов. Мальдивы также отличаются своими чистыми бирюзовыми водами, которые позволяют посетителям наблюдать за рыбами и коралловыми рифами вблизи. Мальдивы считаются одним из излюбленных мест романтических пар, поскольку они позволяют им насладиться феноменом сияющих и ярких звезд, увидеть большое количество звезд и слабые очертания тропы Тубан, а также расслабиться и полюбоваться закатом. который считается одним из лучших прекрасных видов в мире. Здесь также можно расслабиться и заняться различными видами деятельности, такими как плавание, дайвинг и серфинг.",
   },
   {
     nameAR: "فنادق المالديف",
@@ -1647,31 +1647,34 @@ export const Maldives = [
     nameRU: "Мальдивы отели",
   },
   {
+    url: "https://g.co/kgs/fcgibfj",
     nameAR: "Grand Park Kodhipparu Maldives",
     nameEN: "Grand Park Kodhipparu Maldives",
     nameRU: "Grand Park Kodhipparu Maldives",
     src: "/images/Maldives/3.webp",
-    descriptionAR: "موقع الفندق على الانترنت//nhttps://g.co/kgs/fcgibfj",
-    descriptionEN: "Hotel website//nhttps://g.co/kgs/fcgibfj",
-    descriptionRU: "Сайт отеля//nhttps://g.co/kgs/fcgibfj  ",
+    descriptionAR: "",
+    descriptionEN: "",
+    descriptionRU: "",
   },
   {
+    url: "https://g.co/kgs/R9EYDYv",
     nameAR: "Kandima Maldives",
     nameEN: "Kandima Maldives",
     nameRU: "Kandima Maldives",
-    src: "",
-    descriptionAR: "موقع الفندق على الانترنت//nhttps://g.co/kgs/R9EYDYv",
-    descriptionEN: "Hotel website//nhttps://g.co/kgs/R9EYDYv",
-    descriptionRU: "Сайт отеля//nhttps://g.co/kgs/R9EYDYv",
+    src: "/images/guides/maldives/04.webp",
+    descriptionAR: "",
+    descriptionEN: "",
+    descriptionRU: "",
   },
   {
+    url: "https://g.co/kgs/UZdZqat",
     nameAR: "Marukab Plaza",
     nameEN: "Marukab Plaza",
     nameRU: "Marukab Plaza",
-    src: "",
-    descriptionAR: "موقع الفندق على الانترنت/nhttps://g.co/kgs/UZdZqat",
-    descriptionEN: "Hotel website/nhttps://g.co/kgs/UZdZqat",
-    descriptionRU: "Сайт отеля/nhttps://g.co/kgs/UZdZqat",
+    src: "/images/guides/maldives/05.webp",
+    descriptionAR: "",
+    descriptionEN: "",
+    descriptionRU: "",
   },
   {
     nameAR: "جزيرة الكاكاو",
@@ -1687,60 +1690,64 @@ export const Maldives = [
   },
 
   {
+    url: "https://www.comohotels.com/maldives/como-cocoa-island",
     nameAR: "COMO Cocoa Island",
     nameEN: "COMO Cocoa Island",
     nameRU: "COMO Cocoa Island",
     src: "/images/Maldives/7.webp",
     descriptionAR:
-      "موقع الفندق على الانترنت/nhttps://www.comohotels.com/maldives/como-cocoa-island?utm_source",
+      "",
     descriptionEN:
-      "Hotel website/nhttps://www.comohotels.com/maldives/como-cocoa-island?utm_source",
+      "",
     descriptionRU:
-      "Сайт отеля/nhttps://www.comohotels.com/maldives/como-cocoa-island?utm_source",
+      "",
   },
   {
+    url: "https://sites.google.com/view/adroitbeachinn",
     nameAR: "Adroit Beach inn",
     nameEN: "Adroit Beach inn",
     nameRU: "Adroit Beach inn",
-    src: "",
+    src: "/images/guides/maldives/08-scene.webp",
     descriptionAR:
-      "موقع الفندق على الانترنت/nhttps://sites.google.com/view/adroitbeachinn",
+      "",
     descriptionEN:
-      "Hotel website/nhttps://sites.google.com/view/adroitbeachinn",
-    descriptionRU: "Сайт отеля/nhttps://sites.google.com/view/adroitbeachinn",
+      "",
+    descriptionRU: "",
   },
   {
     nameAR: "مدينة أدو المرجانية",
     nameEN: "Addu City",
     nameRU: "Адду-Сити",
-    src: "/images/Maldives/9.webp",
+    src: "/images/guides/maldives/09-scene.webp",
     descriptionAR:
-      "تقع مدينة أدو جنوب المالديف، وتعتبر من أهم المعالم البارزة، وتعتبر المدينة الثانية بعد العاصمة مالي كمركز اقتصادي وإداري مهم للبلاد، وتحتوي على عدد من الشعب المرجانية الجميلة ذات الشواطئ الساحرة/nتعتبر السياحة في جزر المالديف من اهم الأنشطة لما تشمله من تنوع من الأنشطة الترفيهية والمناظر الطبيعية الرائعة والممتعة وكذلك المياه الصافية والأنشطة البحرية المختلفة والمميزة التي تلبي معظم احتياجات الزائرين/nتقع مدينة أدو جنوب المالديف، وتعتبر من أهم المعالم البارزة، وتعتبر المدينة الثانية بعد العاصمة مالي كمركز اقتصادي وإداري مهم للبلاد، وتحتوي على عدد من الشعب المرجانية الجميلة ذات الشواطئ الساحرة/nتعتبر السياحة في جزر المالديف من اهم الأنشطة لما تشمله من تنوع من الأنشطة الترفيهية والمناظر الطبيعية الرائعة والممتعة وكذلك المياه الصافية والأنشطة البحرية المختلفة والمميزة التي تلبي معظم احتياجات الزائرين/n",
+      "تقع مدينة أدو جنوب المالديف، وتعتبر من أهم المعالم البارزة، وتعتبر المدينة الثانية بعد العاصمة مالي كمركز اقتصادي وإداري مهم للبلاد، وتحتوي على عدد من الشعب المرجانية الجميلة ذات الشواطئ الساحرة تعتبر السياحة في جزر المالديف من اهم الأنشطة لما تشمله من تنوع من الأنشطة الترفيهية والمناظر الطبيعية الرائعة والممتعة وكذلك المياه الصافية والأنشطة البحرية المختلفة والمميزة التي تلبي معظم احتياجات الزائرين تقع مدينة أدو جنوب المالديف، وتعتبر من أهم المعالم البارزة، وتعتبر المدينة الثانية بعد العاصمة مالي كمركز اقتصادي وإداري مهم للبلاد، وتحتوي على عدد من الشعب المرجانية الجميلة ذات الشواطئ الساحرة تعتبر السياحة في جزر المالديف من اهم الأنشطة لما تشمله من تنوع من الأنشطة الترفيهية والمناظر الطبيعية الرائعة والممتعة وكذلك المياه الصافية والأنشطة البحرية المختلفة والمميزة التي تلبي معظم احتياجات الزائرين",
     descriptionEN:
       "The city of Addu is located in the south of the Maldives, and is considered one of the most important landmarks. It is considered the second city after the capital, Male, as an important economic and administrative center for the country. It contains a number of beautiful coral reefs with charming beaches.Tourism in the Maldives is considered one of the most important activities because it includes a variety of recreational activities, wonderful and enjoyable landscapes, as well as clear waters and different and distinctive marine activities that meet most of the needs of visitors.The city of Addu is located in the south of the Maldives, and is considered one of the most important landmarks. It is considered the second city after the capital, Male, as an important economic and administrative center for the country. It contains a number of beautiful coral reefs with charming beaches.Tourism in the Maldives is considered one of the most important activities because it includes a variety of recreational activities, wonderful and enjoyable landscapes, as well as clear waters and different and distinctive marine activities that meet most of the needs of visitors.",
     descriptionRU:
       "Город Адду расположен на юге Мальдивских островов и считается одной из важнейших достопримечательностей. Он считается вторым городом после столицы Мале как важный экономический и административный центр страны. красивых коралловых рифов с очаровательными пляжами.Туризм на Мальдивах считается одним из наиболее важных видов деятельности, поскольку он включает в себя разнообразные развлекательные мероприятия, прекрасные и приятные пейзажи, а также чистую воду и разнообразные и самобытные морские развлечения, отвечающие большинству потребностей посетителей.Город Адду расположен на юге Мальдивских островов и считается одной из важнейших достопримечательностей. Он считается вторым городом после столицы Мале как важный экономический и административный центр страны. красивых коралловых рифов с очаровательными пляжами.Туризм на Мальдивах считается одним из наиболее важных видов деятельности, поскольку он включает в себя разнообразные развлекательные мероприятия, прекрасные и приятные пейзажи, а также чистую воду и разнообразные и самобытные морские развлечения, отвечающие большинству потребностей посетителей.",
   },
   {
+    url: "https://www.ayadamaldives.com/",
     nameAR: "Ayada Maldives",
     nameEN: "Ayada Maldives",
     nameRU: "Ayada Maldives",
-    src: "",
-    descriptionAR: "موقع الفندق على الأنترنت/nhttps://www.ayadamaldives.com/",
-    descriptionEN: "Hotel website /nhttps://www.ayadamaldives.com/",
-    descriptionRU: "Сайт отеля/nhttps://www.ayadamaldives.com/",
+    src: "/images/guides/maldives/10-scene.webp",
+    descriptionAR: "",
+    descriptionEN: "",
+    descriptionRU: "",
   },
   {
+    url: "https://www.centarahotelsresorts.com/centaragrand/cirm",
     nameAR: "Centara Grand Island Resort & Spa Maldives",
     nameEN: "Centara Grand Island Resort & Spa Maldives",
     nameRU: "Centara Grand Island Resort & Spa Maldives",
     src: "/images/Maldives/11.webp",
     descriptionAR:
-      "موقع الفندق على الانترنت/nhttps://www.centarahotelsresorts.com/centaragrand/cirm",
+      "",
     descriptionEN:
-      "Hotel website/nhttps://www.centarahotelsresorts.com/centaragrand/cirm",
+      "",
     descriptionRU:
-      "Сайт отеля/nhttps://www.centarahotelsresorts.com/centaragrand/cirm",
+      "",
   },
 ];
 
