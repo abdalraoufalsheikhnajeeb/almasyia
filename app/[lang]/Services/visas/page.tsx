@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "../../../../get-dictionary";
 import { Locale } from "../../../../i18n-config";
 import { tr } from "../../components/i18n-util";
-import VisaForm from "../../components/VisasForm";
+import VisaForm, { VisaRequestLink } from "../../components/VisasForm";
 import { visas } from "../../data";
 import { buildPageMetadata, buildServiceJsonLd, SITE_URL } from "../../seo";
 import { SERVICES_SEO } from "../../seo-data";
@@ -102,7 +102,7 @@ export default async function page({
               className="card-elegant overflow-hidden"
               dir={isRTL ? "rtl" : "ltr"}
             >
-              <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
+              <div className="grid lg:grid-cols-2 lg:items-stretch">
                 <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[20rem]">
                   <Image
                     fill
@@ -114,7 +114,7 @@ export default async function page({
                     className="object-cover"
                   />
                 </div>
-                <div className="flex flex-col gap-5 p-6 lg:p-8">
+                <div className="flex flex-col gap-4 p-5 lg:p-8">
                   <div className="flex items-center gap-3">
                     <Image
                       width={44}
@@ -164,6 +164,7 @@ export default async function page({
                       </p>
                     </div>
                   )}
+                  <VisaRequestLink lang={lang} country={country} />
                 </div>
               </div>
             </article>

@@ -6,10 +6,25 @@ import { tr } from "./i18n-util";
 
 type Lang = "ar" | "en" | "ru";
 
+export function VisaRequestLink({ lang, country }: { lang: Lang; country: string }) {
+  return (
+    <a className="visa-request" href="#visa-form" onClick={event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const field = document.querySelector<HTMLInputElement>("#requiredVisa");
+      if (field) {
+        field.value = country;
+        field.setCustomValidity("");
+      }
+    }}>
+      {tr(lang, "طلب هذه التأشيرة", "Request this visa", "Запросить эту визу")}
+      <span aria-hidden="true">↓</span>
+    </a>
+  );
+}
+
 export default function VisaForm({ lang: l }: { lang: Lang }) {
   const [formData, setFormData] = useState({
     name: "",
-    requiredVisa: "",
     numberOfPeople: "",
     hasChildren: false,
     numberOfChildren: "",
@@ -36,7 +51,7 @@ export default function VisaForm({ lang: l }: { lang: Lang }) {
 
   return (
     <div className="flex justify-center mt-12">
-      <form id="visa-form"
+      <form id="visa-form" tabIndex={-1}
         onSubmit={handleSubmit}
         className="card-elegant w-full max-w-md p-6 space-y-4"
       >
@@ -68,8 +83,6 @@ export default function VisaForm({ lang: l }: { lang: Lang }) {
             id="requiredVisa"
             type="text"
             name="requiredVisa"
-            value={formData.requiredVisa}
-            onChange={handleChange}
             className="input-elegant"
             required
           />

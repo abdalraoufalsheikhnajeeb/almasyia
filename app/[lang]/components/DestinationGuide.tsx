@@ -18,7 +18,10 @@ type Entry = {
 function localize(item: Entry, lang: Locale) {
   const title = tr(lang, item.nameAR ?? "", item.nameEN ?? "", item.nameRU ?? "") || item.nameEN || item.nameAR;
   const text = tr(lang, item.descriptionAR ?? "", item.descriptionEN ?? "", item.descriptionRU ?? "");
-  return { title: title?.trim().replace(/:$/, ""), text: text.trim() };
+  return {
+    title: title?.trim().replace(/:$/, "").trim(),
+    text: text.trim().replace(/([.!?])(?=[А-ЯЁ])/g, "$1 "),
+  };
 }
 
 export function TravelCover({ lang, slug, title, program = false }: {
@@ -44,7 +47,7 @@ export function TravelCover({ lang, slug, title, program = false }: {
         <span aria-hidden="true">{lang === "ar" ? "→" : "←"}</span>{category}
       </Link>
       <h1>{title}</h1>
-      <div className="flex flex-wrap gap-3">
+      <div className="cover-actions">
         {slug !== "russia" && (
           <Link className="btn-glass" href={`/${lang}/${program ? "countries" : "tourismprogarams"}/${slug}`}>
             {program ? tr(lang, "دليل الوجهة", "Travel guide", "Путеводитель") : tr(lang, "برامج الرحلات", "Itineraries", "Программы туров")}
@@ -84,18 +87,30 @@ export function Places({ entries, lang }: { entries: Entry[]; lang: Locale }) {
 
 export function Itinerary({ entries, lang }: { entries: Entry[]; lang: Locale }) {
   const items = entries.map(item => localize(item, lang));
+  const plans = tr(lang, "اختر برنامج الرحلة", "Choose an itinerary", "Выберите программу");
   const links = items.map((item, index) => ({ ...item, index }))
     .filter(({ text, index }) => !text && items[index + 1]?.text);
   return (
     <div className="itinerary">
-      <div className="visa-links">
-        {links.map(({ index, title }) => <a key={index} href={`#plan-${index}`}>{title}</a>)}
-      </div>
+      {links.length > 1 && (
+        <nav className="plan-picker" id="plans" aria-label={plans}>
+          <p>{plans}</p>
+          <div className="plan-links">
+            {links.map(({ index, title }) => <a key={index} href={`#plan-${index}`}>{title}</a>)}
+          </div>
+        </nav>
+      )}
       {items.map(({ title, text }, index) => {
         if (text) return (
           <article key={index} className="itinerary-day">
             <h3>{title}</h3>
             <p>{text}</p>
+            {links.length > 1 && !items[index + 1]?.text && (
+              <a className="back-link mt-3" href="#plans">
+                <span aria-hidden="true">↑</span>
+                {tr(lang, "كل البرامج", "All itineraries", "Все программы")}
+              </a>
+            )}
           </article>
         );
         const isHeading = items[index + 1]?.text || /suggested/i.test(entries[index].nameEN ?? "");

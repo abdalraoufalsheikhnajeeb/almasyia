@@ -142,3 +142,10 @@ html { scroll-padding-bottom: 6rem; }
   color: #fff;
 }
 .menu-option:focus-visible { outline-offset: -3px; }
+
+html.dark :is(.desktop-links a, footer nav a):is(:hover, :focus-visible) { color: #ffdda0; }
+.about-contact:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .3em; }
+.dark .about-contact:is(:hover, :focus-visible) { color: #ffdda0; }
+.dark .about-contact:is(:hover, :focus-visible) svg { color: #fff; }
+.guide ul a { display: inline-flex; min-height: 44px; align-items: center; }
+.guide ul a:is(:hover, :focus-visible) { color: var(--color-focus); }

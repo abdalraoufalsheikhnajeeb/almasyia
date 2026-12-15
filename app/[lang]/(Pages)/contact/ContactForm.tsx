@@ -1,4 +1,5 @@
 "use client";
+import IconWhatsapp from "../../components/IconWhatsapp";
 import FormPrivacyNotice from "../../components/FormPrivacyNotice";
 
 import { useEffect, useRef, useState } from "react";
@@ -195,17 +196,6 @@ const IconExternal = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const IconWhatsapp = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.554-5.338 11.89-11.893 11.89a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
-  </svg>
-);
 
 const IconSend = ({ className }: { className?: string }) => (
   <svg
@@ -705,7 +695,7 @@ export default function ContactForm({ lang }: { lang: Locale }) {
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200/60 transition-colors hover:bg-emerald-100"
                       >
                         <IconWhatsapp className="h-3.5 w-3.5" />
-                        WhatsApp
+                        {lang === "ar" ? "واتساب" : "WhatsApp"}
                       </a>
                       {loc.googleMapsUrl && (
                         <a

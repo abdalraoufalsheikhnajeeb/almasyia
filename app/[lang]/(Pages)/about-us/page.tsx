@@ -1,3 +1,4 @@
+import IconWhatsapp from "../../components/IconWhatsapp";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Locale } from "../../../../i18n-config";
@@ -324,23 +325,13 @@ export default async function page({
                       {content.contactSubtitle}
                     </p>
                   </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200"
-                    aria-label="Online"
-                  >
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                    </span>
-                    Online
-                  </span>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <a
                     href="mailto:farouk@alnujoomalmasiya.com"
-                    className="group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-litePrimary/30"
+                    className="about-contact group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-litePrimary/30"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-litePrimary/10 text-litePrimary transition-colors group-hover:bg-litePrimary group-hover:text-white">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-litePrimary/10 text-litePrimary transition-colors group-hover:bg-litePrimary group-hover:text-white">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
@@ -351,13 +342,13 @@ export default async function page({
                         <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                       </svg>
                     </span>
-                    <span className="truncate">{content.emailLabel}</span>
+                    <span className="break-words">{content.emailLabel}</span>
                   </a>
                   <a
                     href="tel:+971545866066"
-                    className="group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-litePrimary/30"
+                    className="about-contact group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-litePrimary/30"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-litePrimary/10 text-litePrimary transition-colors group-hover:bg-litePrimary group-hover:text-white">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-litePrimary/10 text-litePrimary transition-colors group-hover:bg-litePrimary group-hover:text-white">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
@@ -368,26 +359,18 @@ export default async function page({
                         <path d="M6.62 10.79a15.464 15.464 0 0 0 6.59 6.59l2.2-2.2a1.003 1.003 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.33.03.7-.24 1.02l-2.21 2.2z" />
                       </svg>
                     </span>
-                    <span className="truncate">{content.callLabel}</span>
+                    <span className="break-words">{content.callLabel}</span>
                   </a>
                   <a
                     href="https://wa.me/971545866066"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-emerald-300"
+                    className="about-contact group inline-flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm font-semibold text-primary ring-1 ring-slate-200/60 transition-all hover:bg-white hover:shadow-sm hover:ring-emerald-300"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-500 group-hover:text-white">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="h-4 w-4"
-                        aria-hidden="true"
-                      >
-                        <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.554-5.338 11.89-11.893 11.89a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
-                      </svg>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-700 group-hover:text-white">
+                      <IconWhatsapp className="h-5 w-5" />
                     </span>
-                    <span className="truncate">{content.whatsappLabel}</span>
+                    <span className="break-words">{content.whatsappLabel}</span>
                   </a>
                 </div>
               </div>

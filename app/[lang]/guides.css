@@ -25,9 +25,43 @@
 }
 .travel-cover h1 { font-size: clamp(2.1rem, 4vw, 3.8rem); line-height: 1.2; font-weight: bold; text-wrap: balance; }
 .travel-cover .back-link { color: #ffe4ab; text-shadow: 0 1px 5px #031930; }
-.travel-cover .btn-glass { background: #0b274aa3; }
-.travel-cover .btn-glass:hover { background: #163957; }
+.travel-cover .btn-glass { background: #0b274ad9; }
+.travel-cover .btn-glass:is(:hover, :focus-visible):not(:disabled) { background: #18476a; color: white; }
+.travel-cover a:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 5px #08253c; }
+.travel-cover .back-link {
+  background: #051d33cc;
+  padding-inline: .85rem;
+  border-radius: .75rem;
+  font-size: .9rem;
+}
+.cover-actions { display: flex; gap: .75rem; }
+.cover-actions a { min-height: 46px; text-align: center; text-wrap: balance; }
+.plan-picker { scroll-margin-block-start: 1.25rem; }
+.plan-picker p { font-weight: bold; margin-bottom: .75rem; }
+.plan-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
+.plan-links a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  min-height: 48px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: .85rem;
+}
+.guide-heading:target { color: var(--color-focus); }
+@media (max-width: 639px) {
+  .travel-cover { gap: .8rem; padding: 1rem; border-radius: 1.25rem; }
+  .travel-cover h1 { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+  .cover-actions { gap: .5rem; }
+  .cover-actions a { flex: 1; padding-inline: .35rem; font-size: .88rem; }
+  .plan-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-links a { font-size: .9rem; padding: .5rem; }
+  .itinerary .guide-heading { font-size: 1.3rem; margin-top: 2rem; }
+}
 .place-list, .itinerary, .destination-info { margin: 2rem auto; max-width: 62rem; }
+.place-item > div:only-child { max-width: 73ch; margin-inline: auto; }
 .place-item {
   display: flex;
   gap: 1.6rem;
@@ -147,7 +181,8 @@
   .airline-heading { flex-direction: column; text-align: center; padding-bottom: 1.2rem; margin-bottom: 1.2rem; }
   .airline-heading .airline-logo { height: 86px; }
   .travel-cover::after { background: linear-gradient(0deg,#03192ff2,#041d3399 72%,#07192b44); }
-  .place-list { margin-top: .75rem; }
+  .place-list { margin-top: .25rem; }
+  .itinerary { margin-top: 1.25rem; }
   .place-item { flex-direction: column; align-items: stretch; gap: .8rem; }
   .place-item img { width: 100%; }
   .airline-profile :is(td,th), .destination-info :is(td,th) { padding: .6rem .4rem; font-size: .92rem; }

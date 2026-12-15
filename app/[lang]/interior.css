@@ -24,7 +24,13 @@ form :is(input,textarea,select,button) { scroll-margin-block: 6rem; }
 .visa-overview { justify-content: space-between; padding-bottom: 2rem; }
 .visa-links { width: 100%; margin-top: 1rem; }
 .visa-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 2rem; }
-.visa-links a:hover, .visa-links a:focus-visible { border-color: var(--color-accent); }
+.visa-links a, .plan-links a { transition: color .18s, background-color .18s, border-color .18s; }
+:is(.visa-links, .plan-links) a:is(:hover, :focus-visible, :active) {
+  border-color: var(--color-focus);
+  color: var(--color-text-strong);
+  background-color: #edf4fa;
+}
+.dark :is(.visa-links, .plan-links) a:is(:hover, :focus-visible, :active) { background-color: #243f5b; }
 [id^=visa-] { scroll-margin-top: 1.25rem; }
 [id^=visa-]:target { box-shadow: 0 0 0 2px var(--color-accent); }
 .clock-tile { overflow-wrap: anywhere; border-top: 2px solid var(--color-accent); }
@@ -67,4 +73,24 @@ form :is(input,textarea,select,button) { scroll-margin-block: 6rem; }
   @supports (animation-timeline: view()) {
     [id^=visa-], .clock-tile { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
   }
+}
+
+.visa-request {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  margin-top: auto;
+  width: fit-content;
+  font-weight: 700;
+  color: var(--color-focus);
+}
+.visa-request:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .3em; }
+.dark .visa-request { color: #efcf90; }
+@media (max-width: 639px) {
+  .visa-overview { padding-bottom: 1.25rem; }
+  .visa-overview h1 { font-size: 1.6rem; }
+  .visa-overview > a { padding-inline: .85rem; min-height: 44px; }
+  .visa-links { gap: .5rem; margin-top: .5rem; }
+  .visa-links a { flex: 1 1 auto; justify-content: center; padding-inline: .75rem; }
 }

@@ -164,7 +164,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={lang === "ar" ? (isOpen ? "إغلاق القائمة" : "فتح القائمة") : lang === "ru" ? (isOpen ? "Закрыть меню" : "Открыть меню") : (isOpen ? "Close navigation menu" : "Open navigation menu")}
             aria-expanded={isOpen}
-            aria-controls="mobile-nav"
+            aria-controls={isOpen ? "mobile-nav" : undefined}
             className="inline-flex items-center justify-center rounded-lg p-3 menu-option transition-colors lg:hidden"
           >
             <svg
