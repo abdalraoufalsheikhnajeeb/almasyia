@@ -53,7 +53,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             width={840}
             height={480}
             sizes="(min-width: 1024px) 60vw, 100vw"
-            src="/images/papersDelivery.webp"
+            src="/images/travel/delivery.webp"
             alt="Papers Delivery"
           />
         </div>

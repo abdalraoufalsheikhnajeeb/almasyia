@@ -65,7 +65,7 @@ export function buildPageMetadata({
     },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : { index: true, follow: true, "max-image-preview": "large" },
   };
 }
 

@@ -262,14 +262,14 @@ export const SERVICES_SEO: Record<
 > = {
   airLines: {
     title: {
-      en: "Flight Booking Services | Airline Reservations | Alnujoom Almasiya",
-      ar: "خدمات حجز الطيران | حجوزات شركات الطيران | النجوم الماسية",
-      ru: "Бронирование авиабилетов | Услуги авиакомпаний | Alnujoom Almasiya",
+      ar: "حجز طيران من سوريا إلى جميع أنحاء العالم | النجوم الماسية",
+      en: "Book Flights from Syria Worldwide | Alnujoom Almasiya",
+      ru: "Авиабилеты из Сирии по всему миру | Alnujoom Almasiya",
     },
     description: {
-      en: "Book flights worldwide with Alnujoom Almasiya. Best fares for Dubai, Damascus and global destinations across major airlines.",
-      ar: "احجز رحلات الطيران حول العالم مع النجوم الماسية. أفضل الأسعار لدبي ودمشق والوجهات العالمية مع كبرى شركات الطيران.",
-      ru: "Бронируйте авиабилеты по всему миру с Alnujoom Almasiya. Лучшие тарифы для Дубая, Дамаска и других направлений.",
+      ar: "خطّط للسفر من سوريا إلى جميع أنحاء العالم. حدّد مدينتَي المغادرة والوصول وتاريخ الرحلة وعدد المسافرين للاستفسار عن الرحلات والأسعار وشروط الأمتعة.",
+      en: "Plan travel from Syria to destinations worldwide. Send your route, dates and passenger count to ask our team about flight options, fares and baggage.",
+      ru: "Планируйте перелёты из Сирии по всему миру. Укажите маршрут, даты и число пассажиров, чтобы узнать о рейсах, тарифах и правилах провоза багажа.",
     },
   },
   hotelsReservation: {

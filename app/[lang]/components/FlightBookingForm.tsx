@@ -1,11 +1,10 @@
 "use client";
 import FormPrivacyNotice from "./FormPrivacyNotice";
 import { useEffect, useMemo, useState } from "react";
-import { type getDictionary } from "../../../get-dictionary";
 import { todayISO, tr } from "./i18n-util";
 
 interface FlightBookingFormProps {
-  dic: Awaited<ReturnType<typeof getDictionary>>;
+  dic: { currLang: string };
 }
 
 type Lang = "ar" | "en" | "ru";

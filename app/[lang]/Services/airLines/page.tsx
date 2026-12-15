@@ -17,6 +17,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     lang: lang as Locale,
     path: "/Services/airLines",
+    imageUrl: "/images/travel/flight.webp",
     title: SERVICES_SEO.airLines.title,
     description: SERVICES_SEO.airLines.description,
   });
@@ -29,6 +30,7 @@ export default async function page({
 }) {
   const lang = (await params).lang as Locale;
   const dic = await getDictionary(lang);
+  const sliderLabels = { currLang: lang, learnMore: dic.learnMore };
   const jsonLd = buildServiceJsonLd({
     name: SERVICES_SEO.airLines.title[lang],
     description: SERVICES_SEO.airLines.description[lang],
@@ -44,11 +46,11 @@ export default async function page({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <h1 className="sr-only">{SERVICES_SEO.airLines.title[lang]}</h1>
-      <Slider dic={dic} title={dic.agents} data={agents} compact />
+      <Slider dic={sliderLabels} title={dic.agents} data={agents} compact />
       <div className="w-full flex justify-center px-4">
-        <FlightBookingForm dic={dic} />
+        <FlightBookingForm dic={{ currLang: lang }} />
       </div>
-      <Slider dic={dic} title={dic.OurPartners} data={partners} compact />
+      <Slider dic={sliderLabels} title={dic.OurPartners} data={partners} compact />
       <ServiceGuide lang={lang} service="travel" />
     </div>
   );

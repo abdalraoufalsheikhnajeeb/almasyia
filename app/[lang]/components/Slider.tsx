@@ -4,7 +4,6 @@ import { useAirlineCarousel } from "./useAirlineCarousel";
 import Image from "next/image";
 import "./Slider.css";
 import Link from "next/link";
-import type { getDictionary } from "../../../get-dictionary.ts";
 
 type SliderCard = {
   id: number;
@@ -16,7 +15,7 @@ type SliderCard = {
 };
 
 type SliderProps = {
-  dic: Awaited<ReturnType<typeof getDictionary>>;
+  dic: { currLang: string; learnMore: string };
   data: SliderCard[];
   title: string;
   compact?: boolean;
@@ -46,28 +45,28 @@ const Slider = ({ dic, data, title, compact = false }: SliderProps) => {
             return (
               <div
                 key={card.id}
-                className="embla__slide flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 p-2"
+                className="embla__slide flex-shrink-0 w-4/5 sm:w-1/2 lg:w-1/3 p-2"
               >
                 <Link
                   href={`/${dic.currLang}/airLinesBrief/${card.route}`}
                   className="group block h-full"
                 >
-                  <article className="card-elegant flex h-full flex-col overflow-hidden">
+                  <article className="airline-tile card-elegant flex h-full flex-col overflow-hidden">
                     <div className={`relative flex items-center justify-center bg-slate-50/60 p-3 ${compact ? "h-20 sm:h-24" : "h-32 lg:h-40"}`}>
                       <Image
                         loading="lazy"
                         quality={70}
                         width={300}
                         height={140}
-                        sizes="300px"
-                        className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        sizes="145px"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                         src={card.src}
-                        alt={cardTitle}
+                        alt=""
                       />
                     </div>
                     <div
                       dir={isRTL ? "rtl" : "ltr"}
-                      className={`flex flex-1 flex-col justify-between ${compact ? "gap-2 p-3" : "gap-3 p-4"}`}
+                      className={`flex flex-1 flex-col justify-between ${compact ? "gap-1 p-3" : "gap-3 p-4"}`}
                     >
                       <h3 className="text-base font-bold leading-snug text-primary lg:text-lg">
                         {cardTitle}

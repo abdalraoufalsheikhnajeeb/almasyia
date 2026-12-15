@@ -9,6 +9,8 @@ import { Locale } from "../../../i18n-config";
 
 type NavLabels = {
   home: string;
+  services: string;
+  flights: string;
   aboutUs: string;
   worldClock: string;
   contactUs: string;
@@ -51,7 +53,7 @@ const NavItem = ({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`group relative inline-block rounded-md px-3 py-2 text-base lg:text-lg font-medium transition-colors ${
+      className={`group relative inline-block rounded-md px-3 py-2 text-base xl:text-lg font-medium transition-colors ${
         active ? "text-primary" : "text-slate-600 hover:text-primary"
       }`}
     >
@@ -90,17 +92,17 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
       aria-label={lang === "ar" ? "التنقل الرئيسي" : lang === "ru" ? "Основная навигация" : "Primary"}
     >
       {/* ===== Top bar ===== */}
-      <div className="flex w-full items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-[5vw]">
+      <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-2 px-3 py-2 sm:px-6 xl:px-[5vw]">
         {/* Logo */}
         <Link
           href={`/${lang}`}
           className="flex-shrink-0"
-          aria-label="Alnujoom Almasiya home"
+          aria-label={labels.home + " · Alnujoom Almasiya"}
         >
           <Image
             quality={70}
-            className="h-12 w-auto object-contain sm:h-14 md:h-16"
-            priority
+            className="h-12 w-auto object-contain sm:h-14 lg:h-16"
+            fetchPriority="high"
             width={200}
             sizes="(min-width: 768px) 94px, 82px"
             height={136}
@@ -110,12 +112,13 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
         </Link>
 
         {/* Desktop Nav Items */}
-        <div className="hidden md:flex md:items-center md:gap-1 lg:gap-2">
+        <div className="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2">
           <NavItem
             href={`/${lang}`}
             label={labels.home}
             active={isActive(`/${lang}`)}
           />
+          <NavItem href={`/${lang}#services`} label={labels.services} active={false} />
           <NavItem
             href={`/${lang}/about-us`}
             label={labels.aboutUs}
@@ -135,6 +138,10 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
 
         {/* Right side: Theme + Locale (always visible) + Burger (mobile) */}
         <div className="flex flex-shrink-0 items-center gap-2">
+          <Link className="nav-flight hidden sm:inline-flex" href={`/${lang}/Services/airLines`}>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" aria-hidden="true"><path d="M2.5 19h19v2h-19zm19-9.9a1.5 1.5 0 0 0-1.84-1L15 9.3 8.5 3.2l-2 .5 3.9 6.7-4.7 1.2-1.8-1.4-1.5.4 2.8 4.7 15.3-4.1a1.6 1.6 0 0 0 1-2.1Z"/></svg>
+            {labels.flights}
+          </Link>
           <ThemeToggle lang={lang} />
           <LocaleSwitcher onSelect={() => setIsOpen(false)} />
 
@@ -146,7 +153,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
             aria-label={lang === "ar" ? (isOpen ? "إغلاق القائمة" : "فتح القائمة") : lang === "ru" ? (isOpen ? "Закрыть меню" : "Открыть меню") : (isOpen ? "Close navigation menu" : "Open navigation menu")}
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
-            className="inline-flex items-center justify-center rounded-lg p-3 text-primary transition-colors hover:bg-slate-100 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-3 text-primary transition-colors hover:bg-slate-100 lg:hidden"
           >
             <svg
               className="h-6 w-6"
@@ -174,9 +181,11 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
       {isOpen && (
         <div
           id="mobile-nav"
-          className="animate-fade-in w-full border-t border-slate-200/70 bg-white px-4 py-3 shadow-lg md:hidden"
+          className="animate-fade-in max-h-[calc(100dvh-5rem)] overflow-auto w-full border-t border-slate-200/70 bg-white px-4 py-3 shadow-lg lg:hidden"
         >
           <ul className="flex flex-col gap-1">
+            <li><NavItem variant="mobile" href={`/${lang}#services`} label={labels.services} active={false} onClick={() => setIsOpen(false)} /></li>
+            <li><NavItem variant="mobile" href={`/${lang}/Services/airLines`} label={labels.flights} active={isActive(`/${lang}/Services/airLines`)} onClick={() => setIsOpen(false)} /></li>
             <li>
               <NavItem
                 variant="mobile"

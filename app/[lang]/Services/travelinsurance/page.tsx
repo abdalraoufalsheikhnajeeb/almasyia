@@ -18,7 +18,7 @@ export async function generateMetadata({
     path: "/Services/travelinsurance",
     title: SERVICES_SEO.travelinsurance.title,
     description: SERVICES_SEO.travelinsurance.description,
-    imageUrl: "/images/travelInsurancehero.webp",
+    imageUrl: "/images/travel/insurance.webp",
   });
 }
 
@@ -57,7 +57,7 @@ export default async function page({
             className="w-full h-auto object-cover"
             width={840}
             height={480}
-            src="/images/travelInsurancehero.webp"
+            src="/images/travel/insurance.webp"
             alt="Travel Insurance"
           />
         </div>

@@ -18,7 +18,7 @@ export async function generateMetadata({
     path: "/countries/indonesia",
     title: COUNTRIES_SEO.indonesia.title,
     description: COUNTRIES_SEO.indonesia.description,
-    imageUrl: "/images/indonesia.webp",
+    imageUrl: "/images/travel/indonesia.webp",
   });
 }
 
@@ -27,7 +27,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
   const jsonLd = buildCountryJsonLd({
     name: COUNTRIES_SEO.indonesia.title[lang],
     description: COUNTRIES_SEO.indonesia.description[lang],
-    imageUrl: "/images/indonesia.webp",
+    imageUrl: "/images/travel/indonesia.webp",
     pageUrl: `${SITE_URL}/${lang}/countries/indonesia`,
   });
   const heading =

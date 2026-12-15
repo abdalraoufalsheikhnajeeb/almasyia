@@ -19,7 +19,7 @@ export async function generateMetadata({
     path: "/Services/hotelsReservation",
     title: SERVICES_SEO.hotelsReservation.title,
     description: SERVICES_SEO.hotelsReservation.description,
-    imageUrl: "/images/hotelhero.webp",
+    imageUrl: "/images/travel/hotel.webp",
   });
 }
 
@@ -66,7 +66,7 @@ export default async function page({
             width={840}
             height={480}
             sizes="(min-width: 1024px) 60vw, 100vw"
-            src="/images/hotelhero.webp"
+            src="/images/travel/hotel.webp"
             alt="Hotel Reservation"
           />
           <p className="p-6 text-base lg:text-lg text-slate-700 leading-relaxed">

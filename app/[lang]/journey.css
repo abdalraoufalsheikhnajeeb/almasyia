@@ -1,0 +1,163 @@
+.nav-flight {
+  align-items: center;
+  gap: .55rem;
+  padding: .7rem 1.15rem;
+  background: #103955;
+  color: #fff;
+  border-radius: 2rem;
+  font-weight: bold;
+  transition: background .25s;
+}
+.nav-flight:hover { background: #235a77; }
+.dark .nav-flight { color: #102c41; background: #efd39a; }
+.journey {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: #072940;
+  --gold: #f5d69b;
+  --angle: 90deg;
+}
+[dir=rtl] .journey { --angle: 270deg; }
+.journey-view, .journey::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.journey-view img { object-fit: cover; object-position: 25% 48%; }
+[dir=ltr] .journey-view { transform: scaleX(-1); }
+.journey::after {
+  content: "";
+  background:
+    linear-gradient(var(--angle), #021a30ed, #07243faf 32%, transparent 72%),
+    linear-gradient(0deg, #031d34cc, transparent 30%);
+}
+.journey-inner {
+  margin: auto;
+  max-width: 1500px;
+  min-height: clamp(590px, 80svh, 890px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 8vh, 7rem) 8% 2.5rem;
+  gap: 2.5rem;
+}
+.journey-copy { margin-block: auto; }
+.journey-brand, .journey-actions, .journey-actions a, .journey-more, .journey-strip, .scene-choices, .scene-link {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+}
+.journey-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+[dir=ltr] .journey-brand { letter-spacing: .16em; font-size: .83rem; text-transform: uppercase; }
+.journey h1 {
+  margin-block: 1.4rem 1rem;
+  font-size: clamp(3.75rem, 6.35vw, 6.7rem);
+  font-weight: 700;
+  line-height: 1.13;
+}
+.journey h1 span { display: block; color: var(--gold); }
+[dir=ltr] .journey h1 { font-family: Georgia, serif; font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+[dir=ltr] .journey h1 span { font-style: italic; }
+:lang(ru).journey h1 { font-size: clamp(3rem, 5.2vw, 5.75rem); }
+.journey-copy p { font-size: clamp(1.05rem, 1.45vw, 1.32rem); line-height: 1.7; max-width: min(33rem, 47vw); text-wrap: pretty; }
+.journey-actions { margin-top: 1.8rem; flex-wrap: wrap; }
+.journey-actions a {
+  justify-content: center;
+  background: #0929408a;
+  border: 1px solid #ffffff99;
+  font-size: 1.05rem;
+  font-weight: bold;
+  border-radius: 2rem;
+  padding: .86rem 1.55rem;
+  min-height: 50px;
+  transition: transform .3s, background-color .3s;
+}
+.journey-actions a:first-child { color: #102c41; background: var(--gold); border-color: var(--gold); }
+.journey-actions a:hover { transform: translateY(-3px); background: #19415a; }
+.journey-actions a:first-child:hover { background: #ffe6b7; }
+.journey-more { margin-top: 1rem; width: fit-content; min-height: 44px; font-size: .98rem; font-weight: bold; }
+.journey-more span { color: var(--gold); font-size: 1.25rem; transition: transform .3s; }
+.journey-more:hover span { transform: translateY(4px); }
+.journey-strip { justify-content: space-between; }
+.scene-choices button {
+  position: relative;
+  width: 88px;
+  height: 57px;
+  border-radius: 13px;
+  overflow: hidden;
+  outline: 1px solid #ffffff99;
+  outline-offset: -1px;
+  transition: transform .35s ease;
+}
+.scene-choices button[aria-pressed=true] { outline: 2px solid var(--gold); outline-offset: 3px; }
+.scene-choices button:hover { transform: translateY(-4px); }
+.scene-choices img, .service-tile img { object-fit: cover; }
+.scene-link { min-height: 44px; gap: .5rem; font-weight: bold; font-size: 1.15rem; text-shadow: 0 1px 5px #062237; }
+.scene-link svg, .scene-link span { color: var(--gold); }
+.scene-link:hover, .journey-more:hover { text-decoration: underline; text-underline-offset: .4em; }
+.journey :focus-visible, .service-tile:focus-visible { box-shadow: 0 0 0 5px #023250, 0 0 0 8px white; }
+.service-catalog { padding-block: 3.4rem 2rem; }
+.service-catalog h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 700; margin-bottom: 1.7rem; display: flex; align-items: center; gap: 1rem; }
+.service-catalog h2::after { content: ""; height: 2px; width: 4rem; background: var(--color-accent); }
+.service-tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: clamp(215px, 20vw, 276px);
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: #092940;
+  color: white;
+  padding: 1.45rem;
+}
+.service-tile img { z-index: -2; transition: transform .8s cubic-bezier(.22,.7,.25,1); }
+.service-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 25%, #031c32ee); }
+.service-tile h3 { font-weight: bold; font-size: 1.4rem; line-height: 1.35; text-wrap: balance; }
+.service-tile span { position: absolute; inset-inline-end: 1rem; top: 1rem; display: grid; place-items: center; border-radius: 50%; width: 2.3rem; height: 2.3rem; background: #041d33aa; border: 1px solid #fff9; transition: .3s; }
+.service-tile:hover img { transform: scale(1.075); }
+.service-tile:hover span { color: #072940; background: #f5d69b; }
+.guide ol { counter-reset: steps; }
+.guide li { counter-increment: steps; }
+.guide ol li { padding: 1.35rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.25rem; }
+.guide ol li::before { content: counter(steps,decimal-leading-zero); display: block; margin-bottom: .65rem; font: 1.8rem Georgia,serif; color: var(--color-accent-text); }
+@media (max-width: 767px) {
+  .journey-inner { min-height: clamp(615px, 84svh, 800px); padding: 26svh 6% 2rem; gap: 1.25rem; }
+  .journey::after { background: linear-gradient(0deg,#031b30 0%, #051f37e6 34%, #062139b5 58%, transparent 85%); }
+  .journey-view img { object-position: 12% top; height: 70% !important; }
+  .journey-brand { font-size: .9rem; }
+  .journey h1, :lang(ru).journey h1 { font-size: clamp(2.45rem, 11vw, 3.8rem); margin-block: .9rem .65rem; }
+  .journey-copy p { max-width: 31rem; font-size: 1rem; line-height: 1.6; }
+  .journey-actions { margin-top: 1.25rem; gap: .6rem; }
+  .journey-actions a { padding: .7rem .75rem; min-height: 46px; gap: .45rem; font-size: .95rem; }
+  .journey-more { margin-top: .25rem; }
+  .scene-choices { gap: .65rem; }
+  .scene-choices button { width: clamp(44px, 13vw, 70px); height: 44px; border-radius: 9px; }
+  .scene-link { font-size: .92rem; gap: .25rem; }
+  .scene-link svg { flex: none; }
+  .service-catalog { padding-top: 2.25rem; }
+  .service-tile { min-height: 186px; padding: 1rem; border-radius: 1rem; }
+  .service-tile h3 { font-size: 1.06rem; overflow-wrap: anywhere; }
+  .service-tile span { top: .7rem; inset-inline-end: .7rem; width: 1.9rem; height: 1.9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-copy > * { animation: arrive .68s cubic-bezier(.2,.8,.2,1) backwards; }
+  .journey-copy p { animation-delay: .08s; }
+  .journey-actions, .journey-more { animation-delay: .16s; }
+  .journey-view img { animation: panorama 1.3s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes arrive { from { transform: translateY(18px); opacity: .25; } }
+  @keyframes panorama { from { transform: scale(1.055); } }
+  @supports (animation-timeline: view()) {
+    .service-tile, .guide ol li { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
+.airline-tile > div:first-child { background: white; }
+.flight-booking { border-top: 3px solid var(--color-accent); box-shadow: var(--shadow-glass); }
+html.dark .guide ol li::before { color: #efcf90; }

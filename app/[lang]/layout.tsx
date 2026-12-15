@@ -10,11 +10,12 @@ import Navbar from "./components/NavBar";
 import PhoneCall from "./components/PhoneCall";
 import Whatsapp from "./components/Whatsapp";
 import "./globals.css";
+import "./journey.css";
 
 const tajawal = Tajawal({
   subsets: ["latin", "arabic"],
   weight: ["400", "700"],
-  display: "optional",
+  display: "swap",
   preload: true,
   variable: "--font-tajawal",
 });
@@ -22,14 +23,14 @@ const tajawal = Tajawal({
 const siteUrl = new URL("https://www.alnujoomalmasiya.com");
 
 const homeTitles = {
-  en: "Damascus to Dubai Travel & Document Delivery | Alnujoom Almasiya",
-  ar: "النجوم الماسية | السفر من دمشق إلى دبي ونقل الوثائق",
-  ru: "Дамаск — Дубай: поездки и доставка документов | Alnujoom Almasiya",
+  ar: "السفر من سوريا إلى جميع أنحاء العالم | النجوم الماسية",
+  en: "Travel from Syria to the World | Alnujoom Almasiya",
+  ru: "Из Сирии по всему миру | Alnujoom Almasiya",
 };
 const homeDescriptions = {
-  en: "Plan travel from Damascus to Dubai with Alnujoom Almasiya: flight and hotel bookings, visa assistance and document delivery. Contact Farouk Dakkak and our team.",
-  ar: "خطط للسفر من دمشق إلى دبي مع النجوم الماسية: حجز الطيران والفنادق، المساعدة في التأشيرات ونقل الأوراق والوثائق. تواصل مع فاروق دكاك وفريقنا لمعرفة التفاصيل.",
-  ru: "Поездки из Дамаска в Дубай с Alnujoom Almasiya: авиабилеты, отели, помощь с визами и доставка документов. Свяжитесь с Фаруком Даккаком и нашей командой.",
+  ar: "خطّط للسفر من سوريا إلى جميع أنحاء العالم مع النجوم الماسية. احجز رحلتك وفندقك واستفسر عن التأشيرات والتأمين والبرامج السياحية مع فريقنا في دمشق ودبي.",
+  en: "Plan your trip from Syria to destinations worldwide. Book flights and hotels, explore tours and get help with visas and insurance from our teams in Damascus and Dubai.",
+  ru: "Планируйте путешествия из Сирии по всему миру. Наши офисы в Дамаске и Дубае помогут с билетами, отелями, турами, визами и страховкой.",
 };
 
 function validateLocale(value: string): Locale {
@@ -51,6 +52,7 @@ export async function generateMetadata({
     ...buildPageMetadata({
       lang,
       path: "",
+      imageUrl: "/images/travel/maldives.webp",
       title: homeTitles,
       description: homeDescriptions,
     }),
@@ -81,6 +83,9 @@ export default async function RootLayout({
     name: "Alnujoom Almasiya",
     alternateName: "النجوم الماسية",
     url: siteUrl.href,
+    logo: new URL("/images/logo.webp", siteUrl).href,
+    image: new URL("/images/travel/maldives.webp", siteUrl).href,
+    description: homeDescriptions[lang],
     founder: { "@type": "Person", name: "Farouk Dakkak", alternateName: ["Farrouk Dakkak", "فاروق دكاك"] },
     areaServed: ["Dubai", "Damascus", "UAE", "Syria"],
     contactPoint: [
@@ -117,7 +122,7 @@ export default async function RootLayout({
   const themeInitScript = `(function(){try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&m)||s==='system'&&m){document.documentElement.classList.add('dark')}}catch(e){}})();`;
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} dir={isArabic ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <script
           // Runs before React hydrates — prevents flash of wrong theme
@@ -145,6 +150,8 @@ export default async function RootLayout({
           lang={lang}
           labels={{
             home: dictionary.Home,
+            services: dictionary.ourServices,
+            flights: dictionary.bookFlight,
             aboutUs: dictionary.aboutUs,
             worldClock: dictionary.worldClock,
             contactUs: dictionary.contact_us,
@@ -155,7 +162,7 @@ export default async function RootLayout({
           <PhoneCall lang={lang} />
           <BookingFab lang={lang} label={dictionary.bookFlight} />
         </aside>
-        <main id="main-content" tabIndex={-1} className="pt-20 min-h-[60vh]">{children}</main>
+        <main id="main-content" tabIndex={-1} className="pt-16 sm:pt-[72px] lg:pt-20 min-h-[60vh]">{children}</main>
         <Footer lang={lang} />
       </body>
     </html>

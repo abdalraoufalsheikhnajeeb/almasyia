@@ -18,7 +18,7 @@ export async function generateMetadata({
     path: "/Services/taxis",
     title: SERVICES_SEO.taxis.title,
     description: SERVICES_SEO.taxis.description,
-    imageUrl: "/images/taxihero.webp",
+    imageUrl: "/images/travel/taxi.webp",
   });
 }
 
@@ -53,7 +53,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             className="w-full h-auto object-cover"
             width={840}
             height={480}
-            src="/images/taxihero.webp"
+            src="/images/travel/taxi.webp"
             alt="Airport Taxi"
           />
         </div>
