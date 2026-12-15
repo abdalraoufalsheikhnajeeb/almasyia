@@ -47,6 +47,18 @@ async function auditPage(route) {
   for (const match of html.matchAll(/<(?:img|source)\b[^>]*srcSet="([^"]*)"/gi)) {
     for (const candidate of match[1].split(",")) checkAsset(candidate.trim().split(/\s+/)[0], route);
   }
+  if (route.includes("/countries/")) {
+    const entries = [...html.matchAll(/<article class="place-item">([\s\S]*?)<\/article>/g)];
+    assert(entries.length, route + ": missing guide entries");
+    const photos = new Set();
+    for (const [, entry] of entries) {
+      const photo = entry.match(/<img\b[^>]*>/)?.[0] ?? "";
+      const src = photo.match(/\bsrc="([^"]+)"/)?.[1];
+      assert(src && photo.match(/\balt="([^"]*)"/)?.[1].trim(), route + ": missing guide photo or caption");
+      assert(!photos.has(src), route + ": repeated guide photo " + src);
+      photos.add(src);
+    }
+  }
   if (route.includes("/airLinesBrief/")) {
     const table = html.match(/<table\b[\s\S]*?<\/table>/)?.[0] ?? "";
     assert(table.includes('scope="row"'), route + ": missing row labels");
