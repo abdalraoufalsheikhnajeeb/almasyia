@@ -52,7 +52,7 @@ footer nav ul { text-align: center; }
 .dark .slide-controls button:hover, .dark .search-trigger:hover, .dark .search-close:hover { background: #efcf90; color: #102c41; }
 .over-photo button:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px #123b5a; }
 .slide-controls button:active, .social-link:active { transform: scale(.94); }
-html .airline-tile .airline-logo { background: #fff; }
+.airline-tile .airline-logo { background: #fff; }
 .airline-logo img { width: 82%; height: 100%; }
 .airline-logo img:is([src*="/flyCham."], [src*="/britishAirways."], [src*="/syrianair."], [src*="/fanceair."]) {
   width: min(80%, 176px);

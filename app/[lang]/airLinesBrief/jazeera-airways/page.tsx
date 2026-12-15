@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -31,16 +31,7 @@ const JazeeraAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Jazeera Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jazeera.webp"
-            alt="Jazeera Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Jazeera Airways" src="/images/jazeera.webp" />
           <p className="text-primary mb-4">
             Jazeera Airways is a Kuwaiti low-cost airline headquartered in
             Kuwait City, with its main hub at Kuwait International Airport.
@@ -95,55 +86,40 @@ const JazeeraAirways = async ({
             bookings, changes, and special requests.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official
-            Jazeera Airways website or contact us at Alnujoom Almasiya for
-            assistance and the best fares.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">J9</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">JZR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Company</td>
+                  <th scope="row">Main Company</th>
                   <td className="py-2">Jazeera Airways K.S.C.P.</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Kuwait City, Kuwait</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Hub</td>
+                  <th scope="row">Main Hub</th>
                   <td className="py-2">Kuwait International Airport</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of operation</td>
+                  <th scope="row">Year of operation</th>
                   <td className="py-2">2004</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Fleet</td>
+                  <th scope="row">Fleet</th>
                   <td className="py-2">Airbus A320 / A320neo</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.jazeeraairways.com"
-                      className="text-blue-500"
-                    >
-                      https://www.jazeeraairways.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.jazeeraairways.com" />
               </tbody>
             </table>
           </div>
@@ -154,16 +130,7 @@ const JazeeraAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">طيران الجزيرة</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jazeera.webp"
-            alt="طيران الجزيرة"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="طيران الجزيرة" src="/images/jazeera.webp" />
           <p className="text-primary mb-4">
             طيران الجزيرة هي شركة طيران اقتصادية كويتية مقرها الرئيسي في مدينة
             الكويت، ومركزها الرئيسي مطار الكويت الدولي. تأسست عام 2004، وكانت
@@ -214,55 +181,40 @@ const JazeeraAirways = async ({
             الخاصة.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لطيران
-            الجزيرة أو تواصل معنا في النجوم الماسية للحصول على المساعدة
-            وأفضل الأسعار.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">معلومات عن شركة الطيران</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">J9</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكاو</td>
+                  <th scope="row">رمز إيكاو</th>
                   <td className="py-2">JZR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشركة الرئيسية</td>
+                  <th scope="row">الشركة الرئيسية</th>
                   <td className="py-2">طيران الجزيرة ش.م.ك.ع</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">مدينة الكويت، الكويت</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المركز الرئيسي</td>
+                  <th scope="row">المركز الرئيسي</th>
                   <td className="py-2">مطار الكويت الدولي</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التشغيل</td>
+                  <th scope="row">سنة التشغيل</th>
                   <td className="py-2">2004</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الأسطول</td>
+                  <th scope="row">الأسطول</th>
                   <td className="py-2">إيرباص A320 / A320neo</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.jazeeraairways.com"
-                      className="text-blue-500"
-                    >
-                      https://www.jazeeraairways.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.jazeeraairways.com" />
               </tbody>
             </table>
           </div>
@@ -273,16 +225,7 @@ const JazeeraAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Jazeera Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jazeera.webp"
-            alt="Jazeera Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Jazeera Airways" src="/images/jazeera.webp" />
           <p className="text-primary mb-4">
             Jazeera Airways — кувейтская бюджетная авиакомпания со штаб-квартирой
             в Эль-Кувейте, основной хаб расположен в Международном аэропорту
@@ -338,55 +281,40 @@ const JazeeraAirways = async ({
             помочь с бронированиями, изменениями и специальными запросами.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Jazeera Airways или свяжитесь с нами в
-            Alnujoom Almasiya для получения помощи и лучших цен.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">Информация об авиакомпании</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">J9</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">JZR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основная компания</td>
+                  <th scope="row">Основная компания</th>
                   <td className="py-2">Jazeera Airways K.S.C.P.</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Эль-Кувейт, Кувейт</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основной хаб</td>
+                  <th scope="row">Основной хаб</th>
                   <td className="py-2">Международный аэропорт Кувейта</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">2004</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Флот</td>
+                  <th scope="row">Флот</th>
                   <td className="py-2">Airbus A320 / A320neo</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.jazeeraairways.com"
-                      className="text-blue-500"
-                    >
-                      https://www.jazeeraairways.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.jazeeraairways.com" />
               </tbody>
             </table>
           </div>

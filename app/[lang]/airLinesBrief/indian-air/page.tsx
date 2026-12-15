@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Air India</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/indianair.webp"
-            alt="Air India"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Air India" src="/images/indianair.webp" />
           <p className="text-primary mb-4">
             Air India is the flag carrier airline of India, headquartered in New
             Delhi. Established in 1932, it operates a fleet of Airbus and Boeing
@@ -106,56 +97,41 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Air
-            India website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             General Information about Air India
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Code IATA</td>
+                <th scope="row">Code IATA</th>
                 <td className="py-2">AI</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">AIC</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                <th scope="row">Company Headquarters</th>
                 <td className="py-2">New Delhi</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Main Operating Airport</td>
+                <th scope="row">Main Operating Airport</th>
                 <td className="py-2">Indira Gandhi International Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">More than 94</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Fleets Size</td>
+                <th scope="row">Fleets Size</th>
                 <td className="py-2">118 Aircraft</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Date of Establishment</td>
+                <th scope="row">Date of Establishment</th>
                 <td className="py-2">1932</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.airindia.com"
-                    className="text-blue-500"
-                  >
-                    www.airindia.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.airindia.com" />
             </tbody>
           </table>
         </div>
@@ -165,18 +141,7 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية الهندية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/indianair.webp"
-            alt="الخطوط الجوية الهندية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية الهندية" src="/images/indianair.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية الهندية هي الناقل الوطني للهند، ويقع مقرها الرئيسي في
             نيودلهي. تأسست في عام 1932، وتدير أسطولاً من طائرات إيرباص وبوينغ
@@ -240,56 +205,41 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
             في ذلك جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الجوية الهندية أو اتصل بخدمة العملاء على الرقم +971545866066. تابعهم
-            على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية الهندية
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">AI</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">AIC</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">نيودلهي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار أنديرا غاندي الدولي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">أكثر من 94</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">حجم الأسطول</td>
+                <th scope="row">حجم الأسطول</th>
                 <td className="py-2">118 طائرة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">تاريخ التأسيس</td>
+                <th scope="row">تاريخ التأسيس</th>
                 <td className="py-2">1932</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">الموقع الإلكتروني</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.airindia.com"
-                    className="text-blue-500"
-                  >
-                    www.airindia.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.airindia.com" />
             </tbody>
           </table>
         </div>
@@ -299,16 +249,7 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Air India</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/indianair.webp"
-            alt="Air India"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Air India" src="/images/indianair.webp" />
           <p className="text-primary mb-4">
             Air India является национальной авиакомпанией Индии, со
             штаб-квартирой в Нью-Дели. Основана в 1932 году, она управляет
@@ -384,59 +325,43 @@ const AirIndia = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Air India или свяжитесь с их службой
-            поддержки клиентов по телефону +971545866066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Air India
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">AI</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">AIC</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">Нью-Дели</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной аэропорт</td>
+                <th scope="row">Основной аэропорт</th>
                 <td className="py-2">
                   Международный аэропорт имени Индиры Ганди
                 </td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">Более 94</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Размер флота</td>
+                <th scope="row">Размер флота</th>
                 <td className="py-2">118 самолетов</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Дата основания</td>
+                <th scope="row">Дата основания</th>
                 <td className="py-2">1932</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Вебсайт</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.airindia.com"
-                    className="text-blue-500"
-                  >
-                    www.airindia.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.airindia.com" />
             </tbody>
           </table>
         </div>

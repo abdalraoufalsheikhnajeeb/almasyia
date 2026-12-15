@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AirlineHeading } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -38,7 +38,6 @@ export async function generateMetadata({
 
 type AirlineCopy = {
   title: string;
-  alt: string;
   intro: string;
   historyH: string;
   history: string;
@@ -73,7 +72,7 @@ const COMMON_ROWS = (locale: Locale, labels: Record<string, string>) => [
         target="_blank"
         rel="noopener noreferrer"
         href="https://flycham.com/"
-        className="text-litePrimary underline-offset-2 hover:underline"
+        dir="ltr"
       >
         flycham.com
       </a>
@@ -101,8 +100,7 @@ const buildCopy = (lang: Locale): AirlineCopy => {
       website: "الموقع الرسمي",
     };
     return {
-      title: "طيران فلاي شام (Fly Cham)",
-      alt: "طيران فلاي شام",
+      title: "طيران فلاي شام",
       intro:
         "فلاي شام هي شركة طيران سورية خاصة تأسست في أيار 2025 بتحالف استثماري سوري–إماراتي، واستحوذت على أصول شركة أجنحة الشام (شام وينغز) بعد توقفها عن العمل. أُقلعت أول رحلة لفلاي شام في 11 حزيران 2025، وتعمل من مطاري دمشق وحلب الدوليَّيْن مع التركيز على ربط سوريا بأبرز وجهات الشرق الأوسط والمنطقة.",
       historyH: "نبذة وتاريخ",
@@ -122,7 +120,7 @@ const buildCopy = (lang: Locale): AirlineCopy => {
         "يمكن إتمام الحجز عبر الموقع الرسمي للشركة flycham.com أو عبر وكلاء السفر المعتمدين. للحجز والاستفسار يمكنكم التواصل مع مكتبنا «النجوم الماسية» مباشرةً.",
       contactH: "للحجز عبر النجوم الماسية",
       contact:
-        "لحجز تذاكر فلاي شام أو الاستفسار عن الأسعار والمواعيد، تواصلوا مع فريق النجوم الماسية على واتساب +971 54 586 6066.",
+        "لحجز تذاكر فلاي شام أو الاستفسار عن الأسعار والمواعيد، تواصلوا مع فريق النجوم الماسية على واتساب",
       infoH: "بطاقة تعريفية بالشركة",
       rows: COMMON_ROWS(lang, rowLabels),
     };
@@ -148,7 +146,6 @@ const buildCopy = (lang: Locale): AirlineCopy => {
     };
     return {
       title: "Авиакомпания Fly Cham",
-      alt: "Авиакомпания Fly Cham",
       intro:
         "Fly Cham — частная сирийская авиакомпания, основанная в мае 2025 года сирийско-эмиратским совместным предприятием. Она была создана на базе активов Cham Wings Airlines, прекратившей деятельность 5 июня 2025 года. Первый рейс Fly Cham состоялся 11 июня 2025 года. Авиакомпания базируется в международных аэропортах Дамаска и Алеппо, соединяя Сирию с ключевыми пунктами Ближнего Востока и региона.",
       historyH: "История",
@@ -168,7 +165,7 @@ const buildCopy = (lang: Locale): AirlineCopy => {
         "Бронирование доступно на официальном сайте flycham.com и через авторизованных туристических агентов. Для удобного бронирования вы можете связаться напрямую с офисом «Alnujoom Almasiya».",
       contactH: "Бронирование через Alnujoom Almasiya",
       contact:
-        "Для бронирования билетов Fly Cham или уточнения цен и расписания свяжитесь с командой Alnujoom Almasiya в WhatsApp по номеру +971 54 586 6066.",
+        "Для бронирования билетов Fly Cham или уточнения цен и расписания свяжитесь с командой Alnujoom Almasiya в WhatsApp по номеру",
       infoH: "Карточка авиакомпании",
       rows: COMMON_ROWS(lang, rowLabels),
     };
@@ -194,7 +191,6 @@ const buildCopy = (lang: Locale): AirlineCopy => {
   };
   return {
     title: "Fly Cham Airlines",
-    alt: "Fly Cham Airlines",
     intro:
       "Fly Cham is a private Syrian airline founded in May 2025 by a Syrian–Emirati joint venture. It was built on the assets of Cham Wings Airlines after that carrier ceased operations on 5 June 2025. The airline launched its inaugural flight on 11 June 2025 and operates from Damascus and Aleppo international airports, connecting Syria with key destinations across the Middle East and the wider region.",
     historyH: "Background",
@@ -214,7 +210,7 @@ const buildCopy = (lang: Locale): AirlineCopy => {
       "Reservations can be made through the official site flycham.com or via authorised travel agents. For a fast booking you can contact our Alnujoom Almasiya office directly.",
     contactH: "Book via Alnujoom Almasiya",
     contact:
-      "To book Fly Cham tickets or check fares and schedules, contact the Alnujoom Almasiya team on WhatsApp at +971 54 586 6066.",
+      "To book Fly Cham tickets or check fares and schedules, contact the Alnujoom Almasiya team on WhatsApp at",
     infoH: "Airline Card",
     rows: COMMON_ROWS(lang, rowLabels),
   };
@@ -227,21 +223,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
 
   return (
     <div className="airline-body" dir={isRTL ? "rtl" : "ltr"}>
-      <article className="card-elegant p-6 lg:p-10">
-        <header className="flex flex-col items-center gap-4 text-center">
-          <Image
-            width={420}
-            height={300}
-            quality={75}
-            priority
-            src="/images/flyCham.webp"
-            alt={copy.alt}
-            className="h-auto w-72 object-contain"
-          />
-          <h1 className="text-3xl font-bold text-primary lg:text-4xl">
-            {copy.title}
-          </h1>
-        </header>
+      <article className="airline-article">
+        <AirlineHeading title={copy.title} src="/images/flyCham.webp" />
 
         <p className="mt-6 text-base leading-relaxed text-slate-700 lg:text-lg">
           {copy.intro}
@@ -252,10 +235,13 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
         <Section heading={copy.destinationsH} body={copy.destinations} />
         <Section heading={copy.servicesH} body={copy.services} />
         <Section heading={copy.bookingH} body={copy.booking} />
-        <Section heading={copy.contactH} body={copy.contact} />
+        <section>
+          <h2>{copy.contactH}</h2>
+          <p className="agency-contact">{copy.contact}{" "}<a dir="ltr" href="https://wa.me/971545866066" target="_blank" rel="noopener noreferrer">+971 54 586 6066</a></p>
+        </section>
 
         {/* Airline info table */}
-        <section className="mt-10">
+        <section className="mt-6">
           <h2 className="text-2xl font-bold text-primary">{copy.infoH}</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-start text-primary">

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Flydubai</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/flyDubai.webp"
-            alt="Flydubai"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Flydubai" src="/images/flyDubai.webp" />
           <p className="text-primary mb-4">
             Flydubai, legally known as Dubai Aviation Corporation, is a
             government-owned low-cost airline in Dubai, United Arab Emirates.
@@ -104,82 +95,41 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official
-            Flydubai website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             General Information on Flydubai
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">IATA Code</td>
+                <th scope="row">IATA Code</th>
                 <td className="py-2">FZ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">FDB</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Owner</td>
+                <th scope="row">Owner</th>
                 <td className="py-2">Government of Dubai</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  The company’s headquarter
-                </td>
+                <th scope="row">The company’s headquarter</th>
                 <td className="py-2">Dubai - United Arab Emirates</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Main Operating Airport</td>
+                <th scope="row">Main Operating Airport</th>
                 <td className="py-2">Dubai International Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">More than 85 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Year of Operation</td>
+                <th scope="row">Year of Operation</th>
                 <td className="py-2">2009</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    www.flydubai.com
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Customer Service Number</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="tel:+971545866066"
-                    className="text-blue-500"
-                  >
-                    +971545866066
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    https://www.flydubai.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.flydubai.com" />
             </tbody>
           </table>
         </div>
@@ -189,16 +139,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">فلاي دبي</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/flyDubai.webp"
-            alt="فلاي دبي"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="فلاي دبي" src="/images/flyDubai.webp" />
           <p className="text-primary mb-4">
             فلاي دبي، المعروفة قانونيًا باسم مؤسسة دبي للطيران، هي شركة طيران
             منخفضة التكلفة مملوكة للحكومة في دبي، الإمارات العربية المتحدة.
@@ -257,78 +198,39 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لفلاي دبي
-            أو تواصل مع مكتبنا للحجز على +971 54 586 6066. تابعهم على وسائل
-            التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">معلومات عامة عن فلاي دبي</h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">FZ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">FDB</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المالك</td>
+                <th scope="row">المالك</th>
                 <td className="py-2">حكومة دبي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">دبي - الإمارات العربية المتحدة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار دبي الدولي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">أكثر من 85 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">سنة التشغيل</td>
+                <th scope="row">سنة التشغيل</th>
                 <td className="py-2">2009</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">الموقع الإلكتروني</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    www.flydubai.com
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رقم خدمة العملاء</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="tel:+971545866066"
-                    className="text-blue-500"
-                  >
-                    +971545866066
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    https://www.flydubai.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.flydubai.com" />
             </tbody>
           </table>
         </div>
@@ -338,16 +240,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Flydubai</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/flyDubai.webp"
-            alt="Flydubai"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Flydubai" src="/images/flyDubai.webp" />
           <p className="text-primary mb-4">
             Flydubai, официально известная как Dubai Aviation Corporation,
             является государственной авиакомпанией с низкими тарифами в Дубае,
@@ -420,81 +313,41 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Flydubai или свяжитесь с их службой
-            нашим офисом для бронирования по телефону +971 54 586 6066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Flydubai
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">FZ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">FDB</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Владелец</td>
+                <th scope="row">Владелец</th>
                 <td className="py-2">Правительство Дубая</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">Дубай - Объединенные Арабские Эмираты</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной аэропорт</td>
+                <th scope="row">Основной аэропорт</th>
                 <td className="py-2">Международный аэропорт Дубая</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">Более 85 направлений</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Год начала операций</td>
+                <th scope="row">Год начала операций</th>
                 <td className="py-2">2009</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Вебсайт</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    www.flydubai.com
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Номер службы поддержки</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="tel:+971545866066"
-                    className="text-blue-500"
-                  >
-                    +971545866066
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.flydubai.com"
-                    className="text-blue-500"
-                  >
-                    https://www.flydubai.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.flydubai.com" />
             </tbody>
           </table>
         </div>

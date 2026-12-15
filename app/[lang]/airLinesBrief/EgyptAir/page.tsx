@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">EgyptAir</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/egyptair.webp"
-            alt="EgyptAir"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="EgyptAir" src="/images/egyptair.webp" />
           <p className="text-primary mb-4">
             EgyptAir is the flag carrier airline of Egypt, headquartered at
             Cairo International Airport. Founded in 1932, it operates scheduled
@@ -104,59 +95,40 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official
-            EgyptAir website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">General Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Code IATA</td>
+                  <th scope="row">Code IATA</th>
                   <td className="py-2">MS</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">MSR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">The owner</td>
+                  <th scope="row">The owner</th>
                   <td className="py-2">The Egyptian government</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Cairo – Arab Republic of Egypt</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    The Main Operational Airport
-                  </td>
+                  <th scope="row">The Main Operational Airport</th>
                   <td className="py-2">Cairo International Airport</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">80 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of establishment</td>
+                  <th scope="row">Year of establishment</th>
                   <td className="py-2">1932</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.egyptair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.egyptair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.egyptair.com" />
               </tbody>
             </table>
           </div>
@@ -167,16 +139,7 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">مصر للطيران</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/egyptair.webp"
-            alt="مصر للطيران"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="مصر للطيران" src="/images/egyptair.webp" />
           <p className="text-primary mb-4">
             مصر للطيران هي شركة الطيران الوطنية لجمهورية مصر العربية، مقرها
             الرئيسي في مطار القاهرة الدولي. تأسست في عام 1932، وتقوم بتشغيل
@@ -241,57 +204,40 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             في ذلك جهود الحفاظ على البيئة وبرامج التعليم والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لمصر
-            للطيران أو اتصل بخدمة العملاء على الرقم +971545866066. تابعهم على
-            وسائل التواصل الاجتماعي للحصول على آخر التحديثات والعروض الترويجية.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">معلومات عامة</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز IATA</td>
+                  <th scope="row">رمز IATA</th>
                   <td className="py-2">MS</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                  <th scope="row">رمز ICAO</th>
                   <td className="py-2">MSR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المالك</td>
+                  <th scope="row">المالك</th>
                   <td className="py-2">الحكومة المصرية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">القاهرة – جمهورية مصر العربية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    المطار الرئيسي للتشغيل
-                  </td>
+                  <th scope="row">المطار الرئيسي للتشغيل</th>
                   <td className="py-2">مطار القاهرة الدولي</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">80 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التأسيس</td>
+                  <th scope="row">سنة التأسيس</th>
                   <td className="py-2">1932</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.egyptair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.egyptair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.egyptair.com" />
               </tbody>
             </table>
           </div>
@@ -302,16 +248,7 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">EgyptAir</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/egyptair.webp"
-            alt="EgyptAir"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="EgyptAir" src="/images/egyptair.webp" />
           <p className="text-primary mb-4">
             EgyptAir — национальная авиакомпания Египта, штаб-квартира которой
             находится в международном аэропорту Каира. Основана в 1932 году, она
@@ -385,63 +322,41 @@ const EgyptAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный веб-сайт EgyptAir или свяжитесь с их службой
-            поддержки клиентов по телефону +971545866066. Следите за ними в
-            социальных сетях для получения последних новостей и акций.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">Общая информация</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">MS</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">MSR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Владелец</td>
+                  <th scope="row">Владелец</th>
                   <td className="py-2">Правительство Египта</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Каир, Арабская Республика Египет</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Основной операционный аэропорт
-                  </td>
+                  <th scope="row">Основной операционный аэропорт</th>
                   <td className="py-2">Международный аэропорт Каира</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">80 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">1932</td>
                 </tr>
 
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.egyptair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.egyptair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.egyptair.com" />
               </tbody>
             </table>
           </div>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,18 +26,7 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Saudia (Saudi Arabian Airlines)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/saudia.webp"
-            alt="Saudia"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Saudia (Saudi Arabian Airlines)" src="/images/saudia.webp" />
           <p className="text-primary mb-4">
             Saudia, also known as Saudi Arabian Airlines, is the national
             carrier of Saudi Arabia. Established in 1945, it operates domestic
@@ -107,78 +96,47 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Saudia
-            website or contact their customer service at+971545866066. Follow
-            them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">SV</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">SVA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Company</td>
+                  <th scope="row">Main Company</th>
                   <td className="py-2">Saudi Arabian Airlines</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Jeddah-Saudi Arabia</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">102 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of operation</td>
+                  <th scope="row">Year of operation</th>
                   <td className="py-2">1945</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Logo</td>
+                  <th scope="row">Logo</th>
                   <td className="py-2">Welcome to your world</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Alliances</td>
+                  <th scope="row">Alliances</th>
                   <td className="py-2">
                     Sky Team Alliance - Shared Code Alliance
                   </td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Customer Service Number
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.saudia.com"
-                      className="text-blue-500"
-                    >
-                      https://www.saudia.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.saudia.com" />
               </tbody>
             </table>
           </div>
@@ -189,18 +147,7 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية السعودية (السعودية)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/saudia.webp"
-            alt="الخطوط الجوية السعودية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية السعودية (السعودية)" src="/images/saudia.webp" />
           <p className="text-primary mb-4">
             السعودية، والمعروفة أيضًا باسم الخطوط الجوية السعودية، هي الناقل
             الوطني للمملكة العربية السعودية. تأسست في عام 1945، وتدير رحلات
@@ -262,11 +209,7 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للسعودية أو
-            اتصل بخدمة العملاء على الرقم+971545866066. تابعهم على وسائل التواصل
-            الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -275,61 +218,38 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز IATA</td>
+                  <th scope="row">رمز IATA</th>
                   <td className="py-2">SV</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                  <th scope="row">رمز ICAO</th>
                   <td className="py-2">SVA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشركة الرئيسية</td>
+                  <th scope="row">الشركة الرئيسية</th>
                   <td className="py-2">الخطوط الجوية العربية السعودية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">جدة - المملكة العربية السعودية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">102 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التأسيس</td>
+                  <th scope="row">سنة التأسيس</th>
                   <td className="py-2">1945</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشعار</td>
+                  <th scope="row">الشعار</th>
                   <td className="py-2">مرحبا بكم في عالمكم</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">التحالفات</td>
+                  <th scope="row">التحالفات</th>
                   <td className="py-2">تحالف سكاي تيم - تحالف الرمز المشترك</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رقم خدمة العملاء</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.saudia.com"
-                      className="text-blue-500"
-                    >
-                      https://www.saudia.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.saudia.com" />
               </tbody>
             </table>
           </div>
@@ -340,18 +260,7 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Saudia (Saudi Arabian Airlines)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/saudia.webp"
-            alt="Saudia"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Saudia (Saudi Arabian Airlines)" src="/images/saudia.webp" />
           <p className="text-primary mb-4">
             Saudia, также известная как Saudi Arabian Airlines, является
             национальным перевозчиком Саудовской Аравии. Основанная в 1945 году,
@@ -424,12 +333,7 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Saudia или свяжитесь с их службой
-            поддержки клиентов по телефону+971545866066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -438,69 +342,40 @@ const SaudiaAir = async ({ params }: { params: Promise<{ lang: string }> }) => {
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">SV</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">SVA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основная компания</td>
+                  <th scope="row">Основная компания</th>
                   <td className="py-2">Saudi Arabian Airlines</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Джидда - Саудовская Аравия</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">102 направления</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">1945</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Слоган</td>
+                  <th scope="row">Слоган</th>
                   <td className="py-2">Добро пожаловать в ваш мир</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Альянсы</td>
+                  <th scope="row">Альянсы</th>
                   <td className="py-2">
                     Sky Team Alliance - Shared Code Alliance
                   </td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Номер службы поддержки клиентов
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.saudia.com"
-                      className="text-blue-500"
-                    >
-                      https://www.saudia.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.saudia.com" />
               </tbody>
             </table>
           </div>

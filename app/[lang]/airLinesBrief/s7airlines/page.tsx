@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,16 +30,7 @@ const S7Airlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">S7 Airlines</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/s7airlines.webp"
-            alt="S7 Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="S7 Airlines" src="/images/s7airlines.webp" />
           <p className="text-primary mb-4">
             S7 Airlines, also known as Siberia Airlines, is a major Russian
             airline headquartered in Novosibirsk. Established in 1957, it
@@ -106,76 +97,45 @@ const S7Airlines = async ({
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official S7
-            Airlines website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">S7</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">SBI</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Company</td>
+                  <th scope="row">Main Company</th>
                   <td className="py-2">S7 Airlines</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Novosibirsk, Russia</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">150 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of operation</td>
+                  <th scope="row">Year of operation</th>
                   <td className="py-2">1992</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Slogan</td>
+                  <th scope="row">Slogan</th>
                   <td className="py-2">Flying in the Name of Love</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Alliances</td>
+                  <th scope="row">Alliances</th>
                   <td className="py-2">Suspended from Oneworld (April 2022)</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Customer Service Number
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.s7.ru"
-                      className="text-blue-500"
-                    >
-                      https://www.s7.ru
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.s7.ru" />
               </tbody>
             </table>
           </div>
@@ -186,16 +146,7 @@ const S7Airlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">خطوط إس 7 الجوية</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/s7airlines.webp"
-            alt="خطوط إس 7 الجوية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="خطوط إس 7 الجوية" src="/images/s7airlines.webp" />
           <p className="text-primary mb-4">
             خطوط إس 7 الجوية، والمعروفة أيضًا باسم خطوط سيبيريا الجوية، هي شركة
             طيران روسية كبرى مقرها في نوفوسيبيرسك. تأسست في عام 1957، وتدير
@@ -255,72 +206,45 @@ const S7Airlines = async ({
             جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لخطوط إس 7
-            الجوية أو تواصل مع مكتبنا للحجز على +971 54 586 6066. تابعهم على
-            وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">معلومات عن شركة الطيران</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">S7</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكاو</td>
+                  <th scope="row">رمز إيكاو</th>
                   <td className="py-2">SBI</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشركة الرئيسية</td>
+                  <th scope="row">الشركة الرئيسية</th>
                   <td className="py-2">S7 Airlines</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">نوفوسيبيرسك، روسيا</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">150 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التشغيل</td>
+                  <th scope="row">سنة التشغيل</th>
                   <td className="py-2">1992</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشعار</td>
+                  <th scope="row">الشعار</th>
                   <td className="py-2">الطيران باسم الحب</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">التحالفات</td>
+                  <th scope="row">التحالفات</th>
                   <td className="py-2">معلّقة من تحالف عالم واحد (نيسان 2022)</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رقم خدمة العملاء</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الموقع الإلكتروني</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.s7.ru"
-                      className="text-blue-500"
-                    >
-                      https://www.s7.ru
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.s7.ru" />
               </tbody>
             </table>
           </div>
@@ -331,16 +255,7 @@ const S7Airlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Авиакомпания S7</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/s7airlines.webp"
-            alt="Авиакомпания S7"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Авиакомпания S7" src="/images/s7airlines.webp" />
           <p className="text-primary mb-4">
             Авиакомпания S7, также известная как Сибирь, является крупной
             российской авиакомпанией со штаб-квартирой в Новосибирске.
@@ -412,12 +327,7 @@ const S7Airlines = async ({
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт авиакомпании S7 или свяжитесь с их службой
-            нашим офисом для бронирования по телефону +971 54 586 6066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -426,67 +336,38 @@ const S7Airlines = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">S7</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">SBI</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основная компания</td>
+                  <th scope="row">Основная компания</th>
                   <td className="py-2">S7 Airlines</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Новосибирск, Россия</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">150 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">1992</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Слоган</td>
+                  <th scope="row">Слоган</th>
                   <td className="py-2">Летаем во имя любви</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Альянсы</td>
+                  <th scope="row">Альянсы</th>
                   <td className="py-2">Приостановлено в Oneworld (апрель 2022)</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Номер службы поддержки клиентов
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Веб-сайт</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.s7.ru"
-                      className="text-blue-500"
-                    >
-                      https://www.s7.ru
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.s7.ru" />
               </tbody>
             </table>
           </div>

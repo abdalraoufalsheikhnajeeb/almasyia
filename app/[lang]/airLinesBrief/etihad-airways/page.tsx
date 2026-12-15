@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,15 +30,7 @@ const EtihadAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Etihad Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/etihadairways.webp"
-            alt="Etihad Airways"
-            className="w-96 mb-5 self-center "
-          />
+          <AirlineHeading title="Etihad Airways" src="/images/etihadairways.webp" />
           <p className="text-primary mb-4">
             Etihad Airways is the national airline of the United Arab Emirates,
             headquartered in Abu Dhabi. Founded in 2003, it operates over 1,000
@@ -108,58 +100,40 @@ const EtihadAirways = async ({
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Etihad
-            Airways website or contact our office at +971 54 586 6066 for
-            booking assistance. Follow them on social media for the latest updates and
-            promotions.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">General Information</h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">IATA Code</td>
+                <th scope="row">IATA Code</th>
                 <td className="py-2">EY</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">ETD</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">The owner</td>
+                <th scope="row">The owner</th>
                 <td className="py-2">Abu Dhabi Government</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                <th scope="row">Company Headquarters</th>
                 <td className="py-2">Abu Dhabi - The United Arab Emirates</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  The Main Operating Airport
-                </td>
+                <th scope="row">The Main Operating Airport</th>
                 <td className="py-2">Abu Dhabi International Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">110 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Date of establishment</td>
+                <th scope="row">Date of establishment</th>
                 <td className="py-2">2003</td>
               </tr>
 
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.etihad.com"
-                    className="text-blue-500"
-                  >
-                    https://www.etihad.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.etihad.com" />
             </tbody>
           </table>
         </div>
@@ -169,16 +143,7 @@ const EtihadAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">طيران الاتحاد</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/etihadairways.webp"
-            alt="طيران الاتحاد"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="طيران الاتحاد" src="/images/etihadairways.webp" />
           <p className="text-primary mb-4">
             طيران الاتحاد هو الناقل الوطني لدولة الإمارات العربية المتحدة، مقره
             الرئيسي في أبوظبي. تأسست في عام 2003، وتقوم بتشغيل أكثر من 1000 رحلة
@@ -240,55 +205,40 @@ const EtihadAirways = async ({
             جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لطيران
-            الاتحاد أو تواصل مع مكتبنا للحجز على +971 54 586 6066. تابعهم على
-            وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">معلومات عامة</h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">EY</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">ETD</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المالك</td>
+                <th scope="row">المالك</th>
                 <td className="py-2">حكومة أبوظبي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">أبوظبي - الإمارات العربية المتحدة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار أبوظبي الدولي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">110 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">تاريخ التأسيس</td>
+                <th scope="row">تاريخ التأسيس</th>
                 <td className="py-2">2003</td>
               </tr>
 
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.etihad.com"
-                    className="text-blue-500"
-                  >
-                    https://www.etihad.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.etihad.com" />
             </tbody>
           </table>
         </div>
@@ -298,16 +248,7 @@ const EtihadAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Etihad Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/etihadairways.webp"
-            alt="Etihad Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Etihad Airways" src="/images/etihadairways.webp" />
           <p className="text-primary mb-4">
             Etihad Airways является национальной авиакомпанией Объединенных
             Арабских Эмиратов, со штаб-квартирой в Абу-Даби. Основана в 2003
@@ -383,58 +324,42 @@ const EtihadAirways = async ({
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Etihad Airways или свяжитесь с их службой
-            нашим офисом для бронирования по телефону +971 54 586 6066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">Общая информация</h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">EY</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">ETD</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Владелец</td>
+                <th scope="row">Владелец</th>
                 <td className="py-2">Правительство Абу-Даби</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">
                   Абу-Даби - Объединенные Арабские Эмираты
                 </td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной аэропорт</td>
+                <th scope="row">Основной аэропорт</th>
                 <td className="py-2">Международный аэропорт Абу-Даби</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">110 направлений</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Дата основания</td>
+                <th scope="row">Дата основания</th>
                 <td className="py-2">2003</td>
               </tr>
 
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.etihad.com"
-                    className="text-blue-500"
-                  >
-                    https://www.etihad.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.etihad.com" />
             </tbody>
           </table>
         </div>

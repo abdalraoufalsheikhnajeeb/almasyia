@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Syrian Air</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/syrianair.webp"
-            alt="Syrian Air"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Syrian Air" src="/images/syrianair.webp" />
           <p className="text-primary mb-4">
             Syrian Air, also known as Syrian Arab Airlines, is the national
             carrier of Syria. Established in 1946, it operates domestic and
@@ -101,76 +92,45 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             for local communities, and participation in humanitarian missions.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, you can visit the official
-            website of Syrian Air or contact their customer service. Follow them
-            on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">RB</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">SYR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Company</td>
+                  <th scope="row">Main Company</th>
                   <td className="py-2">SyrianAir</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Damascus, Syria</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">15 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of operation</td>
+                  <th scope="row">Year of operation</th>
                   <td className="py-2">1946</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Slogan</td>
+                  <th scope="row">Slogan</th>
                   <td className="py-2">Syrian fly cham</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Alliances</td>
+                  <th scope="row">Alliances</th>
                   <td className="py-2">None</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Customer Service Number
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.syriaair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.syriaair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.syriaair.com" />
               </tbody>
             </table>
           </div>
@@ -181,18 +141,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية السورية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/syrianair.webp"
-            alt="الخطوط الجوية السورية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية السورية" src="/images/syrianair.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية السورية، المعروفة أيضًا باسم الخطوط الجوية العربية
             السورية، هي الناقل الوطني للجمهورية العربية السورية. تأسست في عام
@@ -252,72 +201,45 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             الإنسانية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، يمكنكم زيارة الموقع الرسمي للخطوط
-            الجوية السورية أو الاتصال بخدمة العملاء. تابعهم على وسائل التواصل
-            الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">معلومات عن شركة الطيران</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">RB</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكاو</td>
+                  <th scope="row">رمز إيكاو</th>
                   <td className="py-2">SYR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشركة الرئيسية</td>
+                  <th scope="row">الشركة الرئيسية</th>
                   <td className="py-2">الخطوط الجوية السورية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">دمشق، سوريا</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">15 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التشغيل</td>
+                  <th scope="row">سنة التشغيل</th>
                   <td className="py-2">1946</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشعار</td>
+                  <th scope="row">الشعار</th>
                   <td className="py-2">أجنحة سورية </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">التحالفات</td>
+                  <th scope="row">التحالفات</th>
                   <td className="py-2">بدون تحالف</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رقم خدمة العملاء</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.syriaair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.syriaair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.syriaair.com" />
               </tbody>
             </table>
           </div>
@@ -328,16 +250,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Syrian Air</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/syrianair.webp"
-            alt="Syrian Air"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Syrian Air" src="/images/syrianair.webp" />
           <p className="text-primary mb-4">
             Syrian Air, также известная как Syrian Arab Airlines, является
             национальным перевозчиком Сирии. Основанная в 1946 году, она
@@ -405,12 +318,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             среды, поддержку местных сообществ и участие в гуманитарных миссиях.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса вы
-            можете посетить официальный сайт Syrian Air или связаться с их
-            службой поддержки клиентов. Следите за ними в социальных сетях,
-            чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -419,67 +327,38 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">RB</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">SYR</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основная компания</td>
+                  <th scope="row">Основная компания</th>
                   <td className="py-2">SyrianAir</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Дамаск, Сирия</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">15 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">1946</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Слоган</td>
+                  <th scope="row">Слоган</th>
                   <td className="py-2">Сирийские крылья</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Альянсы</td>
+                  <th scope="row">Альянсы</th>
                   <td className="py-2">Нет альянсов</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Номер службы поддержки клиентов
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.syriaair.com"
-                      className="text-blue-500"
-                    >
-                      https://www.syriaair.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.syriaair.com" />
               </tbody>
             </table>
           </div>

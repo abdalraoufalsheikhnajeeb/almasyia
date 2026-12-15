@@ -47,6 +47,13 @@ async function auditPage(route) {
   for (const match of html.matchAll(/<(?:img|source)\b[^>]*srcSet="([^"]*)"/gi)) {
     for (const candidate of match[1].split(",")) checkAsset(candidate.trim().split(/\s+/)[0], route);
   }
+  if (route.includes("/airLinesBrief/")) {
+    const table = html.match(/<table\b[\s\S]*?<\/table>/)?.[0] ?? "";
+    assert(table.includes('scope="row"'), route + ": missing row labels");
+    assert.equal((table.match(/href="https:\/\//g) ?? []).length, 1, route + ": airline site link");
+    assert(!table.includes('href="tel:+971545866066"'), route + ": agency number in airline table");
+    assert(html.includes('class="agency-contact"'), route + ": agency booking contact");
+  }
   assert.equal(response.headers.get("x-content-type-options"), "nosniff", route);
 }
 

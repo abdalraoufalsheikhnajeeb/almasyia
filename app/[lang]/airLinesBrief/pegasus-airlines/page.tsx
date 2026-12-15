@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,16 +30,7 @@ const PegasusAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Pegasus Airlines</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/pegasusairlines.webp"
-            alt="Pegasus Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Pegasus Airlines" src="/images/pegasusairlines.webp" />
           <p className="text-primary mb-4">
             Pegasus Airlines is a Turkish low-cost airline headquartered in
             Istanbul. Established in 1990, it operates scheduled flights to over
@@ -108,11 +99,7 @@ const PegasusAirlines = async ({
             programs, and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Pegasus
-            Airlines website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -121,50 +108,35 @@ const PegasusAirlines = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">PC</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">PGT</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Owner</td>
+                  <th scope="row">Owner</th>
                   <td className="py-2">ESAS Holding</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Istanbul, Turkey</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    The Main Operational Airport
-                  </td>
+                  <th scope="row">The Main Operational Airport</th>
                   <td className="py-2">Sabiha Gökçen International Airport</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">119 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Date of establishment</td>
+                  <th scope="row">Date of establishment</th>
                   <td className="py-2">1990</td>
                 </tr>
 
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.flypgs.com"
-                      className="text-blue-500"
-                    >
-                      https://www.flypgs.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.flypgs.com" />
               </tbody>
             </table>
           </div>
@@ -175,16 +147,7 @@ const PegasusAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">طيران بيجاسوس</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/pegasusairlines.webp"
-            alt="طيران بيجاسوس"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="طيران بيجاسوس" src="/images/pegasusairlines.webp" />
           <p className="text-primary mb-4">
             طيران بيجاسوس هي شركة طيران تركية منخفضة التكلفة مقرها في إسطنبول.
             تأسست في عام 1990، وتقوم بتشغيل رحلات مجدولة إلى أكثر من 110 وجهة في
@@ -244,11 +207,7 @@ const PegasusAirlines = async ({
             جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لطيران
-            بيجاسوس أو اتصل بخدمة العملاء على الرقم +971545866066. تابعهم على
-            وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -257,46 +216,35 @@ const PegasusAirlines = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">PC</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكو</td>
+                  <th scope="row">رمز إيكو</th>
                   <td className="py-2">PGT</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المالك</td>
+                  <th scope="row">المالك</th>
                   <td className="py-2">إيساس القابضة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">إسطنبول، تركيا</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                  <th scope="row">المطار الرئيسي</th>
                   <td className="py-2">مطار صبيحة كوكجن الدولي</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">119 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">تاريخ التأسيس</td>
+                  <th scope="row">تاريخ التأسيس</th>
                   <td className="py-2">1990</td>
                 </tr>
 
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.flypgs.com"
-                      className="text-blue-500"
-                    >
-                      https://www.flypgs.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.flypgs.com" />
               </tbody>
             </table>
           </div>
@@ -307,16 +255,7 @@ const PegasusAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Pegasus Airlines</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/pegasusairlines.webp"
-            alt="Pegasus Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Pegasus Airlines" src="/images/pegasusairlines.webp" />
           <p className="text-primary mb-4">
             Pegasus Airlines - турецкая бюджетная авиакомпания со штаб-квартирой
             в Стамбуле. Основанная в 1990 году, она выполняет регулярные рейсы
@@ -389,13 +328,7 @@ const PegasusAirlines = async ({
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Pegasus Airlines или свяжитесь с их
-            службой поддержки клиентов по телефону +971545866066. Следите за
-            ними в социальных сетях, чтобы получать последние обновления и
-            акции.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">
               Общая информация о авиакомпании Pegasus Airlines
@@ -403,53 +336,36 @@ const PegasusAirlines = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">PC</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">PGT</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Владелец</td>
+                  <th scope="row">Владелец</th>
                   <td className="py-2">ESAS Holding</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Стамбул, Турция</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Основной операционный аэропорт
-                  </td>
+                  <th scope="row">Основной операционный аэропорт</th>
                   <td className="py-2">
                     Международный аэропорт имени Сабихи Гёкчен
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">119 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Дата основания</td>
+                  <th scope="row">Дата основания</th>
                   <td className="py-2">1990</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.flypgs.com"
-                      className="text-blue-500"
-                    >
-                      https://www.flypgs.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.flypgs.com" />
               </tbody>
             </table>
           </div>

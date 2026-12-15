@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Singapore Airlines</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/singapore-airlines.webp"
-            alt="Singapore Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Singapore Airlines" src="/images/singapore-airlines.webp" />
           <p className="text-primary mb-4">
             Singapore Airlines is the flag carrier airline of Singapore,
             headquartered in Singapore. Founded in 1947, it operates flights to
@@ -104,12 +95,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             programs, and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official
-            Singapore Airlines website or contact their customer service at
-            +971545866066. Follow them on social media for the latest updates
-            and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">
             General Information about Singapore Airlines
@@ -117,43 +103,30 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">IATA Code</td>
+                <th scope="row">IATA Code</th>
                 <td className="py-2">SQ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">SIA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                <th scope="row">Company Headquarters</th>
                 <td className="py-2">Singapore</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  The main operating main hub Airport
-                </td>
+                <th scope="row">The main operating main hub Airport</th>
                 <td className="py-2">Singapore Changi Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">130 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Date of establishment</td>
+                <th scope="row">Date of establishment</th>
                 <td className="py-2">1947</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.singaporeair.com"
-                    className="text-blue-500"
-                  >
-                    https://www.singaporeair.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.singaporeair.com" />
             </tbody>
           </table>
         </div>
@@ -163,18 +136,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية السنغافورية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/singapore-airlines.webp"
-            alt="الخطوط الجوية السنغافورية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية السنغافورية" src="/images/singapore-airlines.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية السنغافورية هي شركة الطيران الوطنية لسنغافورة، ومقرها
             في سنغافورة. تأسست في عام 1947، وتقوم بتشغيل رحلات إلى أكثر من 130
@@ -237,52 +199,37 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الجوية السنغافورية أو اتصل بخدمة العملاء على 971545866066+ . تابعهم
-            على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية السنغافورية
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">SQ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">SIA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">سنغافورة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار شانغي بسنغافورة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">130 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">سنة التأسيس</td>
+                <th scope="row">سنة التأسيس</th>
                 <td className="py-2">1947</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.singaporeair.com"
-                    className="text-blue-500"
-                  >
-                    https://www.singaporeair.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.singaporeair.com" />
             </tbody>
           </table>
         </div>
@@ -292,18 +239,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Сингапурские Авиалинии
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/singapore-airlines.webp"
-            alt="Сингапурские Авиалинии"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Сингапурские Авиалинии" src="/images/singapore-airlines.webp" />
           <p className="text-primary mb-4">
             Сингапурские Авиалинии — национальный авиаперевозчик Сингапура,
             штаб-квартира которого находится в Сингапуре. Основанная в 1947
@@ -374,53 +310,37 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный веб-сайт Singapore Airlines или свяжитесь с их
-            нашим офисом для бронирования по телефону +971 54 586 6066. Следите за
-            ними в социальных сетях для получения последних новостей и акций.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Singapore Airlines
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">SQ</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">SIA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">Сингапур</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной хаб</td>
+                <th scope="row">Основной хаб</th>
                 <td className="py-2">Международный аэропорт Чанги</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">130 направлений</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Дата основания</td>
+                <th scope="row">Дата основания</th>
                 <td className="py-2">1947</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">веб-сайт</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.singaporeair.com"
-                    className="text-blue-500"
-                  >
-                    https://www.singaporeair.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.singaporeair.com" />
             </tbody>
           </table>
         </div>

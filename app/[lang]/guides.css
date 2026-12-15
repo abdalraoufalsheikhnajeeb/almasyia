@@ -91,26 +91,61 @@
   box-shadow: var(--shadow-md);
   overflow-wrap: anywhere;
 }
-.airline-article h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.25; text-wrap: balance; }
-.airline-article > img, .airline-body header img {
-  background: white;
-  padding: 1rem;
-  width: min(240px, 100%);
-  border-radius: 1rem;
-  height: 108px;
-  object-fit: contain;
-  margin: 1.2rem auto;
+.airline-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1.6rem;
+  margin-bottom: 1.6rem;
 }
+.airline-heading h1 {
+  font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.airline-heading .airline-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+  background: #fff;
+  border: 1px solid #244b6b22;
+  width: min(212px, 100%);
+  border-radius: 1rem;
+  height: 100px;
+}
+.airline-heading .airline-logo img { object-fit: contain; }
+.agency-contact a {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.airline-article p.text-primary, .airline-article section p.text-slate-700 { color: var(--color-text-muted); }
+.dark :is(.airline-article, .place-item, .itinerary-day, .destination-info, .service-intro) p { color: #b7c8dc; }
 .airline-article h2 { margin-top: 1.5rem; border-inline-start: 3px solid var(--color-accent); padding-inline-start: .8rem; }
 .airline-profile :is(td,th), .destination-info :is(td,th) { padding: .85rem; text-align: start; vertical-align: top; }
 .airline-profile :is(th,td):first-child { width: 37%; }
-.airline-profile table a { color: #15558f; text-decoration: underline; text-underline-offset: .25rem; }
+.airline-profile table a { display: inline-block; max-width: 100%; color: #15558f; text-decoration: underline; text-underline-offset: .25rem; }
 .dark .airline-profile table a { color: #9dcfff; }
+.airline-profile :is(table, .agency-contact) a:is(:hover, :focus-visible), .place-item a:is(:hover, :focus-visible) {
+  color: var(--color-focus);
+  text-decoration-thickness: 2px;
+}
+.airline-profile th { font-weight: 600; }
+.airline-profile table { table-layout: fixed; }
 @media (min-width: 640px) and (max-width: 1279px) {
   .destination-page, .airline-profile { width: calc(100% - 7rem); }
 }
 @media (max-width: 767px) {
   .destination-page, .airline-profile { margin-top: 1rem; }
+  .airline-heading { flex-direction: column; text-align: center; padding-bottom: 1.2rem; margin-bottom: 1.2rem; }
+  .airline-heading .airline-logo { height: 86px; }
   .travel-cover::after { background: linear-gradient(0deg,#03192ff2,#041d3399 72%,#07192b44); }
   .place-list { margin-top: .75rem; }
   .place-item { flex-direction: column; align-items: stretch; gap: .8rem; }

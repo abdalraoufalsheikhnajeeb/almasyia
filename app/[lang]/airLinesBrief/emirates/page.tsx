@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Emirates</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/emirates.webp"
-            alt="Emirates"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Emirates" src="/images/emirates.webp" />
           <p className="text-primary mb-4">
             Emirates is a state-owned airline based in Dubai, United Arab
             Emirates. Founded in 1985, it operates over 3,600 flights per week
@@ -104,75 +95,44 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official
-            Emirates website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
           <div>
             <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">EK</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">UAE</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Main Company</td>
+                  <th scope="row">Main Company</th>
                   <td className="py-2">Emirates</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">Dubai, United Arab Emirates</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">157 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Year of operation</td>
+                  <th scope="row">Year of operation</th>
                   <td className="py-2">1985</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Slogan</td>
+                  <th scope="row">Slogan</th>
                   <td className="py-2">Fly Better</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Alliances</td>
+                  <th scope="row">Alliances</th>
                   <td className="py-2">No alliance</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Customer Service Number
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.emirates.com"
-                      className="text-blue-500"
-                    >
-                      https://www.emirates.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.emirates.com" />
               </tbody>
             </table>
           </div>
@@ -183,16 +143,7 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">طيران الإمارات</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/emirates.webp"
-            alt="طيران الإمارات"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="طيران الإمارات" src="/images/emirates.webp" />
           <p className="text-primary mb-4">
             طيران الإمارات هي شركة طيران مملوكة للدولة ومقرها في دبي، الإمارات
             العربية المتحدة. تأسست في عام 1985، وتقوم بتشغيل أكثر من 3600 رحلة
@@ -260,72 +211,45 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
             الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي لطيران
-            الإمارات أو اتصل بخدمة العملاء على الرقم +971545866066 تابعهم على
-            وسائل التواصل الاجتماعي للحصول على آخر التحديثات والعروض الترويجية.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">معلومات عن شركة الطيران</h2>
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">EK</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكاو</td>
+                  <th scope="row">رمز إيكاو</th>
                   <td className="py-2">UAE</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشركة الرئيسية</td>
+                  <th scope="row">الشركة الرئيسية</th>
                   <td className="py-2">طيران الإمارات</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">دبي، الإمارات العربية المتحدة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">157 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">سنة التشغيل</td>
+                  <th scope="row">سنة التشغيل</th>
                   <td className="py-2">1985</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">الشعار</td>
+                  <th scope="row">الشعار</th>
                   <td className="py-2">سافر أفضل</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">التحالفات</td>
+                  <th scope="row">التحالفات</th>
                   <td className="py-2">بدون تحالف</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رقم خدمة العملاء</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.emirates.com"
-                      className="text-blue-500"
-                    >
-                      https://www.emirates.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.emirates.com" />
               </tbody>
             </table>
           </div>
@@ -336,16 +260,7 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Emirates</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/emirates.webp"
-            alt="Emirates"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Emirates" src="/images/emirates.webp" />
           <p className="text-primary mb-4">
             Emirates — государственная авиакомпания, базирующаяся в Дубае,
             Объединенные Арабские Эмираты. Основанная в 1985 году, она выполняет
@@ -420,12 +335,7 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный веб-сайт Emirates или свяжитесь с их службой
-            поддержки клиентов по телефону +971545866066 Следите за ними в
-            социальных сетях для получения последних новостей и акций.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -434,67 +344,38 @@ const Emirates = async ({ params }: { params: Promise<{ lang: string }> }) => {
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">EK</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">UAE</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Основная компания</td>
+                  <th scope="row">Основная компания</th>
                   <td className="py-2">Emirates</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">Дубай, Объединенные Арабские Эмираты</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">157 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Год основания</td>
+                  <th scope="row">Год основания</th>
                   <td className="py-2">1985</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Слоган</td>
+                  <th scope="row">Слоган</th>
                   <td className="py-2">Летайте лучше</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Альянсы</td>
+                  <th scope="row">Альянсы</th>
                   <td className="py-2">Нет альянсов</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Номер службы поддержки клиентов
-                  </td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="tel:+971545866066"
-                      className="text-blue-500"
-                    >
-                      +971545866066
-                    </a>
-                  </td>
-                </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.emirates.com"
-                      className="text-blue-500"
-                    >
-                      https://www.emirates.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.emirates.com" />
               </tbody>
             </table>
           </div>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -26,16 +26,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">British Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/britishAirways.webp"
-            alt="British Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="British Airways" src="/images/britishAirways.webp" />
           <p className="text-primary mb-4">
             British Airways is the flag carrier airline of the United Kingdom,
             headquartered in London. Founded in 1974, it operates flights to
@@ -105,11 +96,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official British
-            Airways website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">
             General Information about British Airways
@@ -117,43 +104,30 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">IATA Code</td>
+                <th scope="row">IATA Code</th>
                 <td className="py-2">BA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">BAW</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                <th scope="row">Company Headquarters</th>
                 <td className="py-2">London, United Kingdom</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  The main operating main hub Airport
-                </td>
+                <th scope="row">The main operating main hub Airport</th>
                 <td className="py-2">London Heathrow Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">180 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Date of establishment</td>
+                <th scope="row">Date of establishment</th>
                 <td className="py-2">1974</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.britishairways.com"
-                    className="text-blue-500"
-                  >
-                    https://www.britishairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.britishairways.com" />
             </tbody>
           </table>
         </div>
@@ -163,18 +137,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية البريطانية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/britishAirways.webp"
-            alt="الخطوط الجوية البريطانية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية البريطانية" src="/images/britishAirways.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية البريطانية هي شركة الطيران الوطنية للمملكة المتحدة،
             ومقرها في لندن. تأسست في عام 1974، وتقوم بتشغيل رحلات إلى أكثر من
@@ -238,52 +201,37 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الجوية البريطانية أو اتصل بخدمة العملاء على +971545866066. تابعهم
-            على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية البريطانية
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">BA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">BAW</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">لندن، المملكة المتحدة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار هيثرو بلندن</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">180 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">سنة التأسيس</td>
+                <th scope="row">سنة التأسيس</th>
                 <td className="py-2">1974</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.britishairways.com"
-                    className="text-blue-500"
-                  >
-                    https://www.britishairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.britishairways.com" />
             </tbody>
           </table>
         </div>
@@ -293,18 +241,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Британские Авиалинии
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/britishAirways.webp"
-            alt="Британские Авиалинии"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Британские Авиалинии" src="/images/britishAirways.webp" />
           <p className="text-primary mb-4">
             Британские Авиалинии — национальный авиаперевозчик Великобритании,
             штаб-квартира которого находится в Лондоне. Основанная в 1974 году,
@@ -376,53 +313,37 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный веб-сайт British Airways или свяжитесь с их
-            службой поддержки клиентов по телефону +971545866066. Следите за
-            ними в социальных сетях для получения последних новостей и акций.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о British Airways
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">BA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">BAW</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">Лондон, Великобритания</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной хаб</td>
+                <th scope="row">Основной хаб</th>
                 <td className="py-2">Аэропорт Хитроу, Лондон</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">180 направлений</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Дата основания</td>
+                <th scope="row">Дата основания</th>
                 <td className="py-2">1974</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.britishairways.com"
-                    className="text-blue-500"
-                  >
-                    https://www.britishairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.britishairways.com" />
             </tbody>
           </table>
         </div>

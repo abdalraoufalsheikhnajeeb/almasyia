@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,18 +30,7 @@ const RoyalJordanian = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Royal Jordanian Airlines
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jordanair.webp"
-            alt="Royal Jordanian Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Royal Jordanian Airlines" src="/images/jordanair.webp" />
           <p className="text-primary mb-4">
             Royal Jordanian Airlines is the flag carrier airline of Jordan.
             Established in 1963, it operates scheduled international flights to
@@ -110,12 +99,7 @@ const RoyalJordanian = async ({
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Royal
-            Jordanian website or contact their customer service at
-            +971545866066. Follow them on social media for the latest updates
-            and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -124,51 +108,36 @@ const RoyalJordanian = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">IATA Code</td>
+                  <th scope="row">IATA Code</th>
                   <td className="py-2">RJ</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">ICAO Code</td>
+                  <th scope="row">ICAO Code</th>
                   <td className="py-2">RJA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">The owner</td>
+                  <th scope="row">The owner</th>
                   <td className="py-2">Government of Jordan</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                  <th scope="row">Company Headquarters</th>
                   <td className="py-2">
                     Amman - the Hashemite Kingdom of Jordan
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    The Main Operational Airport
-                  </td>
+                  <th scope="row">The Main Operational Airport</th>
                   <td className="py-2">Queen Alia International Airport</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Number of destinations
-                  </td>
+                  <th scope="row">Number of destinations</th>
                   <td className="py-2">45 destinations</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Date of establishment</td>
+                  <th scope="row">Date of establishment</th>
                   <td className="py-2">1963</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.rj.com"
-                      className="text-blue-500"
-                    >
-                      https://www.rj.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.rj.com" />
               </tbody>
             </table>
           </div>
@@ -179,18 +148,7 @@ const RoyalJordanian = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الملكية الأردنية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jordanair.webp"
-            alt="الخطوط الملكية الأردنية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الملكية الأردنية" src="/images/jordanair.webp" />
           <p className="text-primary mb-4">
             الخطوط الملكية الأردنية هي الناقل الوطني للأردن. تأسست في عام 1963،
             وتقوم بتشغيل رحلات دولية مجدولة إلى أربع قارات من مركزها الرئيسي في
@@ -249,12 +207,7 @@ const RoyalJordanian = async ({
             في ذلك جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الملكية الأردنية أو اتصل بخدمة العملاء على الرقم +971545866066.
-            تابعهم على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات
-            والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -263,45 +216,34 @@ const RoyalJordanian = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إياتا</td>
+                  <th scope="row">رمز إياتا</th>
                   <td className="py-2">RJ</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">رمز إيكو</td>
+                  <th scope="row">رمز إيكو</th>
                   <td className="py-2">RJA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المالك</td>
+                  <th scope="row">المالك</th>
                   <td className="py-2">حكومة الأردن</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                  <th scope="row">مقر الشركة</th>
                   <td className="py-2">عمان - المملكة الأردنية الهاشمية</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                  <th scope="row">المطار الرئيسي</th>
                   <td className="py-2">مطار الملكة علياء الدولي</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                  <th scope="row">عدد الوجهات</th>
                   <td className="py-2">45 وجهة</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">تاريخ التأسيس</td>
+                  <th scope="row">تاريخ التأسيس</th>
                   <td className="py-2">1963</td>
                 </tr>
-                <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">website</td>
-                  <td className="py-2">
-                    <a
-                      target="_blank"
-                      href="https://www.rj.com"
-                      className="text-blue-500"
-                    >
-                      https://www.rj.com
-                    </a>
-                  </td>
-                </tr>
+                <AirlineWebsite lang={lang} href="https://www.rj.com" />
               </tbody>
             </table>
           </div>
@@ -312,18 +254,7 @@ const RoyalJordanian = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Royal Jordanian Airlines
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/jordanair.webp"
-            alt="Royal Jordanian Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Royal Jordanian Airlines" src="/images/jordanair.webp" />
           <p className="text-primary mb-4">
             Royal Jordanian Airlines является национальной авиакомпанией
             Иордании. Основанная в 1963 году, она выполняет регулярные
@@ -394,12 +325,7 @@ const RoyalJordanian = async ({
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Royal Jordanian или свяжитесь с их службой
-            поддержки клиентов 971545866066. Следите за ними в социальных сетях,
-            чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
 
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -408,41 +334,36 @@ const RoyalJordanian = async ({
             <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код IATA</td>
+                  <th scope="row">Код IATA</th>
                   <td className="py-2">RJ</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Код ICAO</td>
+                  <th scope="row">Код ICAO</th>
                   <td className="py-2">RJA</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Владелец</td>
+                  <th scope="row">Владелец</th>
                   <td className="py-2">Правительство Иордании</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Штаб-квартира компании
-                  </td>
+                  <th scope="row">Штаб-квартира компании</th>
                   <td className="py-2">
                     Амман - Хашимитское Королевство Иордания
                   </td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Основной операционный аэропорт
-                  </td>
+                  <th scope="row">Основной операционный аэропорт</th>
                   <td className="py-2">Международный аэропорт королевы Алии</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">
-                    Количество направлений
-                  </td>
+                  <th scope="row">Количество направлений</th>
                   <td className="py-2">45 направлений</td>
                 </tr>
                 <tr className="border-b">
-                  <td className="font-bold py-2 pe-8">Дата основания</td>
+                  <th scope="row">Дата основания</th>
                   <td className="py-2">1963</td>
                 </tr>
+                <AirlineWebsite lang={lang} href="https://www.rj.com" />
               </tbody>
             </table>
           </div>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,16 +30,7 @@ const QatarAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Qatar Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/qatarairways.webp"
-            alt="Qatar Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Qatar Airways" src="/images/qatarairways.webp" />
           <p className="text-primary mb-4">
             Qatar Airways is the state-owned flag carrier of Qatar. Established
             in 1993, it operates a hub-and-spoke network, flying to over 160
@@ -110,63 +101,44 @@ const QatarAirways = async ({
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Qatar
-            Airways website or contact their customer service at +971545866066.
-            Follow them on social media for the latest updates and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Code IATA</td>
+                <th scope="row">Code IATA</th>
                 <td className="py-2">QR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">QTR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">The Owner</td>
+                <th scope="row">The Owner</th>
                 <td className="py-2">State of Qatar</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  Qatar Airways Headquarters
-                </td>
+                <th scope="row">Qatar Airways Headquarters</th>
                 <td className="py-2">Doha – State of Qatar</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Main Operating Airport</td>
+                <th scope="row">Main Operating Airport</th>
                 <td className="py-2">Hamad International Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  How Many Destinations Qatar Airways Operating to?
-                </td>
+                <th scope="row">How Many Destinations Qatar Airways Operating to?</th>
                 <td className="py-2">150 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Establishment Year</td>
+                <th scope="row">Establishment Year</th>
                 <td className="py-2">1994</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Fleet size</td>
+                <th scope="row">Fleet size</th>
                 <td className="py-2">202</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Website</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.qatarairways.com"
-                    className="text-blue-500"
-                  >
-                    www.qatarairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.qatarairways.com" />
             </tbody>
           </table>
         </div>
@@ -176,18 +148,7 @@ const QatarAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية القطرية
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/qatarairways.webp"
-            alt="الخطوط الجوية القطرية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية القطرية" src="/images/qatarairways.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية القطرية هي الناقل الوطني لدولة قطر. تأسست في عام 1993،
             وتدير شبكة مركزية تطير إلى أكثر من 160 وجهة دولية عبر إفريقيا وآسيا
@@ -250,11 +211,7 @@ const QatarAirways = async ({
             في ذلك جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الجوية القطرية أو اتصل بخدمة العملاء على الرقم +971545866066. تابعهم
-            على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">
             معلومات عن الخطوط الجوية القطرية
@@ -262,53 +219,38 @@ const QatarAirways = async ({
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">QR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">QTR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المالك</td>
+                <th scope="row">المالك</th>
                 <td className="py-2">دولة قطر</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  مقر الخطوط الجوية القطرية
-                </td>
+                <th scope="row">مقر الخطوط الجوية القطرية</th>
                 <td className="py-2">الدوحة - دولة قطر</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار حمد الدولي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  عدد الوجهات التي تخدمها الخطوط الجوية القطرية
-                </td>
+                <th scope="row">عدد الوجهات التي تخدمها الخطوط الجوية القطرية</th>
                 <td className="py-2">150 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">سنة التأسيس</td>
+                <th scope="row">سنة التأسيس</th>
                 <td className="py-2">1994</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">حجم الأسطول</td>
+                <th scope="row">حجم الأسطول</th>
                 <td className="py-2">202 طائرة</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">الموقع الإلكتروني</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.qatarairways.com"
-                    className="text-blue-500"
-                  >
-                    www.qatarairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.qatarairways.com" />
             </tbody>
           </table>
         </div>
@@ -318,16 +260,7 @@ const QatarAirways = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">Qatar Airways</h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/qatarairways.webp"
-            alt="Qatar Airways"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Qatar Airways" src="/images/qatarairways.webp" />
           <p className="text-primary mb-4">
             Qatar Airways - государственная авиакомпания Катара. Основанная в
             1993 году, она управляет сетью рейсов, соединяющей более 160
@@ -400,12 +333,7 @@ const QatarAirways = async ({
             программы и благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Qatar Airways или свяжитесь с их службой
-            поддержки клиентов по телефону +971545866066. Следите за ними в
-            социальных сетях, чтобы получать последние обновления и акции.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">
             Информация об авиакомпании
@@ -413,53 +341,38 @@ const QatarAirways = async ({
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">QR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">QTR</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Владелец</td>
+                <th scope="row">Владелец</th>
                 <td className="py-2">Государство Катар</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  Штаб-квартира Qatar Airways
-                </td>
+                <th scope="row">Штаб-квартира Qatar Airways</th>
                 <td className="py-2">Доха - Государство Катар</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной аэропорт</td>
+                <th scope="row">Основной аэропорт</th>
                 <td className="py-2">Международный аэропорт Хамад</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  Сколько направлений обслуживает Qatar Airways?
-                </td>
+                <th scope="row">Сколько направлений обслуживает Qatar Airways?</th>
                 <td className="py-2">150 направлений</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Год основания</td>
+                <th scope="row">Год основания</th>
                 <td className="py-2">1994</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Размер флота</td>
+                <th scope="row">Размер флота</th>
                 <td className="py-2">202 самолета</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Вебсайт</td>
-                <td className="py-2">
-                  <a
-                    target="_blank"
-                    href="https://www.qatarairways.com"
-                    className="text-blue-500"
-                  >
-                    www.qatarairways.com
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.qatarairways.com" />
             </tbody>
           </table>
         </div>

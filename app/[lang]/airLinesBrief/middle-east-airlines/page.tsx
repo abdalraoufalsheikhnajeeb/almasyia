@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AgencyContact, AirlineHeading, AirlineWebsite } from "../../components/AirlineDetails";
 import type { Metadata } from "next";
 
 import { Locale } from "../../../../i18n-config";
@@ -30,18 +30,7 @@ const MiddleEastAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Middle East Airlines (MEA)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/middleeastairlines.webp"
-            alt="Middle East Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Middle East Airlines (MEA)" src="/images/middleeastairlines.webp" />
           <p className="text-primary mb-4">
             Middle East Airlines, also known as MEA, is the national flag
             carrier of Lebanon. Founded in 1945, MEA operates scheduled
@@ -110,12 +99,7 @@ const MiddleEastAirlines = async ({
             and charitable partnerships.
           </p>
           <h2 className="text-2xl font-bold mb-2">Contact Information</h2>
-          <p className="text-primary">
-            For more information or to book a flight, visit the official Middle
-            East Airlines website or contact their customer service at
-            +971545866066. Follow them on social media for the latest updates
-            and promotions.
-          </p>
+          <AgencyContact lang={lang} />
 
           <h2 className="text-2xl font-bold mb-4">
             General Information about Middle East Airlines
@@ -123,43 +107,34 @@ const MiddleEastAirlines = async ({
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">IATA Code</td>
+                <th scope="row">IATA Code</th>
                 <td className="py-2">ME</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">ICAO Code</td>
+                <th scope="row">ICAO Code</th>
                 <td className="py-2">MEA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">The owner</td>
+                <th scope="row">The owner</th>
                 <td className="py-2">The Lebanese government</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Company Headquarters</td>
+                <th scope="row">Company Headquarters</th>
                 <td className="py-2">Beirut - Lebanon</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">
-                  The main operating main hub Airport
-                </td>
+                <th scope="row">The main operating main hub Airport</th>
                 <td className="py-2">Rafic Hariri International Airport</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Number of destinations</td>
+                <th scope="row">Number of destinations</th>
                 <td className="py-2">32 destinations</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Date of establishment</td>
+                <th scope="row">Date of establishment</th>
                 <td className="py-2">1945</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a href="https://www.mea.com.lb" className="text-blue-500">
-                    https://www.mea.com.lb
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.mea.com.lb" />
             </tbody>
           </table>
         </div>
@@ -169,18 +144,7 @@ const MiddleEastAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            الخطوط الجوية الشرق أوسطية (MEA)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/middleeastairlines.webp"
-            alt="الخطوط الجوية الشرق أوسطية"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="الخطوط الجوية الشرق أوسطية (MEA)" src="/images/middleeastairlines.webp" />
           <p className="text-primary mb-4">
             الخطوط الجوية الشرق أوسطية، المعروفة أيضًا باسم MEA، هي الناقل
             الوطني للبنان. تأسست في عام 1945، وتقوم MEA بتشغيل رحلات دولية
@@ -241,53 +205,41 @@ const MiddleEastAirlines = async ({
             في ذلك جهود الحفاظ على البيئة، برامج التعليم، والشراكات الخيرية.
           </p>
           <h2 className="text-2xl font-bold mb-2">معلومات الاتصال</h2>
-          <p className="text-primary">
-            لمزيد من المعلومات أو لحجز رحلة، قم بزيارة الموقع الرسمي للخطوط
-            الجوية الشرق أوسطية أو اتصل بخدمة العملاء على الرقم +971545866066.
-            تابعهم على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات
-            والعروض.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية الشرق أوسطية
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز IATA</td>
+                <th scope="row">رمز IATA</th>
                 <td className="py-2">ME</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">رمز ICAO</td>
+                <th scope="row">رمز ICAO</th>
                 <td className="py-2">MEA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المالك</td>
+                <th scope="row">المالك</th>
                 <td className="py-2">الحكومة اللبنانية</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">مقر الشركة</td>
+                <th scope="row">مقر الشركة</th>
                 <td className="py-2">بيروت - لبنان</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">المطار الرئيسي</td>
+                <th scope="row">المطار الرئيسي</th>
                 <td className="py-2">مطار رفيق الحريري الدولي</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">عدد الوجهات</td>
+                <th scope="row">عدد الوجهات</th>
                 <td className="py-2">32 وجهة</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">تاريخ التأسيس</td>
+                <th scope="row">تاريخ التأسيس</th>
                 <td className="py-2">1945</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a href="https://www.mea.com.lb" className="text-blue-500">
-                    https://www.mea.com.lb
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.mea.com.lb" />
             </tbody>
           </table>
         </div>
@@ -297,18 +249,7 @@ const MiddleEastAirlines = async ({
     return (
       <div className="airline-body">
         <div className="airline-article">
-          <h1 className="text-4xl text-center font-bold">
-            Middle East Airlines (MEA)
-          </h1>
-          <Image
-            width={420}
-            height={300}
-            quality={60}
-            src="/images/middleeastairlines.webp"
-            alt="Middle East Airlines"
-            className="airline-logo"
-            sizes="240px"
-          />
+          <AirlineHeading title="Middle East Airlines (MEA)" src="/images/middleeastairlines.webp" />
           <p className="text-primary mb-4">
             Middle East Airlines, также известная как MEA, является национальной
             авиакомпанией Ливана. Основанная в 1945 году, MEA выполняет
@@ -379,56 +320,43 @@ const MiddleEastAirlines = async ({
             благотворительные партнерства.
           </p>
           <h2 className="text-2xl font-bold mb-2">Контактная информация</h2>
-          <p className="text-primary">
-            Для получения дополнительной информации или бронирования рейса
-            посетите официальный сайт Middle East Airlines или свяжитесь с их
-            службой поддержки клиентов по телефону +971545866066. Следите за
-            ними в социальных сетях, чтобы получать последние обновления и
-            акции.
-          </p>
+          <AgencyContact lang={lang} />
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Middle East Airlines
           </h2>
           <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код IATA</td>
+                <th scope="row">Код IATA</th>
                 <td className="py-2">ME</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Код ICAO</td>
+                <th scope="row">Код ICAO</th>
                 <td className="py-2">MEA</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Владелец</td>
+                <th scope="row">Владелец</th>
                 <td className="py-2">Правительство Ливана</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Штаб-квартира компании</td>
+                <th scope="row">Штаб-квартира компании</th>
                 <td className="py-2">Бейрут - Ливан</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Основной хаб</td>
+                <th scope="row">Основной хаб</th>
                 <td className="py-2">
                   Международный аэропорт имени Рафика Харири
                 </td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Количество направлений</td>
+                <th scope="row">Количество направлений</th>
                 <td className="py-2">32 направления</td>
               </tr>
               <tr className="border-b">
-                <td className="font-bold py-2 pe-8">Дата основания</td>
+                <th scope="row">Дата основания</th>
                 <td className="py-2">1945</td>
               </tr>
-              <tr className="border-b">
-                <td className="font-bold py-2 pe-8">website</td>
-                <td className="py-2">
-                  <a href="https://www.mea.com.lb" className="text-blue-500">
-                    https://www.mea.com.lb
-                  </a>
-                </td>
-              </tr>
+              <AirlineWebsite lang={lang} href="https://www.mea.com.lb" />
             </tbody>
           </table>
         </div>
