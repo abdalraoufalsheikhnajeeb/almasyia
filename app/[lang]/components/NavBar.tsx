@@ -38,11 +38,7 @@ const NavItem = ({
         href={href}
         onClick={onClick}
         aria-current={active ? "page" : undefined}
-        className={`block w-full rounded-lg px-4 py-3 text-base font-medium transition-colors ${
-          active
-            ? "bg-litePrimary/10 text-primary"
-            : "text-slate-700 hover:bg-slate-50 hover:text-primary"
-        }`}
+        className="menu-option block w-full rounded-lg px-4 py-3 text-base font-medium transition-colors"
       >
         {label}
       </Link>
@@ -169,7 +165,7 @@ const Navbar = ({ lang, labels }: { lang: Locale; labels: NavLabels }) => {
             aria-label={lang === "ar" ? (isOpen ? "إغلاق القائمة" : "فتح القائمة") : lang === "ru" ? (isOpen ? "Закрыть меню" : "Открыть меню") : (isOpen ? "Close navigation menu" : "Open navigation menu")}
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
-            className="inline-flex items-center justify-center rounded-lg p-3 text-primary transition-colors hover:bg-slate-100 lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-3 menu-option transition-colors lg:hidden"
           >
             <svg
               className="h-6 w-6"

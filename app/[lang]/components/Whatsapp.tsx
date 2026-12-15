@@ -50,7 +50,7 @@ export default function Whatsapp({ lang }: { lang: string }) {
             rel="noopener noreferrer"
             href="https://wa.me/971545866066"
             aria-label={tr(lang, "واتساب الإمارات", "WhatsApp UAE", "WhatsApp ОАЭ") + " +971 54 586 6066"}
-            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
+            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl menu-option transition-colors"
           >
             <Image
               quality={75}
@@ -60,7 +60,7 @@ export default function Whatsapp({ lang }: { lang: string }) {
               alt=""
               src="/images/flags/ae.svg"
             />
-            <span dir="ltr" className="text-sm font-medium text-primary tabular-nums">
+            <span dir="ltr" className="text-sm font-medium tabular-nums">
               +971 54 586 6066
             </span>
           </Link>
@@ -69,7 +69,7 @@ export default function Whatsapp({ lang }: { lang: string }) {
             rel="noopener noreferrer"
             href="https://wa.me/963950026610"
             aria-label={tr(lang, "واتساب سوريا", "WhatsApp Syria", "WhatsApp Сирия") + " +963 950 026 610"}
-            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/50 transition-colors"
+            className="flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl menu-option transition-colors"
           >
             <Image
               quality={75}
@@ -79,7 +79,7 @@ export default function Whatsapp({ lang }: { lang: string }) {
               alt=""
               src="/images/flags/sy.svg"
             />
-            <span dir="ltr" className="text-sm font-medium text-primary tabular-nums">
+            <span dir="ltr" className="text-sm font-medium tabular-nums">
               +963 950 026 610
             </span>
           </Link>

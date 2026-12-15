@@ -121,3 +121,24 @@ html:has(.site-search[open]) { overflow: hidden; }
 
 .dark .card-elegant .text-emerald-600 { color: #62ddb1; }
 html { scroll-padding-bottom: 6rem; }
+
+/* Pair the text and surface at every state, even in nested popovers. */
+.menu-option { color: var(--color-text); }
+.menu-option:is([aria-current], [aria-pressed=true]) {
+  font-weight: 600;
+  background-color: #e6eff7;
+  color: #17466c;
+}
+.menu-option:is(:hover, :focus-visible, :active) {
+  background-color: #edf4fa;
+  color: #113d60;
+}
+.dark .menu-option:is([aria-current], [aria-pressed=true]) {
+  background-color: #19314b;
+  color: #efcf90;
+}
+.dark .menu-option:is(:hover, :focus-visible, :active) {
+  background-color: #243f5b;
+  color: #fff;
+}
+.menu-option:focus-visible { outline-offset: -3px; }

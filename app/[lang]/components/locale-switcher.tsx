@@ -73,8 +73,8 @@ export default function LocaleSwitcher({
                   aria-current={isActive ? "true" : undefined}
                   className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 transition-all ${
                     isActive
-                      ? "border-litePrimary/40 bg-litePrimary/10 text-primary shadow-sm"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                      ? "border-litePrimary/40 menu-option font-semibold shadow-sm"
+                      : "border-slate-200 menu-option"
                   }`}
                 >
                   <Image
@@ -152,11 +152,7 @@ export default function LocaleSwitcher({
                     setIsOpen(false);
                     onSelect?.();
                   }}
-                  className={`flex min-h-11 items-center gap-3 px-3 py-2 text-sm transition-colors ${
-                    isActive
-                      ? "bg-white/50 font-semibold text-primary"
-                      : "text-slate-700 hover:bg-white/40"
-                  }`}
+                  className="menu-option flex min-h-11 items-center gap-3 px-3 py-2 text-sm transition-colors"
                 >
                   <Image
                     quality={75}
