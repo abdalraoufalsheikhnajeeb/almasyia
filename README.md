@@ -24,10 +24,11 @@ npm start -- --port 3100
 In another terminal, run `npm run audit:site`. This checks every prerendered
 locale route, main landmarks, page headings, canonicals, language alternates,
 JSON-LD syntax, internal links, case-sensitive image paths, sitemap coverage,
-redirects, missing-page responses and the image optimizer. Set
+redirects, missing-page responses and responsive static images. Set
 `AUDIT_BASE_URL` to audit a different local server. Build before auditing.
 
-The production build generates `public/sitemap*.xml` and `public/robots.txt`.
+The App Router serves `/sitemap.xml` and `/robots.txt`.
+After changing a travel photo or logo, run `node scripts/travel-images.mjs` and commit the generated WebP sizes.
 Canonical URLs intentionally use `https://www.alnujoomalmasiya.com`, not a
 preview deployment hostname. The root URL redirects according to the language
 cookie or browser preference; localized URLs remain directly crawlable.

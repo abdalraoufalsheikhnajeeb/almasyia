@@ -18,8 +18,10 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 86400,
+    loader: "custom",
+    loaderFile: "./image-loader.ts",
+    deviceSizes: [480, 960, 1280, 1672],
+    imageSizes: [64, 128, 192, 256],
     qualities: [50, 60, 70, 75, 80],
   },
   experimental: {

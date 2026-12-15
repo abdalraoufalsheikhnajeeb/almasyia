@@ -41,7 +41,11 @@ async function auditPage(route) {
   }
   for (const match of html.matchAll(/<img\b[^>]*src="([^"]*)"/g)) {
     const url = new URL(match[1].replaceAll("&amp;", "&"), baseUrl);
-    checkAsset(url.pathname === "/_next/image" ? url.searchParams.get("url") : url.pathname, route);
+    assert.notEqual(url.pathname, "/_next/image", route + ": remote image optimization");
+    checkAsset(url.pathname, route);
+  }
+  for (const match of html.matchAll(/<img\b[^>]*srcSet="([^"]*)"/gi)) {
+    for (const candidate of match[1].split(",")) checkAsset(candidate.trim().split(/\s+/)[0], route);
   }
   assert.equal(response.headers.get("x-content-type-options"), "nosniff", route);
 }
@@ -89,8 +93,10 @@ for (const route of routes) {
 const robotsResponse = await fetch(baseUrl + "/robots.txt");
 const robots = await robotsResponse.text();
 if (robotsResponse.status !== 200 || !robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`) || /Disallow:\s*\/(?:\s|$)/.test(robots)) failures.push("Incorrect robots directives");
-const optimized = await fetch(baseUrl + "/_next/image?url=%2Fimages%2Flogo.webp&w=256&q=70");
-if (optimized.status !== 200 || !optimized.headers.get("content-type")?.startsWith("image/")) failures.push("Image optimizer failed");
+for (const file of ["/images/logo-256.webp", "/images/travel/960/maldives.webp", "/images/travel/maldives.webp"]) {
+  const response = await fetch(baseUrl + file);
+  if (!response.ok || response.headers.get("content-type") !== "image/webp") failures.push("Missing static image: " + file);
+}
 
 console.log(JSON.stringify({ routes: routes.length, imagePaths: checkedImages.size, internalLinks: internalLinks.size, failures }, null, 2));
 if (failures.length) process.exitCode = 1;
