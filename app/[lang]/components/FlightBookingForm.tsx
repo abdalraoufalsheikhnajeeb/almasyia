@@ -79,7 +79,7 @@ const FlightBookingForm: React.FC<FlightBookingFormProps> = ({ lang }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flight-booking card-elegant w-full max-w-3xl p-4 sm:p-5">
+    <form id="flight-form" onSubmit={handleSubmit} className="flight-booking card-elegant w-full max-w-3xl p-4 sm:p-5">
       <h2 className="heading-accent mb-3 text-xl font-bold text-primary sm:text-2xl">
         {tr(lang, "حجز رحلة طيران", "Book a Flight", "Бронирование рейса")}
       </h2>

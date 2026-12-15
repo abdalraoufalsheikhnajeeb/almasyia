@@ -28,8 +28,8 @@ const EtihadAirways = async ({
   const lang = (await params).lang as Locale;
   if (lang === "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24 pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Etihad Airways</h1>
           <Image
             width={420}
@@ -115,7 +115,7 @@ const EtihadAirways = async ({
             promotions.
           </p>
           <h2 className="text-2xl font-bold mb-4">General Information</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">IATA Code</td>
@@ -167,8 +167,8 @@ const EtihadAirways = async ({
     );
   } else if (lang === "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">طيران الاتحاد</h1>
           <Image
             width={420}
@@ -176,7 +176,8 @@ const EtihadAirways = async ({
             quality={60}
             src="/images/etihadairways.webp"
             alt="طيران الاتحاد"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             طيران الاتحاد هو الناقل الوطني لدولة الإمارات العربية المتحدة، مقره
@@ -245,7 +246,7 @@ const EtihadAirways = async ({
             وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
           </p>
           <h2 className="text-2xl font-bold mb-4">معلومات عامة</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">رمز IATA</td>
@@ -295,8 +296,8 @@ const EtihadAirways = async ({
     );
   } else if (lang === "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Etihad Airways</h1>
           <Image
             width={420}
@@ -304,7 +305,8 @@ const EtihadAirways = async ({
             quality={60}
             src="/images/etihadairways.webp"
             alt="Etihad Airways"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Etihad Airways является национальной авиакомпанией Объединенных
@@ -388,7 +390,7 @@ const EtihadAirways = async ({
             социальных сетях, чтобы получать последние обновления и акции.
           </p>
           <h2 className="text-2xl font-bold mb-4">Общая информация</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Код IATA</td>

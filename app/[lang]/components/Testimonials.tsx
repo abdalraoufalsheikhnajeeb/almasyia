@@ -8,13 +8,11 @@ type Review = {
   text: LocalizedText;
   date: LocalizedText;
   dir: "ltr" | "rtl";
-  meta?: string;
 };
 
 const reviews: Review[] = [
   {
     name: "Ahmad Mansour",
-    meta: "Local Guide · 30 reviews",
     dir: "ltr",
     date: { en: "a year ago", ar: "قبل سنة", ru: "год назад" },
     text: {
@@ -25,7 +23,6 @@ const reviews: Review[] = [
   },
   {
     name: "bel var",
-    meta: "2 reviews",
     dir: "ltr",
     date: { en: "10 months ago", ar: "قبل 10 أشهر", ru: "10 месяцев назад" },
     text: {
@@ -36,7 +33,6 @@ const reviews: Review[] = [
   },
   {
     name: "Mahmoud Alkhatib",
-    meta: "6 reviews",
     dir: "rtl",
     date: { en: "a year ago", ar: "قبل سنة", ru: "год назад" },
     text: {
@@ -47,7 +43,6 @@ const reviews: Review[] = [
   },
   {
     name: "Anonymous",
-    meta: "2 reviews",
     dir: "ltr",
     date: { en: "a year ago", ar: "قبل سنة", ru: "год назад" },
     text: {
@@ -58,7 +53,6 @@ const reviews: Review[] = [
   },
   {
     name: "Moaad Shnan",
-    meta: "1 review",
     dir: "rtl",
     date: { en: "9 months ago", ar: "قبل 9 أشهر", ru: "9 месяцев назад" },
     text: {
@@ -69,7 +63,6 @@ const reviews: Review[] = [
   },
   {
     name: "Raed Sheakh Omar",
-    meta: "4 reviews",
     dir: "rtl",
     date: { en: "8 months ago", ar: "قبل 8 أشهر", ru: "8 месяцев назад" },
     text: {
@@ -80,7 +73,6 @@ const reviews: Review[] = [
   },
   {
     name: "Rahaf Algnod",
-    meta: "2 reviews",
     dir: "rtl",
     date: { en: "3 months ago", ar: "قبل 3 أشهر", ru: "3 месяца назад" },
     text: {

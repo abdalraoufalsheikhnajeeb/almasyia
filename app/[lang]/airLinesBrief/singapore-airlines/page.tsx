@@ -24,8 +24,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
   const lang = (await params).lang as Locale;
   if (lang === "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Singapore Airlines</h1>
           <Image
             width={420}
@@ -33,7 +33,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/singapore-airlines.webp"
             alt="Singapore Airlines"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Singapore Airlines is the flag carrier airline of Singapore,
@@ -113,7 +114,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
           <h2 className="text-2xl font-bold mb-4">
             General Information about Singapore Airlines
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">IATA Code</td>
@@ -160,8 +161,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     );
   } else if (lang === "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             الخطوط الجوية السنغافورية
           </h1>
@@ -171,7 +172,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/singapore-airlines.webp"
             alt="الخطوط الجوية السنغافورية"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             الخطوط الجوية السنغافورية هي شركة الطيران الوطنية لسنغافورة، ومقرها
@@ -243,7 +245,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية السنغافورية
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">رمز IATA</td>
@@ -288,8 +290,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
     );
   } else if (lang === "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             Сингапурские Авиалинии
           </h1>
@@ -299,7 +301,8 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/singapore-airlines.webp"
             alt="Сингапурские Авиалинии"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Сингапурские Авиалинии — национальный авиаперевозчик Сингапура,
@@ -380,7 +383,7 @@ const page = async ({ params }: { params: Promise<{ lang: string }> }) => {
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Singapore Airlines
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Код IATA</td>

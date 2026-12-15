@@ -24,8 +24,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
   const lang = (await params).lang as Locale;
   if (lang == "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Air France</h1>
           <Image
             width={420}
@@ -33,7 +33,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/fanceair.webp"
             alt="Air France"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Air France is the national airline of France, headquartered in
@@ -110,7 +111,7 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             Follow them on social media for the latest updates and promotions.
           </p>
           <h2 className="text-2xl font-bold mb-4">General Information</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">IATA Code</td>
@@ -164,8 +165,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
     );
   } else if (lang == "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             الخطوط الجوية الفرنسية
           </h1>
@@ -175,7 +176,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/fanceair.webp"
             alt="الخطوط الجوية الفرنسية"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             الخطوط الجوية الفرنسية هي الناقل الوطني لفرنسا، ويقع مقرها الرئيسي
@@ -242,7 +244,7 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             على وسائل التواصل الاجتماعي للحصول على أحدث التحديثات والعروض.
           </p>
           <h2 className="text-2xl font-bold mb-4">معلومات عامة</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">رمز IATA</td>
@@ -292,8 +294,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
     );
   } else if (lang == "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Air France</h1>
           <Image
             width={420}
@@ -301,7 +303,8 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             quality={60}
             src="/images/fanceair.webp"
             alt="Air France"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Air France является национальной авиакомпанией Франции, со
@@ -382,7 +385,7 @@ const AirFrance = async ({ params }: { params: Promise<{ lang: string }> }) => {
             социальных сетях, чтобы получать последние обновления и акции.
           </p>
           <h2 className="text-2xl font-bold mb-4">Общая информация</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Код IATA</td>

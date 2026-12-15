@@ -12,6 +12,7 @@ import Whatsapp from "./components/Whatsapp";
 import "./globals.css";
 import "./journey.css";
 import "./interior.css";
+import "./guides.css";
 
 const tajawal = Tajawal({
   subsets: ["latin", "arabic"],

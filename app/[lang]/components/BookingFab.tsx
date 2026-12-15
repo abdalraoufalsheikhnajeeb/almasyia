@@ -19,7 +19,7 @@ export default function BookingFab({
     if (!isHome) return;
     const hero = document.querySelector(".journey");
     if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { rootMargin: "-80px 0px 0px" });
     observer.observe(hero);
     return () => observer.disconnect();
   }, [isHome]);

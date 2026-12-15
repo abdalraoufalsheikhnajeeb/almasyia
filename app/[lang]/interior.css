@@ -40,6 +40,22 @@ form :is(input,textarea,select,button) { scroll-margin-block: 6rem; }
 @media (max-width: 639px) {
   .input-elegant { font-size: 1rem; }
   html { scroll-padding-bottom: 6rem; }
+  body > aside::before {
+    content: "";
+    position: fixed;
+    z-index: 39;
+    inset: auto 0 0;
+    height: calc(78px + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -3px 14px #06223f0a;
+  }
+  body > aside > .fixed { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  body > aside > a.fixed { bottom: calc(17px + env(safe-area-inset-bottom)); }
+  body > aside .fab-modern { width: 48px; height: 48px; }
+  body:has(.journey) > aside:not(:has(> a))::before { content: none; }
+  body:has(.journey) > aside:not(:has(> a)) > div { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   body:has(main form :is(input,select,textarea):focus) > aside { visibility: hidden; }
   .service-intro img { max-height: 11rem; }
   .service-layout form { padding: 1.15rem; }

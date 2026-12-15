@@ -28,8 +28,8 @@ const RoyalJordanian = async ({
   const lang = (await params).lang as Locale;
   if (lang === "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24 mx-auto">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             Royal Jordanian Airlines
           </h1>
@@ -39,7 +39,8 @@ const RoyalJordanian = async ({
             quality={60}
             src="/images/jordanair.webp"
             alt="Royal Jordanian Airlines"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Royal Jordanian Airlines is the flag carrier airline of Jordan.
@@ -120,7 +121,7 @@ const RoyalJordanian = async ({
             <h2 className="text-2xl font-bold mb-4">
               General Information about Royal Jordanian Airlines
             </h2>
-            <table className="w-fit text-start text-primary">
+            <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
                   <td className="font-bold py-2 pe-8">IATA Code</td>
@@ -176,8 +177,8 @@ const RoyalJordanian = async ({
     );
   } else if (lang === "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             الخطوط الملكية الأردنية
           </h1>
@@ -187,7 +188,8 @@ const RoyalJordanian = async ({
             quality={60}
             src="/images/jordanair.webp"
             alt="الخطوط الملكية الأردنية"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             الخطوط الملكية الأردنية هي الناقل الوطني للأردن. تأسست في عام 1963،
@@ -258,7 +260,7 @@ const RoyalJordanian = async ({
             <h2 className="text-2xl font-bold mb-4">
               معلومات عامة عن الخطوط الملكية الأردنية
             </h2>
-            <table className="w-fit text-start text-primary">
+            <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
                   <td className="font-bold py-2 pe-8">رمز إياتا</td>
@@ -308,8 +310,8 @@ const RoyalJordanian = async ({
     );
   } else if (lang === "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             Royal Jordanian Airlines
           </h1>
@@ -319,7 +321,8 @@ const RoyalJordanian = async ({
             quality={60}
             src="/images/jordanair.webp"
             alt="Royal Jordanian Airlines"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Royal Jordanian Airlines является национальной авиакомпанией
@@ -402,7 +405,7 @@ const RoyalJordanian = async ({
             <h2 className="text-2xl font-bold mb-4">
               Общая информация о авиакомпании Royal Jordanian Airlines
             </h2>
-            <table className="w-fit text-start text-primary">
+            <table className="w-full text-start text-primary">
               <tbody>
                 <tr className="border-b">
                   <td className="font-bold py-2 pe-8">Код IATA</td>

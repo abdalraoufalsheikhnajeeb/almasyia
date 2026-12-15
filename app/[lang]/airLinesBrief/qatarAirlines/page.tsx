@@ -28,8 +28,8 @@ const QatarAirways = async ({
   const lang = (await params).lang as Locale;
   if (lang === "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Qatar Airways</h1>
           <Image
             width={420}
@@ -37,7 +37,8 @@ const QatarAirways = async ({
             quality={60}
             src="/images/qatarairways.webp"
             alt="Qatar Airways"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Qatar Airways is the state-owned flag carrier of Qatar. Established
@@ -116,7 +117,7 @@ const QatarAirways = async ({
           </p>
 
           <h2 className="text-2xl font-bold mb-4">Airline Information</h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Code IATA</td>
@@ -173,8 +174,8 @@ const QatarAirways = async ({
     );
   } else if (lang === "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             الخطوط الجوية القطرية
           </h1>
@@ -184,7 +185,8 @@ const QatarAirways = async ({
             quality={60}
             src="/images/qatarairways.webp"
             alt="الخطوط الجوية القطرية"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             الخطوط الجوية القطرية هي الناقل الوطني لدولة قطر. تأسست في عام 1993،
@@ -257,7 +259,7 @@ const QatarAirways = async ({
           <h2 className="text-2xl font-bold mb-4">
             معلومات عن الخطوط الجوية القطرية
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">رمز IATA</td>
@@ -314,8 +316,8 @@ const QatarAirways = async ({
     );
   } else if (lang === "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">Qatar Airways</h1>
           <Image
             width={420}
@@ -323,7 +325,8 @@ const QatarAirways = async ({
             quality={60}
             src="/images/qatarairways.webp"
             alt="Qatar Airways"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Qatar Airways - государственная авиакомпания Катара. Основанная в
@@ -407,7 +410,7 @@ const QatarAirways = async ({
           <h2 className="text-2xl font-bold mb-4">
             Информация об авиакомпании
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Код IATA</td>

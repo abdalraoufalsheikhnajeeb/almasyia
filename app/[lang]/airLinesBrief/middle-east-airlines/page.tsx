@@ -28,8 +28,8 @@ const MiddleEastAirlines = async ({
   const lang = (await params).lang as Locale;
   if (lang === "en") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             Middle East Airlines (MEA)
           </h1>
@@ -39,7 +39,8 @@ const MiddleEastAirlines = async ({
             quality={60}
             src="/images/middleeastairlines.webp"
             alt="Middle East Airlines"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Middle East Airlines, also known as MEA, is the national flag
@@ -119,7 +120,7 @@ const MiddleEastAirlines = async ({
           <h2 className="text-2xl font-bold mb-4">
             General Information about Middle East Airlines
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">IATA Code</td>
@@ -166,8 +167,8 @@ const MiddleEastAirlines = async ({
     );
   } else if (lang === "ar") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             الخطوط الجوية الشرق أوسطية (MEA)
           </h1>
@@ -177,7 +178,8 @@ const MiddleEastAirlines = async ({
             quality={60}
             src="/images/middleeastairlines.webp"
             alt="الخطوط الجوية الشرق أوسطية"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             الخطوط الجوية الشرق أوسطية، المعروفة أيضًا باسم MEA، هي الناقل
@@ -248,7 +250,7 @@ const MiddleEastAirlines = async ({
           <h2 className="text-2xl font-bold mb-4">
             معلومات عامة عن الخطوط الجوية الشرق أوسطية
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">رمز IATA</td>
@@ -293,8 +295,8 @@ const MiddleEastAirlines = async ({
     );
   } else if (lang === "ru") {
     return (
-      <div className="container mx-auto p-4">
-        <div className="bg-white shadow-md rounded-lg p-4 opacity-85 flex flex-col max-w-7xl mx-auto pt-24">
+      <div className="airline-body">
+        <div className="airline-article">
           <h1 className="text-4xl text-center font-bold">
             Middle East Airlines (MEA)
           </h1>
@@ -304,7 +306,8 @@ const MiddleEastAirlines = async ({
             quality={60}
             src="/images/middleeastairlines.webp"
             alt="Middle East Airlines"
-            className="w-96 mb-5"
+            className="airline-logo"
+            sizes="240px"
           />
           <p className="text-primary mb-4">
             Middle East Airlines, также известная как MEA, является национальной
@@ -386,7 +389,7 @@ const MiddleEastAirlines = async ({
           <h2 className="text-2xl font-bold mb-4">
             Общая информация о Middle East Airlines
           </h2>
-          <table className="w-fit text-start text-primary">
+          <table className="w-full text-start text-primary">
             <tbody>
               <tr className="border-b">
                 <td className="font-bold py-2 pe-8">Код IATA</td>

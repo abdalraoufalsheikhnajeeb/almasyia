@@ -24,7 +24,7 @@ export async function generateMetadata({
 
 const hotelDescription: Record<Locale, string> = {
   en: "Enjoy a luxurious hotel experience with AlNujoom AlMasiya, offering the best accommodation options in 3, 4, and 5-star hotels with exceptional services and stunning views.",
-  ar: "استمتعوا بتجربة فندقية راقية مع شركة النجوم الماسية، التي تقدم أفضل خيارات الإقامة من فنادق 3 و4 و5 نجوم، مع خدمات متميزة وإطلالات رائعة.",
+  ar: "حدّد المدينة وموعد الإقامة وعدد الضيوف لنساعِدك في مقارنة فنادق من ثلاث إلى خمس نجوم.",
   ru: "Наслаждайтесь роскошным гостиничным опытом с AlNujoom AlMasiya, предлагающим лучшие варианты размещения в 3, 4 и 5-звездочных отелях с исключительным обслуживанием и потрясающими видами.",
 };
 

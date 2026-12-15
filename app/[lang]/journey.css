@@ -131,7 +131,7 @@
   .journey-inner { min-height: clamp(615px, 84svh, 800px); padding: 26svh 6% 2rem; gap: 1.25rem; }
   .journey::after { background: linear-gradient(0deg,#031b30 0%, #051f37e6 34%, #062139b5 58%, transparent 85%); }
   .journey-view { bottom: 20%; mask-image: linear-gradient(black 58%, transparent); }
-  .journey-view img { object-position: 12% top; }
+  .journey-view img { object-position: 15% top; }
   .journey-brand { font-size: .9rem; }
   .journey h1, :lang(ru).journey h1 { font-size: clamp(2.45rem, 11vw, 3.8rem); margin-block: .9rem .65rem; }
   .journey-copy p { max-width: 31rem; font-size: 1rem; line-height: 1.6; }

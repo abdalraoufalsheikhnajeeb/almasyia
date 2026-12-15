@@ -1412,9 +1412,9 @@ export const Thailand = [
 
 export const Maldives = [
   {
-    nameAR: "برنامج 7أيام/ 6 ليالي",
-    nameEN: "7 days/6 nights program",
-    nameRU: "Программа 7 дней/6 ночей",
+    nameAR: "الخيار الأول · 7 أيام و6 ليالٍ",
+    nameEN: "7 days / 6 nights · Option 1",
+    nameRU: "7 дней / 6 ночей · Вариант 1",
     descriptionAR: "",
     descriptionEN: "",
     descriptionRU: "",
@@ -1494,9 +1494,9 @@ export const Maldives = [
     descriptionRU: "Завтрак в отеле, отправление в аэропорт для вылета.",
   },
   {
-    nameAR: "برنامج 5أيام/ 4 ليالي",
-    nameEN: "5 days/4 nights program",
-    nameRU: "Программа 5 дней/4 ночи",
+    nameAR: "الخيار الأول · 5 أيام و4 ليالٍ",
+    nameEN: "5 days / 4 nights · Option 1",
+    nameRU: "5 дней / 4 ночей · Вариант 1",
     descriptionAR: "",
     descriptionEN: "",
     descriptionRU: "",
@@ -1554,9 +1554,9 @@ export const Maldives = [
     descriptionRU: "Завтрак в отеле, отправление в аэропорт для вылета.",
   },
   {
-    nameAR: "برنامج 7أيام/ 6 ليالي",
-    nameEN: "7 days/6 nights program",
-    nameRU: "Программа 7 дней/6 ночей",
+    nameAR: "الخيار الثاني · 7 أيام و6 ليالٍ",
+    nameEN: "7 days / 6 nights · Option 2",
+    nameRU: "7 дней / 6 ночей · Вариант 2",
     descriptionAR: "",
     descriptionEN: "",
     descriptionRU: "",
@@ -1636,9 +1636,9 @@ export const Maldives = [
     descriptionRU: "Завтрак в отеле, отправление в аэропорт для вылета.",
   },
   {
-    nameAR: "برنامج 5أيام/ 4 ليالي",
-    nameEN: "5 days/4 nights program",
-    nameRU: "Программа 5 дней/4 ночи",
+    nameAR: "الخيار الثاني · 5 أيام و4 ليالٍ",
+    nameEN: "5 days / 4 nights · Option 2",
+    nameRU: "5 дней / 4 ночей · Вариант 2",
     descriptionAR: "",
     descriptionEN: "",
     descriptionRU: "",
